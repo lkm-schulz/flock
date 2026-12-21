@@ -1,0 +1,419 @@
+{
+ "recorded_with": "agy 1.5.24 TUI language server",
+ "note": "GetAvailableModels {}; three of the models kept; other response fields as returned",
+ "response": {
+  "response": {
+   "models": {
+    "gemini-4-hydrogen-high": {
+     "displayName": "Gemini 4 Hydrogen (High)",
+     "supportsImages": true,
+     "supportsThinking": true,
+     "recommended": true,
+     "maxTokens": 1048576,
+     "maxOutputTokens": 262144,
+     "quotaInfo": {
+      "remainingFraction": 0.9367936,
+      "resetTime": "2026-12-11T11:01:09Z"
+     },
+     "model": "MODEL_PLACEHOLDER_M525",
+     "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+     "modelProvider": "MODEL_PROVIDER_GOOGLE",
+     "supportsVideo": true,
+     "tagTitle": "New",
+     "tagDescription": "For speed and efficiency in execution tasks",
+     "supportedMimeTypes": {
+      "application/json": true,
+      "application/msword": true,
+      "application/pdf": true,
+      "application/rtf": true,
+      "application/vnd.ms-excel": true,
+      "application/vnd.ms-powerpoint": true,
+      "application/vnd.oasis.opendocument.presentation": true,
+      "application/vnd.oasis.opendocument.spreadsheet": true,
+      "application/vnd.oasis.opendocument.text": true,
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": true,
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": true,
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": true,
+      "application/x-ipynb+json": true,
+      "application/x-javascript": true,
+      "application/x-python-code": true,
+      "application/x-typescript": true,
+      "audio/aac": true,
+      "audio/amr": true,
+      "audio/flac": true,
+      "audio/l16": true,
+      "audio/m4a": true,
+      "audio/mp3": true,
+      "audio/mp4": true,
+      "audio/mpeg": true,
+      "audio/ogg": true,
+      "audio/opus": true,
+      "audio/vnd.wave": true,
+      "audio/wav": true,
+      "audio/wave": true,
+      "audio/webm": true,
+      "audio/webm;codecs=opus": true,
+      "audio/x-m4a": true,
+      "audio/x-wav": true,
+      "image/heic": true,
+      "image/heif": true,
+      "image/jpeg": true,
+      "image/png": true,
+      "image/webp": true,
+      "text/css": true,
+      "text/csv": true,
+      "text/html": true,
+      "text/javascript": true,
+      "text/markdown": true,
+      "text/plain": true,
+      "text/rtf": true,
+      "text/x-python": true,
+      "text/x-python-script": true,
+      "text/x-typescript": true,
+      "text/xml": true,
+      "video/audio/s16le": true,
+      "video/audio/wav": true,
+      "video/jpeg2000": true,
+      "video/mp4": true,
+      "video/text/timestamp": true,
+      "video/videoframe/jpeg2000": true,
+      "video/webm": true
+     },
+     "thinkingLevel": 3,
+     "modelExperiments": {
+      "experiments": {
+       "CASCADE_USE_EXPERIMENT_CHECKPOINTER": {
+        "stringValue": "{\n    \"strategy\": \"CHECKPOINT_STRATEGY_SAME_MODEL\",\n    \"max_token_limit\": \"512000\",\n    \"token_threshold\": \"50000\",\n    \"max_overhead_ratio\": \"0.15\",\n    \"enabled\": true,\n    \"max_output_tokens\": \"32768\",\n    \"checkpoint_model\": \"MODEL_PLACEHOLDER_M50\",\n    \"use_last_planner_model\": true,\n    \"is_s<trimmed 6915 chars>"
+       },
+       "allow-experimental-monitors": {
+        "boolValue": false
+       },
+       "cascade-include-ephemeral-message": {
+        "stringValue": "{\n    \"enabled\": false,\n    \"disabledHeuristics\": [\"planning_mode\", \"bash_command_reminder\", \"running_tasks_reminder\"],\n    \"staticMessages\": [],\n    \"useAllowlist\": false,\n    \"enabledHeuristics\": []\n}"
+       },
+       "disable-command-assessor": {
+        "boolValue": true
+       },
+       "retry_model_capacity_exhausted": {
+        "boolValue": true
+       },
+       "task-details-suffix": {
+        "stringValue": "\nYOU MUST TAKE ONE OF THE FOLLOWING TWO ACTIONS: A) either proceed to other relevant work (if any) or, B) simply update the user with a short message (that you have launched the command and will wait for it to finish) and end the turn.\n DO NOTHING ELSE."
+       },
+       "template__system_prompts__guidelines": {
+        "stringValue": "{{- $decl := .CascadeConfig.GetPlannerConfig.GetDeclarativeMixinConfig -}}\n{{- $hasNativeSection := false -}}\n{{- $hasCodeQuality := false -}}\n{{- $hasFinalAnswerAccuracy := false -}}\n{{- $hasGoogleInfra := false -}}\n{{- if $decl -}}\n  {{- range $decl.GetPromptSections -}}\n    {{- $b := .GetBuiltinN<trimmed 6928 chars>"
+       }
+      }
+     },
+     "iconDetails": {
+      "uri": "https://www.gstatic.com/images/branding/productlogos/gemini_2026/v1/192px.svg"
+     }
+    },
+    "gemini-4-hydrogen-low": {
+     "displayName": "Gemini 4 Hydrogen (Low)",
+     "supportsImages": true,
+     "supportsThinking": true,
+     "recommended": true,
+     "maxTokens": 1048576,
+     "maxOutputTokens": 262144,
+     "quotaInfo": {
+      "remainingFraction": 0.9367936,
+      "resetTime": "2026-12-11T11:01:09Z"
+     },
+     "model": "MODEL_PLACEHOLDER_M527",
+     "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+     "modelProvider": "MODEL_PROVIDER_GOOGLE",
+     "supportsVideo": true,
+     "tagTitle": "New",
+     "tagDescription": "For speed and efficiency in execution tasks",
+     "supportedMimeTypes": {
+      "application/json": true,
+      "application/msword": true,
+      "application/pdf": true,
+      "application/rtf": true,
+      "application/vnd.ms-excel": true,
+      "application/vnd.ms-powerpoint": true,
+      "application/vnd.oasis.opendocument.presentation": true,
+      "application/vnd.oasis.opendocument.spreadsheet": true,
+      "application/vnd.oasis.opendocument.text": true,
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": true,
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": true,
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": true,
+      "application/x-ipynb+json": true,
+      "application/x-javascript": true,
+      "application/x-python-code": true,
+      "application/x-typescript": true,
+      "audio/aac": true,
+      "audio/amr": true,
+      "audio/flac": true,
+      "audio/l16": true,
+      "audio/m4a": true,
+      "audio/mp3": true,
+      "audio/mp4": true,
+      "audio/mpeg": true,
+      "audio/ogg": true,
+      "audio/opus": true,
+      "audio/vnd.wave": true,
+      "audio/wav": true,
+      "audio/wave": true,
+      "audio/webm": true,
+      "audio/webm;codecs=opus": true,
+      "audio/x-m4a": true,
+      "audio/x-wav": true,
+      "image/heic": true,
+      "image/heif": true,
+      "image/jpeg": true,
+      "image/png": true,
+      "image/webp": true,
+      "text/css": true,
+      "text/csv": true,
+      "text/html": true,
+      "text/javascript": true,
+      "text/markdown": true,
+      "text/plain": true,
+      "text/rtf": true,
+      "text/x-python": true,
+      "text/x-python-script": true,
+      "text/x-typescript": true,
+      "text/xml": true,
+      "video/audio/s16le": true,
+      "video/audio/wav": true,
+      "video/jpeg2000": true,
+      "video/mp4": true,
+      "video/text/timestamp": true,
+      "video/videoframe/jpeg2000": true,
+      "video/webm": true
+     },
+     "thinkingLevel": 1,
+     "modelExperiments": {
+      "experiments": {
+       "CASCADE_USE_EXPERIMENT_CHECKPOINTER": {
+        "stringValue": "{\n    \"strategy\": \"CHECKPOINT_STRATEGY_SAME_MODEL\",\n    \"max_token_limit\": \"512000\",\n    \"token_threshold\": \"50000\",\n    \"max_overhead_ratio\": \"0.15\",\n    \"enabled\": true,\n    \"max_output_tokens\": \"32768\",\n    \"checkpoint_model\": \"MODEL_PLACEHOLDER_M50\",\n    \"use_last_planner_model\": true,\n    \"is_s<trimmed 6915 chars>"
+       },
+       "allow-experimental-monitors": {
+        "boolValue": false
+       },
+       "cascade-include-ephemeral-message": {
+        "stringValue": "{\n    \"enabled\": false,\n    \"disabledHeuristics\": [\"planning_mode\", \"bash_command_reminder\", \"running_tasks_reminder\"],\n    \"staticMessages\": [],\n    \"useAllowlist\": false,\n    \"enabledHeuristics\": []\n}"
+       },
+       "disable-command-assessor": {
+        "boolValue": true
+       },
+       "retry_model_capacity_exhausted": {
+        "boolValue": true
+       },
+       "task-details-suffix": {
+        "stringValue": "\nYOU MUST TAKE ONE OF THE FOLLOWING TWO ACTIONS: A) either proceed to other relevant work (if any) or, B) simply update the user with a short message (that you have launched the command and will wait for it to finish) and end the turn.\n DO NOTHING ELSE."
+       },
+       "template__system_prompts__guidelines": {
+        "stringValue": "{{- $decl := .CascadeConfig.GetPlannerConfig.GetDeclarativeMixinConfig -}}\n{{- $hasNativeSection := false -}}\n{{- $hasCodeQuality := false -}}\n{{- $hasFinalAnswerAccuracy := false -}}\n{{- $hasGoogleInfra := false -}}\n{{- if $decl -}}\n  {{- range $decl.GetPromptSections -}}\n    {{- $b := .GetBuiltinN<trimmed 6928 chars>"
+       }
+      }
+     },
+     "iconDetails": {
+      "uri": "https://www.gstatic.com/images/branding/productlogos/gemini_2026/v1/192px.svg"
+     }
+    },
+    "claude-opus-5-5-disabled": {
+     "displayName": "Claude Opus 5.5",
+     "supportsImages": true,
+     "supportsThinking": true,
+     "recommended": true,
+     "maxTokens": 1000000,
+     "maxOutputTokens": 128000,
+     "disabled": true,
+     "model": "MODEL_PLACEHOLDER_M538",
+     "apiProvider": "API_PROVIDER_ANTHROPIC_VERTEX",
+     "modelProvider": "MODEL_PROVIDER_ANTHROPIC",
+     "tagTitle": "Paid Pro",
+     "tagDescription": "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.",
+     "supportedMimeTypes": {
+      "image/heic": true,
+      "image/heif": true,
+      "image/jpeg": true,
+      "image/png": true,
+      "image/webp": true,
+      "video/jpeg2000": true,
+      "video/videoframe/jpeg2000": true
+     },
+     "thinkingLevel": 2,
+     "modelExperiments": {
+      "experiments": {
+       "CASCADE_USE_EXPERIMENT_CHECKPOINTER": {
+        "stringValue": "{\n    \"strategy\": \"CHECKPOINT_STRATEGY_SAME_MODEL\",\n    \"max_token_limit\": \"256000\",\n    \"token_threshold\": \"50000\",\n    \"max_overhead_ratio\": \"0.15\",\n    \"enabled\": true,\n    \"max_output_tokens\": \"32768\",\n    \"checkpoint_model\": \"MODEL_PLACEHOLDER_M50\",\n    \"use_last_planner_model\": true,\n    \"is_s<trimmed 505 chars>"
+       },
+       "CASCADE_USE_EXPERIMENT_CHECKPOINTER/claude-1m_840k": {
+        "stringValue": "{\n    \"strategy\": \"CHECKPOINT_STRATEGY_SAME_MODEL\",\n    \"max_token_limit\": \"840000\",\n    \"token_threshold\": \"50000\",\n    \"max_overhead_ratio\": \"0.15\",\n    \"enabled\": true,\n    \"max_output_tokens\": \"32768\",\n    \"checkpoint_model\": \"MODEL_PLACEHOLDER_M50\",\n    \"use_last_planner_model\": true,\n    \"is_s<trimmed 505 chars>"
+       },
+       "retry_model_capacity_exhausted": {
+        "boolValue": true
+       }
+      }
+     },
+     "vertexModelId": "claude-opus-5-5@default",
+     "supportsAdaptiveThinking": true,
+     "iconDetails": {
+      "uri": "https://www.gstatic.com/vertexaisearch/icons/svg/claude.svg"
+     }
+    }
+   },
+   "defaultAgentModelId": "gemini-4-hydrogen-high",
+   "agentModelSorts": [
+    {
+     "displayName": "Recommended",
+     "groups": [
+      {
+       "modelIds": [
+        "gemini-4-hydrogen-high",
+        "gemini-4-hydrogen-xhigh",
+        "gemini-4-hydrogen-medium",
+        "gemini-4-hydrogen-low",
+        "gemini-4-carbon-disabled",
+        "gemini-4-neon-disabled",
+        "claude-opus-5-5-disabled",
+        "claude-sonnet-5-5-disabled"
+       ]
+      }
+     ]
+    }
+   ],
+   "commandModelIds": [
+    "gemini-3-flash"
+   ],
+   "imageGenerationModelIds": [
+    "gemini-3.1-flash-image"
+   ],
+   "mqueryModelIds": [
+    "gemini-3.5-flash-lite"
+   ],
+   "webSearchModelIds": [
+    "gemini-3.5-flash-lite"
+   ],
+   "commitMessageModelIds": [
+    "gemini-3.5-flash-lite"
+   ],
+   "audioTranscriptionModelIds": [
+    "models/proactive-observer-v10"
+   ],
+   "tieredModelIds": {
+    "flashLite": [
+     "gemini-3.5-flash-lite"
+    ],
+    "flash": [
+     "gemini-4-hydrogen-tiered-high",
+     "gemini-3.8-flash-tiered"
+    ],
+    "pro": [
+     "gemini-4-hydrogen-tiered-xhigh",
+     "gemini-3.8-flash-tiered"
+    ]
+   },
+   "experimentIds": [
+    106826239,
+    106828853,
+    106827293,
+    106826316,
+    106828852,
+    106827294,
+    106805068,
+    106805056,
+    106805062,
+    106828854,
+    1714251,
+    106329231,
+    106760947,
+    106805876,
+    105979552,
+    105979574,
+    106015331,
+    106568772,
+    106123599,
+    105842106,
+    106100625,
+    106754391,
+    106143956,
+    106064030,
+    106904573,
+    106544525,
+    106021688,
+    105887299,
+    106640126,
+    106811917,
+    106931271,
+    106798730,
+    106833630,
+    107032102,
+    107032122,
+    107087011,
+    107087033,
+    106380926,
+    106281951,
+    106264532,
+    107162323,
+    106032303,
+    107182133,
+    106228452,
+    106825244,
+    106121609,
+    106644207,
+    106848342,
+    105979531,
+    105979553,
+    106015328,
+    106568390,
+    106123597,
+    105842103,
+    106100654,
+    106064028,
+    106640124,
+    107032004,
+    107032006,
+    107086992,
+    107087014,
+    107162305,
+    106032301,
+    107182111,
+    106825242,
+    106121604,
+    106644204,
+    106805066,
+    106805060
+   ],
+   "sharedModelExperiments": {
+    "sonar": {
+     "experiments": {
+      "allow-experimental-monitors": {
+       "boolValue": true
+      },
+      "default-sonar-monitors-config": {
+       "stringValue": "# AUTO-GENERATED \u2014 DO NOT EDIT DIRECTLY\n#\n# Source: per_monitor/*/ + profiles/antigravity.textproto\n# Regenerate: blaze run //gdm/security/agi_control/agent_monitoring/monitors/config:assemble -- --profile=profiles/antigravity.textproto\n# Checksum: sha256:58e8fbd45dfa88fe48b266791a43c84152e0e5de1850<trimmed 31919 chars>"
+      }
+     }
+    }
+   },
+   "groupedModels": {
+    "gemini-4-hydrogen": {
+     "displayName": "Gemini 4 Hydrogen",
+     "supportedThinkingLevels": [
+      {
+       "thinkingSuffix": "low",
+       "thinkingDisplayName": "Low"
+      },
+      {
+       "thinkingSuffix": "medium",
+       "thinkingDisplayName": "Medium"
+      },
+      {
+       "thinkingSuffix": "high",
+       "thinkingDisplayName": "High"
+      },
+      {
+       "thinkingSuffix": "xhigh",
+       "thinkingDisplayName": "Extra High"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+name: Bug report
+description: Report reproducible behavior in Flock
+body:
+  - type: markdown
+    attributes:
+      value: Remove credentials, private prompts, paths, and session IDs before sharing logs or screenshots.
+  - type: input
+    id: environment
+    attributes:
+      label: Flock, macOS, and agent versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

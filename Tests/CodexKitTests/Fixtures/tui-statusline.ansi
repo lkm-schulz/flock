@@ -1,0 +1,40 @@
+ 
+  [0m[38;2;99;168;248m>_ [0m[1mOpenAI Codex[0m[2m (v0.177.4)[0m
+     [0m[2m/tmp/work[0m
+ 
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+[0m[1m[2m[38;2;238;238;238m[48;2;68;68;68m› [0m[38;2;238;238;238m[48;2;68;68;68mfirst prompt                                                                                                         [0m
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+ 
+[0m[2m• [0mecho: first prompt
+ 
+[0m[2m  Worked for <1s • 13:22                                                                                               [0m
+ 
+[0m[2m• [0mConversation reverted to this point. File changes are unchanged.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  [0m[1mConfigure Status Line[0m
+  [0m[2mSelect which items to display in the status line.[0m
+ 
+  [0m[2mType to search[0m
+ 
+[0m[1m[7m› [x] Use theme colors      [0m[7mApply colors from the active /theme[0m[1m[7m                                                        [0m
+[0m[2m  ───────────────────────[0m
+  [x] model-with-reasoning  [0m[2mCurrent model name with reasoning level[0m
+  [x] current-dir           [0m[2mCurrent working directory[0m
+  [x] thread-name           [0m[2mCurrent thread name (omitted when unnamed)[0m
+  [ ] model                 [0m[2mCurrent model name[0m
+  [ ] reasoning             [0m[2mCurrent reasoning level[0m
+  [ ] project-name          [0m[2mProject name (omitted when unavailable)[0m
+[0m[38;2;99;168;248m↓[0m
+  [0m[38;2;246;226;183mmock-model default [0m· [0m[38;2;171;223;167m/tmp/work [0m· [0m[38;2;249;226;175mfirst prompt[0m
+  [0m[1mspace[0m[2m toggle · [0m[1m←/→[0m[2m reorder · [0m[1menter[0m[2m save · [0m[1mesc[0m[2m cancel                                                                 [0m

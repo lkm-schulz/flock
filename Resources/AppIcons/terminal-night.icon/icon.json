@@ -1,0 +1,172 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.11765,0.14510,0.31373,1.00000",
+      "srgb:0.01961,0.02353,0.05098,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 0.75
+      }
+    }
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "mug.svg",
+          "name": "mug",
+          "glass": true
+        },
+        {
+          "image-name": "paws.svg",
+          "name": "paws",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.6
+      },
+      "specular": true,
+      "lighting": "combined",
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "lights.svg",
+          "name": "lights",
+          "glass": true
+        },
+        {
+          "image-name": "text.svg",
+          "name": "text",
+          "glass": false
+        },
+        {
+          "image-name": "glow.svg",
+          "name": "glow",
+          "glass": false
+        },
+        {
+          "image-name": "screen.svg",
+          "name": "screen",
+          "glass": true
+        },
+        {
+          "image-name": "frame.svg",
+          "name": "frame",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.7
+      },
+      "specular": true,
+      "lighting": "combined",
+      "translucency": {
+        "enabled": true,
+        "value": 0.35
+      },
+      "blur-material": 0.5
+    },
+    {
+      "layers": [
+        {
+          "image-name": "grumpy-acc.svg",
+          "name": "grumpy-acc",
+          "glass": true
+        },
+        {
+          "image-name": "grumpy-face.svg",
+          "name": "grumpy-face",
+          "glass": false
+        },
+        {
+          "image-name": "grumpy-body.svg",
+          "name": "grumpy-body",
+          "glass": true
+        },
+        {
+          "image-name": "cool-acc.svg",
+          "name": "cool-acc",
+          "glass": true
+        },
+        {
+          "image-name": "cool-face.svg",
+          "name": "cool-face",
+          "glass": false
+        },
+        {
+          "image-name": "cool-body.svg",
+          "name": "cool-body",
+          "glass": true
+        },
+        {
+          "image-name": "cute-acc.svg",
+          "name": "cute-acc",
+          "glass": true
+        },
+        {
+          "image-name": "cute-face.svg",
+          "name": "cute-face",
+          "glass": false
+        },
+        {
+          "image-name": "cute-body.svg",
+          "name": "cute-body",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "lighting": "combined",
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "halo.svg",
+          "name": "halo",
+          "glass": false
+        },
+        {
+          "image-name": "stars.svg",
+          "name": "stars",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "specular": false,
+      "lighting": "combined",
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

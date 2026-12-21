@@ -1,0 +1,23 @@
+{
+ "artifactDirectoryPath": "/Users/me/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003",
+ "conversationId": "00000000-0000-4000-8000-000000000003",
+ "cwd": "/tmp/agylab/ws",
+ "hookEventName": "PreToolUse",
+ "lastUserInput": "Create a file notes.txt containing the line alpha. Then use an edit to change alpha to beta. Then read the file. Then run the shell command ls -l and reply done.",
+ "modelName": "gemini-4-hydrogen-high",
+ "rootConversationId": "00000000-0000-4000-8000-000000000003",
+ "stepIdx": 2,
+ "toolCall": {
+  "args": {
+   "Content": "alpha\n",
+   "Overwrite": true,
+   "Path": "/tmp/agylab/ws/notes.txt"
+  },
+  "id": "call_0000000000000000004",
+  "name": "write_file"
+ },
+ "transcriptPath": "/Users/me/.gemini/antigravity-cli/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript_full.jsonl",
+ "workspacePaths": [
+  "/tmp/agylab/ws"
+ ]
+}

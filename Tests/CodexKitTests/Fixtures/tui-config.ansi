@@ -1,0 +1,40 @@
+ 
+  [0m[38;2;99;168;248m>_ [0m[1mOpenAI Codex[0m[2m (v0.177.4)[0m
+     [0m[2m/tmp/work[0m
+ 
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+[0m[1m[2m[38;2;238;238;238m[48;2;68;68;68m› [0m[38;2;238;238;238m[48;2;68;68;68mfirst prompt                                                                                                         [0m
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+ 
+[0m[2m• [0mecho: first prompt
+ 
+[0m[2m  Worked for <1s • 13:22                                                                                               [0m
+ 
+[0m[2m• [0mConversation reverted to this point. File changes are unchanged.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  [0m[1mConfiguration[0m
+  [0m[2mChanges save automatically[0m
+ 
+  [0m[1m[4m Appearance  [0m[2m Notifications   Input   Sessions   Text selection [0m
+ 
+[0m[1m[7m› Theme                   [0m[7mAutomatic ›          Choose a syntax color palette with a live preview[0m[1m[7m                       [0m
+  Effects                 [0m[2mConfigure ›          Configure animations and composer effects[0m
+  Tips                    [0m[2m[x] On               Show helpful shortcuts and suggestions[0m
+  Status line colors      [0m[2m[x] On               Use theme colors for the model, branch, and other status line details[0m
+  Status line display     [0m[2mConfigure ›          Choose and reorder the information below the composer[0m
+  Terminal title display  [0m[2mConfigure ›          Choose and reorder the information in your terminal tab or window title[0m
+ 
+  [0m[1mleft/right [0mgroup · [0m[1m/ [0msearch · [0m[1menter [0mopen · [0m[1mesc [0mclear search/close[0m[2m                                                    [0m

@@ -1,0 +1,40 @@
+ 
+  [0m[38;2;99;168;248m>_ [0m[1mOpenAI Codex[0m[2m (v0.177.4)[0m
+     [0m[2m/tmp/work[0m
+ 
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+[0m[1m[2m[38;2;238;238;238m[48;2;68;68;68m› [0m[38;2;238;238;238m[48;2;68;68;68mfirst prompt                                                                                                         [0m
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+ 
+[0m[2m• [0mecho: first prompt
+ 
+[0m[2m  Worked for <1s • 13:22                                                                                               [0m
+ 
+[0m[2m• [0mConversation reverted to this point. File changes are unchanged.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  [0m[1mUpdate Model Permissions[0m
+ 
+ 
+[0m[1m[7m› 1. Ask for approval (current)  [0m[7mRead and edit workspace files and run commands, with approval required for internet[0m[1m[7m   [0m
+[0m[1m[7m                                 [0m[7maccess or edits outside the workspace[0m[1m[7m                                                 [0m
+  2. Approve for me              [0m[2mOnly ask for actions detected as potentially unsafe[0m
+  3. Full Access                 [0m[2mUse with caution: Codex can edit files outside this workspace and access the internet[0m
+                                 [0m[2mwithout approval[0m
+  4. Read Only                   [0m[2mRead workspace files, with approval required for edits or internet access[0m
+ 
+  [0m[1menter[0m[2m select · [0m[1mesc[0m[2m back                                                                                              [0m

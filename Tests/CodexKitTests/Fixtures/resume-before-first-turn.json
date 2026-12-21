@@ -1,0 +1,27 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "thread/resume of a TUI thread without rollout fails until its first user message",
+ "messages": [
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/resume",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+    },
+    "jsonrpc": "2.0",
+    "id": 103
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "error": {
+     "code": -32600,
+     "message": "no rollout found for thread id 01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+    },
+    "id": 103
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+ 
+  [0m[38;2;99;168;248m>_ [0m[1mOpenAI Codex[0m[2m (v0.177.4)[0m
+     [0m[2m/tmp/work[0m
+ 
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+[0m[1m[2m[38;2;238;238;238m[48;2;68;68;68m› [0m[38;2;238;238;238m[48;2;68;68;68mfirst prompt                                                                                                         [0m
+[0m[38;2;238;238;238m[48;2;68;68;68m                                                                                                                       [0m
+ 
+[0m[2m• [0mecho: first prompt
+ 
+[0m[2m  Worked for <1s • 13:22                                                                                               [0m
+ 
+[0m[2m• [0mConversation reverted to this point. File changes are unchanged.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  [0m[38;2;99;168;248m>_ [0m[1mSession status                                                                                          [0m[2mv0.177.4[0m
+ 
+  [0m[1m[4m Overview  [0m[2m Configuration   Session [0m
+ 
+  [0m[2mServer:              [0mLocal background server
+  [0m[2mModel:               [0mmock-model[0m[2m (reasoning none)[0m
+  [0m[2mToken usage:         [0m0 total [0m[2m (0 input + 0 output)[0m
+  [0m[2mLimits:              not available for this account[0m
+ 
+ 
+ 
+  [0m[1m←/→[0m[2m tabs · [0m[1m↑/↓/j/k[0m[2m select · [0m[1mc[0m[2m copy all · [0m[1mesc[0m[2m close[0m
+ 

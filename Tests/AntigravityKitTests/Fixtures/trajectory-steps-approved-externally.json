@@ -1,0 +1,551 @@
+{
+ "recorded_with": "agy 1.5.24 TUI language server, default mode",
+ "note": "GetCascadeTrajectorySteps after HandleCascadeUserInteraction {cascadeId, interaction{trajectoryId, stepIndex, permission{allow:true}}} answered the run_command approval from outside; the TUI printed \"Answered from another device\". Two 503 error steps precede the reply.",
+ "request": {
+  "method": "exa.language_server_pb.LanguageServerService/GetCascadeTrajectorySteps",
+  "body": {
+   "cascadeId": "<id>"
+  }
+ },
+ "response": {
+  "steps": [
+   {
+    "type": "CORTEX_STEP_TYPE_USER_INPUT",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:25:59.683982Z",
+     "source": "CORTEX_STEP_SOURCE_USER_EXPLICIT",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "modelApiContentId": "fixture-content-03"
+    },
+    "userInput": {
+     "items": [
+      {
+       "text": "Run the shell command: touch approved2.txt . Then reply done."
+      }
+     ],
+     "userResponse": "Run the shell command: touch approved2.txt . Then reply done.",
+     "activeUserState": {},
+     "userConfig": {
+      "plannerConfig": {
+       "declarativeMixinConfig": {
+        "promptSections": [
+         {
+          "builtinName": "identity"
+         },
+         {
+          "builtinName": "terminal_sandbox"
+         },
+         {
+          "builtinName": "artifacts"
+         },
+         {
+          "builtinName": "conversation_transcript"
+         },
+         {
+          "builtinName": "guidelines"
+         },
+         {
+          "builtinName": "communication_style"
+         },
+         {
+          "builtinName": "slash_commands"
+         },
+         {
+          "builtinName": "messaging"
+         },
+         {
+          "builtinName": "mcp_servers"
+         },
+         {
+          "builtinName": "subagents"
+         },
+         {
+          "builtinName": "skills"
+         },
+         {
+          "builtinName": "flows"
+         },
+         {
+          "builtinName": "user_rules"
+         },
+         {
+          "builtinName": "cli_overrides"
+         },
+         {
+          "builtinName": "user_information"
+         },
+         {
+          "builtinName": "subagent_reminder"
+         }
+        ],
+        "tools": [
+         {
+          "name": "read_file",
+          "builtin": true
+         },
+         {
+          "name": "run_command",
+          "builtin": true
+         },
+         {
+          "name": "manage_task",
+          "builtin": true
+         },
+         {
+          "name": "update_steps",
+          "builtin": true
+         },
+         {
+          "name": "send_message",
+          "builtin": true
+         },
+         {
+          "name": "schedule",
+          "builtin": true
+         },
+         {
+          "name": "invoke_subagent",
+          "builtin": true
+         },
+         {
+          "name": "define_subagent",
+          "builtin": true
+         },
+         {
+          "name": "manage_subagents",
+          "builtin": true
+         },
+         {
+          "name": "write_file",
+          "builtin": true
+         },
+         {
+          "name": "edit_file",
+          "builtin": true
+         },
+         {
+          "name": "search_web",
+          "builtin": true
+         },
+         {
+          "name": "run_workflow",
+          "builtin": true
+         },
+         {
+          "name": "swarm_manage",
+          "builtin": true
+         },
+         {
+          "name": "swarm_post_message",
+          "builtin": true
+         },
+         {
+          "name": "swarm_read_board",
+          "builtin": true
+         },
+         {
+          "name": "swarm_wait",
+          "builtin": true
+         },
+         {
+          "name": "ask_question",
+          "builtin": true
+         }
+        ],
+        "preInvocationHooks": [
+         {
+          "name": "message_delivery",
+          "builtin": true
+         },
+         {
+          "name": "swarm_board_head",
+          "builtin": true
+         },
+         {
+          "name": "context_summary",
+          "builtin": true
+         }
+        ],
+        "postInvocationHooks": [
+         {
+          "name": "chain_check",
+          "builtin": true
+         },
+         {
+          "name": "message_continue_check",
+          "builtin": true
+         },
+         {
+          "name": "terminal_step_check",
+          "builtin": true
+         },
+         {
+          "name": "max_generator_invocations_check",
+          "builtin": true
+         },
+         {
+          "name": "content_filter_check",
+          "builtin": true
+         },
+         {
+          "name": "empty_output_continuation_check",
+          "builtin": true
+         },
+         {
+          "name": "force_invocation",
+          "builtin": true
+         },
+         {
+          "name": "no_tool_call_check",
+          "builtin": true
+         },
+         {
+          "name": "swarm_wait_check",
+          "builtin": true
+         }
+        ],
+        "preToolHooks": [
+         {
+          "name": "battle_mode_tool_args",
+          "builtin": true
+         },
+         {
+          "name": "auto_run_safety_gate",
+          "builtin": true
+         }
+        ],
+        "stopHooks": [
+         {
+          "name": "goal_stop",
+          "builtin": true
+         },
+         {
+          "name": "idle_subagent_guard",
+          "builtin": true
+         },
+         {
+          "name": "swarm_park_guard",
+          "builtin": true
+         }
+        ],
+        "toolDecorators": [
+         {
+          "name": "tool_timestamp",
+          "builtin": true
+         },
+         {
+          "name": "output_truncation",
+          "builtin": true
+         }
+        ],
+        "forceDisableFundamentalComponents": true
+       },
+       "customizationDiscoveryConfig": {
+        "skills": {
+         "inheritUser": true,
+         "skillsPaths": [
+          {
+           "absolute": "/Users/me/.gemini/antigravity-cli/skills"
+          },
+          {
+           "absolute": "/Users/me/.gemini/skills"
+          }
+         ],
+         "builtinSkillNames": [
+          "agy-customizations",
+          "antigravity_guide",
+          "run-workflow",
+          "native_swarm",
+          "swarm_pane",
+          "swarm_monitor"
+         ]
+        },
+        "agents": {
+         "builtinAgentNames": [
+          "self",
+          "research",
+          "browser",
+          "image-generator"
+         ]
+        }
+       },
+       "toolConfig": {
+        "runCommand": {
+         "autoCommandConfig": {
+          "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF"
+         },
+         "enableTerminalSandbox": false
+        },
+        "antigravityBrowser": {
+         "enableBrowserSubagentWebview": false
+        },
+        "permissionConfig": {
+         "enterpriseConfig": {
+          "enforceWorkspaceValidation": true
+         },
+         "effectiveGrants": {},
+         "defaultGrants": {
+          "allow": [
+           "read_file(/tmp/agylab/ws)"
+          ],
+          "ask": [
+           "write_file(/)"
+          ]
+         }
+        }
+       },
+       "planModel": "MODEL_PLACEHOLDER_M527",
+       "retryConfig": {
+        "apiRetry": {
+         "maxSleepDurationMs": "30000"
+        }
+       }
+      },
+      "executorConfig": {
+       "useCoreDirect": true
+      },
+      "dynamicWorkspaceUris": [
+       "file:///tmp/agylab/ws"
+      ]
+     },
+     "userAgentSpec": {
+      "builtinAgent": {
+       "defaultAgent": {
+        "isGoogle": false,
+        "isInteractive": true,
+        "surface": "AGENT_SURFACE_CLI"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "CORTEX_STEP_TYPE_ERROR_MESSAGE",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:26:00.260286Z",
+     "completedAt": "2026-12-04T12:26:00.260286Z",
+     "source": "CORTEX_STEP_SOURCE_SYSTEM",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "stepIndex": 1,
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "modelApiContentId": "fixture-content-06"
+    },
+    "errorMessage": {
+     "error": {
+      "shortError": "API error (attempt 1): transport error (Unavailable, HTTP 503): No capacity available for model gemini-4-hydrogen-low on the server: UNAVAILABLE (code 503): No capacity available for model gemini-4-hydrogen-low on the server",
+      "errorId": "00000000-0000-4000-8000-000000000004-1-2010"
+     }
+    }
+   },
+   {
+    "type": "CORTEX_STEP_TYPE_ERROR_MESSAGE",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:27:00.092706Z",
+     "completedAt": "2026-12-04T12:27:00.092706Z",
+     "source": "CORTEX_STEP_SOURCE_SYSTEM",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "stepIndex": 2,
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "modelApiContentId": "fixture-content-12"
+    },
+    "errorMessage": {
+     "error": {
+      "shortError": "API error (attempt 2): transport error (Unavailable, HTTP 503): No capacity available for model gemini-4-hydrogen-low on the server: UNAVAILABLE (code 503): No capacity available for model gemini-4-hydrogen-low on the server",
+      "errorId": "00000000-0000-4000-8000-000000000004-2-2010"
+     }
+    }
+   },
+   {
+    "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:28:00.712201Z",
+     "viewableAt": "2026-12-04T12:28:03.346883Z",
+     "finishedGeneratingAt": "2026-12-04T12:28:03.475896Z",
+     "startedAt": "2026-12-04T12:28:03.475896Z",
+     "completedAt": "2026-12-04T12:28:03.475896Z",
+     "source": "CORTEX_STEP_SOURCE_MODEL",
+     "modelUsage": {
+      "model": "MODEL_PLACEHOLDER_M527",
+      "inputTokens": "9931",
+      "outputTokens": "78",
+      "thinkingOutputTokens": "32",
+      "responseOutputTokens": "46",
+      "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+      "messageId": "fixture-content-01",
+      "responseHeader": "<trimmed>",
+      "responseId": "fixture-content-01",
+      "providerAssignedMessageId": "fixture-content-01"
+     },
+     "generatorModel": "MODEL_PLACEHOLDER_M527",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "stepIndex": 3,
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "modelApiContentId": "fixture-content-01"
+    },
+    "plannerResponse": {
+     "messageId": "fixture-content-01",
+     "providerAssignedMessageId": "fixture-content-01",
+     "toolCalls": [
+      {
+       "id": "call_0000000000000000002",
+       "name": "run_command",
+       "argumentsJson": "{\"CommandLine\":\"touch approved2.txt\",\"WaitMsBeforeAsync\":5000,\"toolSummary\":\"Create approved2.txt file\"}",
+       "thinkingSignature": "<trimmed>"
+      }
+     ],
+     "stopReason": "STOP_REASON_STOP_PATTERN"
+    }
+   },
+   {
+    "type": "CORTEX_STEP_TYPE_RUN_COMMAND",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:28:03.348625Z",
+     "viewableAt": "2026-12-04T12:28:03.478505Z",
+     "finishedGeneratingAt": "2026-12-04T12:28:03.478505Z",
+     "startedAt": "2026-12-04T12:28:03.480003Z",
+     "completedAt": "2026-12-04T12:28:50.389167Z",
+     "source": "CORTEX_STEP_SOURCE_MODEL",
+     "toolCall": {
+      "id": "call_0000000000000000002",
+      "name": "run_command",
+      "argumentsJson": "{\"CommandLine\":\"touch approved2.txt\",\"WaitMsBeforeAsync\":5000,\"toolSummary\":\"Create approved2.txt file\"}",
+      "thinkingSignature": "<trimmed>"
+     },
+     "generatorModel": "MODEL_PLACEHOLDER_M527",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "stepIndex": 4,
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "preToolHookResults": [
+      {
+       "decision": "ask",
+       "reason": "lab bridge"
+      }
+     ],
+     "modelApiContentId": "fixture-content-05",
+     "toolSource": "CORTEX_COMPONENT_SOURCE_BUILTIN"
+    },
+    "permissions": {
+     "permissionGrants": [
+      {
+       "allow": true,
+       "action": "command",
+       "target": "touch approved2.txt",
+       "resource": {
+        "action": "command",
+        "target": "touch approved2.txt"
+       }
+      }
+     ]
+    },
+    "completedInteractions": [
+     {
+      "request": {
+       "permission": {
+        "resource": {
+         "action": "command",
+         "target": "touch approved2.txt"
+        },
+        "persistSuggestionType": "PERSIST_SUGGESTION_TYPE_SUGGESTED",
+        "suggestedPersistPattern": "touch",
+        "reason": "lab bridge",
+        "actionDescription": "Create approved2.txt file",
+        "triggerSource": {
+         "type": "TYPE_DEFAULT_FALLBACK"
+        },
+        "shellName": "zsh"
+       }
+      },
+      "response": {
+       "trajectoryId": "00000000-0000-4000-8000-000000000004",
+       "stepIndex": 4,
+       "permission": {
+        "allow": true
+       }
+      }
+     }
+    ],
+    "runCommand": {
+     "commandLine": "touch approved2.txt",
+     "proposedCommandLine": "touch approved2.txt",
+     "cwd": "/tmp/agylab/ws",
+     "waitMsBeforeAsync": "5000",
+     "blocking": true,
+     "exitCode": 0,
+     "combinedOutput": {
+      "full": "Command exited with code 0.\n\nNo output from the command."
+     },
+     "shellName": "zsh"
+    }
+   },
+   {
+    "type": "CORTEX_STEP_TYPE_PLANNER_RESPONSE",
+    "status": "CORTEX_STEP_STATUS_DONE",
+    "metadata": {
+     "createdAt": "2026-12-04T12:28:50.502268Z",
+     "viewableAt": "2026-12-04T12:28:51.971347Z",
+     "finishedGeneratingAt": "2026-12-04T12:28:52.084808Z",
+     "startedAt": "2026-12-04T12:28:52.084808Z",
+     "completedAt": "2026-12-04T12:28:52.084808Z",
+     "source": "CORTEX_STEP_SOURCE_MODEL",
+     "modelUsage": {
+      "model": "MODEL_PLACEHOLDER_M527",
+      "inputTokens": "2161",
+      "outputTokens": "10",
+      "thinkingOutputTokens": "8",
+      "responseOutputTokens": "2",
+      "cacheReadTokens": "7882",
+      "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+      "messageId": "fixture-content-07",
+      "responseHeader": "<trimmed>",
+      "responseId": "fixture-content-07",
+      "providerAssignedMessageId": "fixture-content-07"
+     },
+     "generatorModel": "MODEL_PLACEHOLDER_M527",
+     "executionId": "00000000-0000-4000-8000-000000000005",
+     "sourceTrajectoryStepInfo": {
+      "trajectoryId": "00000000-0000-4000-8000-000000000004",
+      "stepIndex": 5,
+      "metadataIndex": 1,
+      "cascadeId": "00000000-0000-4000-8000-000000000006"
+     },
+     "internalMetadata": "<trimmed>",
+     "modelApiContentId": "fixture-content-07"
+    },
+    "plannerResponse": {
+     "response": "done",
+     "modifiedResponse": "done",
+     "thinkingSignature": "<trimmed>",
+     "messageId": "fixture-content-07",
+     "providerAssignedMessageId": "fixture-content-07",
+     "stopReason": "STOP_REASON_STOP_PATTERN"
+    }
+   }
+  ]
+ }
+}

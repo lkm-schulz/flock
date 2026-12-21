@@ -1,0 +1,4253 @@
+{
+ "recorded_with": "herdr 0.9.5, API protocol 22",
+ "initial": {
+  "version": "0.9.5",
+  "protocol": 22,
+  "focused_workspace_id": "w1",
+  "focused_tab_id": "w1:t1",
+  "focused_pane_id": "w1:p1",
+  "workspaces": [
+   {
+    "workspace_id": "w1",
+    "number": 1,
+    "label": "alpha",
+    "focused": true,
+    "pane_count": 1,
+    "tab_count": 1,
+    "active_tab_id": "w1:t1",
+    "agent_status": "unknown"
+   }
+  ],
+  "tabs": [
+   {
+    "tab_id": "w1:t1",
+    "workspace_id": "w1",
+    "number": 1,
+    "label": "1",
+    "focused": true,
+    "pane_count": 1,
+    "agent_status": "unknown"
+   }
+  ],
+  "panes": [
+   {
+    "pane_id": "w1:p1",
+    "terminal_id": "term_6607512aab32a1",
+    "workspace_id": "w1",
+    "tab_id": "w1:t1",
+    "focused": true,
+    "cwd": "/private/tmp",
+    "foreground_cwd": "/private/tmp",
+    "agent_status": "unknown",
+    "scroll": {
+     "offset_from_bottom": 0,
+     "max_offset_from_bottom": 0,
+     "viewport_rows": 40
+    },
+    "revision": 0
+   }
+  ],
+  "layouts": [
+   {
+    "workspace_id": "w1",
+    "tab_id": "w1:t1",
+    "zoomed": false,
+    "area": {
+     "x": 0,
+     "y": 0,
+     "width": 120,
+     "height": 40
+    },
+    "focused_pane_id": "w1:p1",
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "focused": true,
+      "rect": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      }
+     }
+    ],
+    "splits": []
+   }
+  ],
+  "agents": []
+ },
+ "steps": [
+  {
+   "name": "create workspace beta without focus",
+   "events": [
+    {
+     "data": {
+      "type": "workspace_created",
+      "workspace": {
+       "active_tab_id": "w2:t1",
+       "agent_status": "unknown",
+       "focused": false,
+       "label": "beta",
+       "number": 2,
+       "pane_count": 1,
+       "tab_count": 1,
+       "workspace_id": "w2"
+      }
+     },
+     "event": "workspace_created"
+    },
+    {
+     "data": {
+      "tab": {
+       "agent_status": "unknown",
+       "focused": false,
+       "label": "1",
+       "number": 1,
+       "pane_count": 1,
+       "tab_id": "w2:t1",
+       "workspace_id": "w2"
+      },
+      "type": "tab_created"
+     },
+     "event": "tab_created"
+    },
+    {
+     "data": {
+      "pane": {
+       "agent_status": "unknown",
+       "cwd": "/private/tmp",
+       "focused": false,
+       "foreground_cwd": "/private/tmp",
+       "pane_id": "w2:p1",
+       "revision": 0,
+       "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+       },
+       "tab_id": "w2:t1",
+       "terminal_id": "term_6607512ba0e7d2",
+       "workspace_id": "w2"
+      },
+      "type": "pane_created"
+     },
+     "event": "pane_created"
+    },
+    {
+     "data": {
+      "layout": {
+       "area": {
+        "height": 40,
+        "width": 120,
+        "x": 0,
+        "y": 0
+       },
+       "focused_pane_id": "w2:p1",
+       "panes": [
+        {
+         "focused": true,
+         "pane_id": "w2:p1",
+         "rect": {
+          "height": 40,
+          "width": 120,
+          "x": 0,
+          "y": 0
+         }
+        }
+       ],
+       "splits": [],
+       "tab_id": "w2:t1",
+       "workspace_id": "w2",
+       "zoomed": false
+      },
+      "type": "layout_updated"
+     },
+     "event": "layout_updated"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta",
+      "focused": false,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "rename workspace beta",
+   "events": [
+    {
+     "data": {
+      "label": "beta-renamed",
+      "type": "workspace_renamed",
+      "workspace_id": "w2"
+     },
+     "event": "workspace_renamed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": false,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "split alpha root right without focus",
+   "events": [
+    {
+     "data": {
+      "pane": {
+       "agent_status": "unknown",
+       "cwd": "/private/tmp",
+       "focused": false,
+       "foreground_cwd": "/private/tmp",
+       "pane_id": "w1:p2",
+       "revision": 0,
+       "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 38
+       },
+       "tab_id": "w1:t1",
+       "terminal_id": "term_6607512d8cb3e3",
+       "workspace_id": "w1"
+      },
+      "type": "pane_created"
+     },
+     "event": "pane_created"
+    },
+    {
+     "data": {
+      "layout": {
+       "area": {
+        "height": 40,
+        "width": 120,
+        "x": 0,
+        "y": 0
+       },
+       "focused_pane_id": "w1:p1",
+       "panes": [
+        {
+         "focused": true,
+         "pane_id": "w1:p1",
+         "rect": {
+          "height": 40,
+          "width": 60,
+          "x": 0,
+          "y": 0
+         }
+        },
+        {
+         "focused": false,
+         "pane_id": "w1:p2",
+         "rect": {
+          "height": 40,
+          "width": 60,
+          "x": 60,
+          "y": 0
+         }
+        }
+       ],
+       "splits": [
+        {
+         "direction": "right",
+         "id": "split_0_root",
+         "ratio": 0.5,
+         "rect": {
+          "height": 40,
+          "width": 120,
+          "x": 0,
+          "y": 0
+         }
+        }
+       ],
+       "tab_id": "w1:t1",
+       "workspace_id": "w1",
+       "zoomed": false
+      },
+      "type": "layout_updated"
+     },
+     "event": "layout_updated"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": false,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": false,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "create tab in beta without focus",
+   "events": [
+    {
+     "data": {
+      "tab": {
+       "agent_status": "unknown",
+       "focused": false,
+       "label": "second",
+       "number": 2,
+       "pane_count": 1,
+       "tab_id": "w2:t2",
+       "workspace_id": "w2"
+      },
+      "type": "tab_created"
+     },
+     "event": "tab_created"
+    },
+    {
+     "data": {
+      "pane": {
+       "agent_status": "unknown",
+       "cwd": "/private/tmp",
+       "focused": false,
+       "foreground_cwd": "/private/tmp",
+       "pane_id": "w2:p2",
+       "revision": 0,
+       "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+       },
+       "tab_id": "w2:t2",
+       "terminal_id": "term_6607512e82a754",
+       "workspace_id": "w2"
+      },
+      "type": "pane_created"
+     },
+     "event": "pane_created"
+    },
+    {
+     "data": {
+      "layout": {
+       "area": {
+        "height": 40,
+        "width": 120,
+        "x": 0,
+        "y": 0
+       },
+       "focused_pane_id": "w2:p2",
+       "panes": [
+        {
+         "focused": true,
+         "pane_id": "w2:p2",
+         "rect": {
+          "height": 40,
+          "width": 120,
+          "x": 0,
+          "y": 0
+         }
+        }
+       ],
+       "splits": [],
+       "tab_id": "w2:t2",
+       "workspace_id": "w2",
+       "zoomed": false
+      },
+      "type": "layout_updated"
+     },
+     "event": "layout_updated"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": false,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "rename tab",
+   "events": [
+    {
+     "data": {
+      "label": "second-renamed",
+      "tab_id": "w2:t2",
+      "type": "tab_renamed",
+      "workspace_id": "w2"
+     },
+     "event": "tab_renamed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": false,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "focus tab in other workspace",
+   "events": [
+    {
+     "data": {
+      "type": "workspace_focused",
+      "workspace_id": "w2"
+     },
+     "event": "workspace_focused"
+    },
+    {
+     "data": {
+      "tab_id": "w2:t2",
+      "type": "tab_focused",
+      "workspace_id": "w2"
+     },
+     "event": "tab_focused"
+    },
+    {
+     "data": {
+      "pane_id": "w2:p2",
+      "type": "pane_focused",
+      "workspace_id": "w2"
+     },
+     "event": "pane_focused"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": false,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "focus split pane in alpha",
+   "events": [
+    {
+     "data": {
+      "type": "workspace_focused",
+      "workspace_id": "w1"
+     },
+     "event": "workspace_focused"
+    },
+    {
+     "data": {
+      "tab_id": "w1:t1",
+      "type": "tab_focused",
+      "workspace_id": "w1"
+     },
+     "event": "tab_focused"
+    },
+    {
+     "data": {
+      "pane_id": "w1:p2",
+      "type": "pane_focused",
+      "workspace_id": "w1"
+     },
+     "event": "pane_focused"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "focus workspace beta",
+   "events": [
+    {
+     "data": {
+      "type": "workspace_focused",
+      "workspace_id": "w2"
+     },
+     "event": "workspace_focused"
+    },
+    {
+     "data": {
+      "tab_id": "w2:t2",
+      "type": "tab_focused",
+      "workspace_id": "w2"
+     },
+     "event": "tab_focused"
+    },
+    {
+     "data": {
+      "pane_id": "w2:p2",
+      "type": "pane_focused",
+      "workspace_id": "w2"
+     },
+     "event": "pane_focused"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "change title and cwd of alpha root",
+   "events": [
+    {
+     "data": {
+      "pane": {
+       "agent_status": "unknown",
+       "cwd": "/usr",
+       "focused": false,
+       "foreground_cwd": "/usr",
+       "pane_id": "w1:p1",
+       "revision": 1,
+       "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+       },
+       "tab_id": "w1:t1",
+       "terminal_id": "term_6607512aab32a1",
+       "terminal_title": "fixture-title",
+       "terminal_title_stripped": "fixture-title",
+       "workspace_id": "w1"
+      },
+      "type": "pane_updated"
+     },
+     "event": "pane_updated"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "agent reports working",
+   "events": [
+    {
+     "data": {
+      "agent": "claude",
+      "agent_status": "working",
+      "pane_id": "w1:p2",
+      "workspace_id": "w1"
+     },
+     "event": "pane.agent_status_changed"
+    },
+    {
+     "data": {
+      "agent": "claude",
+      "pane_id": "w1:p2",
+      "type": "pane_agent_detected",
+      "workspace_id": "w1"
+     },
+     "event": "pane_agent_detected"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "working"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "working"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent": "claude",
+      "agent_status": "working",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": [
+     {
+      "terminal_id": "term_6607512d8cb3e3",
+      "agent": "claude",
+      "agent_status": "working",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "pane_id": "w1:p2",
+      "focused": false,
+      "state_change_seq": 1,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "revision": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "agent reports idle",
+   "events": [
+    {
+     "data": {
+      "agent": "claude",
+      "agent_status": "done",
+      "pane_id": "w1:p2",
+      "workspace_id": "w1"
+     },
+     "event": "pane.agent_status_changed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "done"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "done"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent": "claude",
+      "agent_status": "done",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": [
+     {
+      "terminal_id": "term_6607512d8cb3e3",
+      "agent": "claude",
+      "agent_status": "done",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "pane_id": "w1:p2",
+      "focused": false,
+      "state_change_seq": 2,
+      "completion_seq": 2,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "revision": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "agent reports blocked",
+   "events": [
+    {
+     "data": {
+      "agent": "claude",
+      "agent_status": "blocked",
+      "pane_id": "w1:p2",
+      "workspace_id": "w1"
+     },
+     "event": "pane.agent_status_changed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "blocked"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "blocked"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent": "claude",
+      "agent_status": "blocked",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": [
+     {
+      "terminal_id": "term_6607512d8cb3e3",
+      "agent": "claude",
+      "agent_status": "blocked",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "pane_id": "w1:p2",
+      "focused": false,
+      "state_change_seq": 3,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "revision": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "agent reports working again",
+   "events": [
+    {
+     "data": {
+      "agent": "claude",
+      "agent_status": "working",
+      "pane_id": "w1:p2",
+      "workspace_id": "w1"
+     },
+     "event": "pane.agent_status_changed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "working"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "working"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent": "claude",
+      "agent_status": "working",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": [
+     {
+      "terminal_id": "term_6607512d8cb3e3",
+      "agent": "claude",
+      "agent_status": "working",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "pane_id": "w1:p2",
+      "focused": false,
+      "state_change_seq": 4,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "revision": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "agent released",
+   "events": [
+    {
+     "data": {
+      "agent": "claude",
+      "agent_status": "unknown",
+      "pane_id": "w1:p2",
+      "workspace_id": "w1"
+     },
+     "event": "pane.agent_status_changed"
+    },
+    {
+     "data": {
+      "agent": "claude",
+      "final_status": "unknown",
+      "pane_id": "w1:p2",
+      "released": true,
+      "type": "pane_agent_detected",
+      "workspace_id": "w1"
+     },
+     "event": "pane_agent_detected"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "rename pane",
+   "events": [],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 2,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 2,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "label": "named",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w1:p2",
+      "terminal_id": "term_6607512d8cb3e3",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 38
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p2",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": false,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       },
+       {
+        "pane_id": "w1:p2",
+        "focused": true,
+        "rect": {
+         "x": 60,
+         "y": 0,
+         "width": 60,
+         "height": 40
+        }
+       }
+      ],
+      "splits": [
+       {
+        "id": "split_0_root",
+        "direction": "right",
+        "ratio": 0.5,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ]
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "close unfocused split pane",
+   "events": [
+    {
+     "data": {
+      "layout": {
+       "area": {
+        "height": 40,
+        "width": 120,
+        "x": 0,
+        "y": 0
+       },
+       "focused_pane_id": "w1:p1",
+       "panes": [
+        {
+         "focused": true,
+         "pane_id": "w1:p1",
+         "rect": {
+          "height": 40,
+          "width": 120,
+          "x": 0,
+          "y": 0
+         }
+        }
+       ],
+       "splits": [],
+       "tab_id": "w1:t1",
+       "workspace_id": "w1",
+       "zoomed": false
+      },
+      "type": "layout_updated"
+     },
+     "event": "layout_updated"
+    },
+    {
+     "data": {
+      "pane_id": "w1:p2",
+      "type": "pane_closed",
+      "workspace_id": "w1"
+     },
+     "event": "pane_closed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t2",
+    "focused_pane_id": "w2:p2",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 2,
+      "tab_count": 2,
+      "active_tab_id": "w2:t2",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t2",
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "second-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "label": "named",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": false,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     },
+     {
+      "pane_id": "w2:p2",
+      "terminal_id": "term_6607512e82a754",
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t2",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p2",
+      "panes": [
+       {
+        "pane_id": "w2:p2",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "close focused tab",
+   "events": [
+    {
+     "data": {
+      "tab_id": "w2:t2",
+      "type": "tab_closed",
+      "workspace_id": "w2"
+     },
+     "event": "tab_closed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w2",
+    "focused_tab_id": "w2:t1",
+    "focused_pane_id": "w2:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": false,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     },
+     {
+      "workspace_id": "w2",
+      "number": 2,
+      "label": "beta-renamed",
+      "focused": true,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w2:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": false,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     },
+     {
+      "tab_id": "w2:t1",
+      "workspace_id": "w2",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": false,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "label": "named",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     },
+     {
+      "pane_id": "w2:p1",
+      "terminal_id": "term_6607512ba0e7d2",
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "focused": true,
+      "cwd": "/private/tmp",
+      "foreground_cwd": "/private/tmp",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 0
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     },
+     {
+      "workspace_id": "w2",
+      "tab_id": "w2:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w2:p1",
+      "panes": [
+       {
+        "pane_id": "w2:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  },
+  {
+   "name": "close focused workspace",
+   "events": [
+    {
+     "data": {
+      "type": "workspace_closed",
+      "workspace": {
+       "active_tab_id": "w2:t1",
+       "agent_status": "unknown",
+       "focused": true,
+       "label": "beta-renamed",
+       "number": 2,
+       "pane_count": 1,
+       "tab_count": 1,
+       "workspace_id": "w2"
+      },
+      "workspace_id": "w2"
+     },
+     "event": "workspace_closed"
+    }
+   ],
+   "snapshot": {
+    "version": "0.9.5",
+    "protocol": 22,
+    "focused_workspace_id": "w1",
+    "focused_tab_id": "w1:t1",
+    "focused_pane_id": "w1:p1",
+    "workspaces": [
+     {
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "alpha",
+      "focused": true,
+      "pane_count": 1,
+      "tab_count": 1,
+      "active_tab_id": "w1:t1",
+      "agent_status": "unknown"
+     }
+    ],
+    "tabs": [
+     {
+      "tab_id": "w1:t1",
+      "workspace_id": "w1",
+      "number": 1,
+      "label": "1",
+      "focused": true,
+      "pane_count": 1,
+      "agent_status": "unknown"
+     }
+    ],
+    "panes": [
+     {
+      "pane_id": "w1:p1",
+      "terminal_id": "term_6607512aab32a1",
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "focused": true,
+      "cwd": "/usr",
+      "foreground_cwd": "/usr",
+      "label": "named",
+      "terminal_title": "fixture-title",
+      "terminal_title_stripped": "fixture-title",
+      "agent_status": "unknown",
+      "scroll": {
+       "offset_from_bottom": 0,
+       "max_offset_from_bottom": 0,
+       "viewport_rows": 40
+      },
+      "revision": 1
+     }
+    ],
+    "layouts": [
+     {
+      "workspace_id": "w1",
+      "tab_id": "w1:t1",
+      "zoomed": false,
+      "area": {
+       "x": 0,
+       "y": 0,
+       "width": 120,
+       "height": 40
+      },
+      "focused_pane_id": "w1:p1",
+      "panes": [
+       {
+        "pane_id": "w1:p1",
+        "focused": true,
+        "rect": {
+         "x": 0,
+         "y": 0,
+         "width": 120,
+         "height": 40
+        }
+       }
+      ],
+      "splits": []
+     }
+    ],
+    "agents": []
+   }
+  }
+ ]
+}

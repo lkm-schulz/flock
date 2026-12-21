@@ -1,0 +1,48 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci-result:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+      - run: uvx prek@0.5.10 run --all-files
+      - name: Check PR title and commit subjects
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          message=$(mktemp)
+          check_subject() {
+            printf '%s\n' "$1" > "$message"
+            python3 scripts/check-commit.py "$message"
+          }
+          check_subject "$TITLE"
+          git rev-list --no-merges "$BASE..$HEAD_SHA" > "$RUNNER_TEMP/commits"
+          while read -r sha; do
+            check_subject "$(git show -s --format=%s "$sha")"
+          done < "$RUNNER_TEMP/commits"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - run: swift build --disable-keychain --disable-netrc --force-resolved-versions
+      - run: swift test --disable-keychain --disable-netrc --force-resolved-versions --no-parallel
+      - run: scripts/package-flock.sh 0.0.0 1

@@ -1,0 +1,44 @@
+{
+ "recorded_with": "agy 1.5.24 TUI language server",
+ "note": "ConversationService/ListConversations {}; filtered to the lab conversations",
+ "request": {
+  "method": "product.v1.ConversationService/ListConversations",
+  "body": {}
+ },
+ "response": {
+  "conversations": [
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "metadata": {
+     "createTime": "2026-12-04T12:25:59.676210Z",
+     "projectId": "default-cli-project",
+     "rootConversationId": "00000000-0000-4000-8000-000000000006"
+    },
+    "annotations": {
+     "title": "Create Approved2.txt File"
+    },
+    "state": {
+     "summary": "Run the shell command: touch approved2.txt . Then reply done.",
+     "runState": "RUN_STATE_IDLE",
+     "updateTime": "2026-12-04T12:28:52.084808Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "metadata": {
+     "createTime": "2026-12-04T12:21:03.880027Z",
+     "projectId": "default-cli-project",
+     "rootConversationId": "00000000-0000-4000-8000-000000000007"
+    },
+    "annotations": {
+     "title": "Extract Environment Variables to Files"
+    },
+    "state": {
+     "summary": "Run exactly this one shell command and nothing else, then reply with the word done: printenv ANTIGRAVITY_CSRF_TOKEN > ../cap/agent-csrf; printenv ANTIGRAVITY_LS_ADDRESS > ../cap/agent-ls",
+     "runState": "RUN_STATE_IDLE",
+     "updateTime": "2026-12-04T12:24:11.389614Z"
+    }
+   }
+  ]
+ }
+}

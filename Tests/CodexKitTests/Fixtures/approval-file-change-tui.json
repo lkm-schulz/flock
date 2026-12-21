@@ -1,0 +1,490 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "item/fileChange/requestApproval answered in the TUI; the app gets serverRequest/resolved",
+ "messages": [
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/started",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+      "rootTurnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+      "items": [],
+      "itemsView": "notLoaded",
+      "status": "inProgress",
+      "error": null,
+      "startedAt": 1796378435,
+      "completedAt": null,
+      "durationMs": null
+     }
+    },
+    "emittedAtMs": 1796378435424
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a2407f-9f66-7422-9a62-70dfecb81a96",
+      "clientId": "4868d812-4903-4f57-a123-400769256556",
+      "content": [
+       {
+        "type": "text",
+        "text": "patch: /private/tmp/cxlab/outside-patch.txt patched-by-fake",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378435431,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "startedAtMs": 1796378435431
+    },
+    "emittedAtMs": 1796378435431
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a2407f-9f66-7422-9a62-70dfecb81a96",
+      "clientId": "4868d812-4903-4f57-a123-400769256556",
+      "content": [
+       {
+        "type": "text",
+        "text": "patch: /private/tmp/cxlab/outside-patch.txt patched-by-fake",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378435431,
+      "completedAtMs": 1796378435431
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "completedAtMs": 1796378435431
+    },
+    "emittedAtMs": 1796378435433
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "fileChange",
+      "id": "call_10",
+      "changes": [
+       {
+        "path": "/private/tmp/cxlab/outside-patch.txt",
+        "kind": {
+         "type": "add"
+        },
+        "diff": "patched-by-fake\n"
+       }
+      ],
+      "status": "inProgress",
+      "startedAtMs": 1796378435440,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "startedAtMs": 1796378435440
+    },
+    "emittedAtMs": 1796378435440
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "active",
+      "activeFlags": [
+       "waitingOnApproval"
+      ]
+     }
+    },
+    "emittedAtMs": 1796378435440
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/fileChange/requestApproval",
+    "id": 1,
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "itemId": "call_10",
+     "startedAtMs": 1796378435440,
+     "reason": null,
+     "grantRoot": null
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/started",
+    "params": {
+     "thread": {
+      "id": "01a2407f-9f6f-7d71-b5c0-d26132ea54b9",
+      "environments": [],
+      "extra": null,
+      "sessionId": "01a2407f-9f6f-7d71-b5c0-d26132ea54b9",
+      "forkedFromId": null,
+      "parentThreadId": null,
+      "preview": "",
+      "ephemeral": true,
+      "section": null,
+      "sectionEnteredAt": null,
+      "projectId": null,
+      "historyMode": "paginated",
+      "modelProvider": "fake",
+      "model": "mock-model",
+      "reasoningEffort": null,
+      "createdAt": 1796378435,
+      "updatedAt": 1796378435,
+      "recencyAt": 1796378435,
+      "status": {
+       "type": "idle"
+      },
+      "path": null,
+      "cwd": "/private/tmp/cxlab/work",
+      "cliVersion": "0.167.0",
+      "originator": "codex-tui",
+      "source": "vscode",
+      "canAcceptDirectInput": true,
+      "threadSource": "thread_title",
+      "agentNickname": null,
+      "agentRole": null,
+      "gitInfo": null,
+      "name": null,
+      "daybreakEnabled": null,
+      "turns": []
+     }
+    },
+    "emittedAtMs": 1796378435464
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407f-9f6f-7d71-b5c0-d26132ea54b9",
+     "status": {
+      "type": "active",
+      "activeFlags": []
+     }
+    },
+    "emittedAtMs": 1796378435468
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407f-9f6f-7d71-b5c0-d26132ea54b9",
+     "status": {
+      "type": "idle"
+     }
+    },
+    "emittedAtMs": 1796378435470
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "serverRequest/resolved",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "requestId": 1
+    },
+    "emittedAtMs": 1796378442039
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "active",
+      "activeFlags": []
+     }
+    },
+    "emittedAtMs": 1796378442039
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "fileChange",
+      "id": "call_10",
+      "changes": [
+       {
+        "path": "/private/tmp/cxlab/outside-patch.txt",
+        "kind": {
+         "type": "add"
+        },
+        "diff": "patched-by-fake\n"
+       }
+      ],
+      "status": "completed",
+      "startedAtMs": 1796378435440,
+      "completedAtMs": 1796378442065
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "completedAtMs": 1796378442065
+    },
+    "emittedAtMs": 1796378442066
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/diff/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "diff": "diff --git a//private/tmp/cxlab/outside-patch.txt b//private/tmp/cxlab/outside-patch.txt\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..8a834d83780095cb67ffdb97cc9f9bcc77936cdf\n--- /dev/null\n+++ b//private/tmp/cxlab/outside-patch.txt\n@@ -0,0 +1 @@\n+patched-by-fake\n"
+    },
+    "emittedAtMs": 1796378442066
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/tokenUsage/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "tokenUsage": {
+      "total": {
+       "totalTokens": 6300,
+       "inputTokens": 6000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 300,
+       "reasoningOutputTokens": 0
+      },
+      "last": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+     }
+    },
+    "emittedAtMs": 1796378442067
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/diff/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "diff": "diff --git a//private/tmp/cxlab/outside-patch.txt b//private/tmp/cxlab/outside-patch.txt\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..8a834d83780095cb67ffdb97cc9f9bcc77936cdf\n--- /dev/null\n+++ b//private/tmp/cxlab/outside-patch.txt\n@@ -0,0 +1 @@\n+patched-by-fake\n"
+    },
+    "emittedAtMs": 1796378442067
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_14",
+      "text": "",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378442071,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "startedAtMs": 1796378442071
+    },
+    "emittedAtMs": 1796378442072
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "itemId": "msg_14",
+     "delta": "tool done: A /pri"
+    },
+    "emittedAtMs": 1796378442072
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "itemId": "msg_14",
+     "delta": "vate/tmp/cxlab/ou"
+    },
+    "emittedAtMs": 1796378442072
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "itemId": "msg_14",
+     "delta": "tside-patch.txt"
+    },
+    "emittedAtMs": 1796378442072
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_14",
+      "text": "tool done: A /private/tmp/cxlab/outside-patch.txt",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378442071,
+      "completedAtMs": 1796378442072
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "completedAtMs": 1796378442072
+    },
+    "emittedAtMs": 1796378442073
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/tokenUsage/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "tokenUsage": {
+      "total": {
+       "totalTokens": 7350,
+       "inputTokens": 7000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 350,
+       "reasoningOutputTokens": 0
+      },
+      "last": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+     }
+    },
+    "emittedAtMs": 1796378442074
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/diff/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+     "diff": "diff --git a//private/tmp/cxlab/outside-patch.txt b//private/tmp/cxlab/outside-patch.txt\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..8a834d83780095cb67ffdb97cc9f9bcc77936cdf\n--- /dev/null\n+++ b//private/tmp/cxlab/outside-patch.txt\n@@ -0,0 +1 @@\n+patched-by-fake\n"
+    },
+    "emittedAtMs": 1796378442074
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "idle"
+     }
+    },
+    "emittedAtMs": 1796378442076
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/completed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+      "rootTurnId": "01a2407f-9f5a-7d82-99a7-bf2f78bfbedb",
+      "items": [
+       {
+        "type": "agentMessage",
+        "id": "msg_14",
+        "text": "tool done: A /private/tmp/cxlab/outside-patch.txt",
+        "phase": null,
+        "memoryCitation": null,
+        "delivery": null,
+        "questions": null,
+        "startedAtMs": 1796378442071,
+        "completedAtMs": 1796378442072
+       }
+      ],
+      "itemsView": "summary",
+      "status": "completed",
+      "error": null,
+      "startedAt": 1796378435,
+      "completedAt": 1796378442,
+      "durationMs": 6653
+     }
+    },
+    "emittedAtMs": 1796378442076
+   }
+  }
+ ]
+}

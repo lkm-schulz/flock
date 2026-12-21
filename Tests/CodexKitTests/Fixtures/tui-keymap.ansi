@@ -1,0 +1,40 @@
+[0m[1m[2m[38;2;238;238;238m[48;2;68;68;68m› [0m[38;2;238;238;238m[48;2;68;68;68mfirst prompt                                                                                                         [0m
+[0m[2m  Worked for <1s • 13:22                                                                                               [0m
+ 
+[0m[2m• [0mConversation reverted to this point. File changes are unchanged.
+ 
+ 
+  [0m[1mKeymap[0m
+  [0m[2mAll configurable shortcuts.[0m
+  [0m[2m180 actions, 0 customized, 7 unbound.[0m
+ 
+  [0m[1m[4m All [0m [0m[2m Common [0m [0m[2m Customized (0) [0m [0m[2m Unbound (7) [0m [0m[2m App [0m [0m[2m Composer [0m [0m[2m Editor [0m [0m[2m Vim [0m [0m[2m Navigation [0m [0m[2m Agents [0m [0m[2m Approval [0m    [0m[2m›[0m
+ 
+  [0m[2mType to search shortcuts[0m
+ 
+[0m[1m[7m› [0m[7mGlobal       [0m[1m[7m [0m[7m [0m[1m[7mFocus Main Composer        [0m[7mleader c (ctrl-x c)[0m[1m[7m                                                        [0m
+  [0m[2mGlobal         [0mFocus Sidebar Tabs         [0m[2mleader t (ctrl-x t)[0m
+  [0m[2mGlobal         [0mFocus Sidebar Content      [0m[2mleader s (ctrl-x s)[0m
+  [0m[2mGlobal         [0mHide Pane                  [0m[2mleader - (ctrl-x -)[0m
+  [0m[2mGlobal         [0mClose Sidebar Tab          [0m[2mleader w (ctrl-x w)[0m
+  [0m[2mGlobal         [0mSidebar Up                 [0m[2mleader shift-tab (ctrl-x shift-tab), leader up (ctrl-x up), leader k (ctrl…[0m
+  [0m[2mGlobal         [0mSidebar Down               [0m[2mleader tab (ctrl-x tab), leader down (ctrl-x down), leader j (ctrl-x j)[0m
+  [0m[2mGlobal         [0mFocus Pane Left            [0m[2mleader left (ctrl-x left), leader h (ctrl-x h)[0m
+  [0m[2mGlobal         [0mFocus Pane Right           [0m[2mleader right (ctrl-x right), leader l (ctrl-x l)[0m
+  [0m[2mGlobal         [0mMinimize Pane Width        [0m[2mleader , (ctrl-x ,)[0m
+  [0m[2mGlobal         [0mMaximize Pane Width        [0m[2mleader . (ctrl-x .)[0m
+  [0m[2mGlobal         [0mEqualize Pane Widths       [0m[2mleader = (ctrl-x =)[0m
+  [0m[2mGlobal         [0mResize Panes               [0m[2mleader r (ctrl-x r)[0m
+  [0m[2mGlobal         [0mMove Divider Left          [0m[2mleader shift-h (ctrl-x shift-h)[0m
+  [0m[2mGlobal         [0mMove Divider Right         [0m[2mleader shift-l (ctrl-x shift-l)[0m
+  [0m[2mGlobal         [0mToggle Pane Zoom           [0m[2mleader z (ctrl-x z)[0m
+  [0m[2mGlobal         [0mOpen Agents                [0m[2mleader a (ctrl-x a)[0m
+  [0m[2mGlobal         [0mOpen Transcript            [0m[2mctrl-t[0m
+  [0m[2mGlobal         [0mFind Transcript            [0m[2mf3[0m
+  [0m[2mGlobal         [0mFocus Activity             [0m[2mf4[0m
+  [0m[2mGlobal       [0m [0m[2m [0mOpen External Editor       [0m[2mctrl-g[0m
+  [0m[2mGlobal       [0m [0m[2m [0mCopy                       [0m[2mctrl-o[0m
+  [0m[2mGlobal         [0mClear Terminal             [0m[2mctrl-l[0m
+  [0m[2mGlobal       - [0mToggle Vim Mode            [0m[2munbound[0m
+[0m[38;2;99;168;248m↓[0m
+  [0m[1mleft/right [0mgroup · [0m[1menter [0medit shortcut · [0m[1m* [0mcustom · [0m[1m- [0munbound · [0m[1mesc [0mclose[0m[2m                                            [0m

@@ -1,0 +1,3 @@
+* text=auto
+Sources/HerdrViewUI/Resources/mermaid.min.js -text -diff linguist-vendored
+Tests/CodexKitTests/Fixtures/*.ansi -text -whitespace

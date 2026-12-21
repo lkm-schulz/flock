@@ -1,0 +1,85 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "initialize, initialized, thread/loaded/list, thread/list (before the first turn of the TUI thread)",
+ "messages": [
+  {
+   "dir": "out",
+   "msg": {
+    "jsonrpc": "2.0",
+    "id": 0,
+    "method": "initialize",
+    "params": {
+     "clientInfo": {
+      "name": "herdr_view_probe",
+      "title": "HerdrView probe",
+      "version": "0.0.1"
+     },
+     "capabilities": {
+      "experimentalApi": true
+     }
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 0,
+    "result": {
+     "userAgent": "codex-tui/0.167.0 (Mac OS 27.2.1; arm64) herdr/0.9.5 (herdr_view_probe; 0.0.1)",
+     "codexHome": "/private/tmp/cxlab/ch",
+     "platformFamily": "unix",
+     "platformOs": "macos"
+    }
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "jsonrpc": "2.0",
+    "method": "initialized"
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/loaded/list",
+    "params": {},
+    "jsonrpc": "2.0",
+    "id": 101
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/list",
+    "params": {},
+    "jsonrpc": "2.0",
+    "id": 102
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 101,
+    "result": {
+     "data": [
+      "01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+     ],
+     "nextCursor": null
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 102,
+    "result": {
+     "data": [],
+     "readStates": {},
+     "nextCursor": null,
+     "backwardsCursor": null
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+import FlockKit
+import HerdrKit
+import HerdrViewUI
+import ShellKit
+import SwiftUI
+
+@MainActor @Observable
+final class FlockScene: SessionWindow {
+    let sessionStore: SessionCatalogStore
+    let windows: WindowStore
+    var window = FlockWindow()
+    var editor: Edit?
+    var drafts: [WorkspaceID: SessionDraft] = [:]
+    var recent = false
+    var archivePreview: ArchivePreview.Request?
+
+    func searchMessages(_ query: String, workspace: String?, limit: Int) async throws -> [MessageHit] {
+        try await FlockClient().searchMessages(query, workspace: workspace, limit: limit)
+    }
+
+    func previewArchive(_ hit: MessageHit, restored: @escaping @MainActor () -> Void) {
+        archivePreview = .init(hit: hit, restored: restored)
+    }
+
+    var discovery = false
+    var naming = false
+    var name = ""
+    private var forking: Set<String> = []
+    var pending: String?
+    private var popover: NSPopover?
+
+    init(sessionStore: SessionCatalogStore, windows: WindowStore) {
+        self.sessionStore = sessionStore
+        self.windows = windows
+    }
+
+    func controls(layout: Binding<SplitLayout>, collapsedWorkspaces: Binding<Set<WorkspaceID>>, token: UUID?) -> AnyView {
+        AnyView(WindowControls(scene: self, layout: layout, collapsedWorkspaces: collapsedWorkspaces, token: token))
+    }
+
+    func workspaceDirectory(_ workspace: WorkspaceID) -> String? {
+        sessionStore.catalog.workspaces.first { $0.id == workspace.rawValue }?.directory
+    }
+
+    func landing(_ workspace: WorkspaceID, shortcuts: Bool,
+                 selectWorkspace: @escaping @MainActor (WorkspaceID) -> Void,
+                 finish: (@MainActor (PaneID?) -> Void)?) -> AnyView {
+        AnyView(WorkspaceLanding(scene: self, workspace: workspace, shortcuts: shortcuts,
+                                 selectWorkspace: selectWorkspace, finish: finish))
+    }
+
+    func sidebarFooter() -> AnyView {
+        AnyView(footer)
+    }
+
+    private var footer: some View {
+        VStack(alignment: .leading) {
+            if let error = sessionStore.connectionError ?? windows.recoveryError {
+                Text(error).foregroundStyle(.secondary)
+                if sessionStore.needsApproval {
+                    Button("Open System Settings") { BackgroundService.openSettings() }
+                }
+                Button("Retry") { Task { await self.sessionStore.refresh() } }
+            }
+            HStack {
+                Button("New Workspace", systemImage: "folder.badge.plus") { self.createWorkspace(directory: nil) }
+                    .labelStyle(.iconOnly).help("New workspace")
+                Menu {
+                    ForEach(Array(window.views.enumerated()), id: \.element.id) { index, view in
+                        Button(view.name ?? "Temporary View \(index + 1)") { self.window.selectView(view.id) }
+                    }
+                    Divider()
+                    Button("New View") { self.window.addView() }
+                    Button("Rename View…") {
+                        self.name = self.window.selectedView.name ?? ""
+                        self.naming = true
+                    }
+                    Button("Close View") { self.window.closeView(self.window.selectedViewID) }
+                    Divider()
+                    Button("Browse Herdr and Terminals…") { self.discovery = true }
+                } label: {
+                    if let name = window.selectedView.name {
+                        Text(verbatim: name).lineLimit(1)
+                    } else {
+                        Image(systemName: "rectangle.stack").accessibilityLabel("Views")
+                    }
+                }
+                .help("Switch or manage views")
+                .menuStyle(.borderlessButton)
+                Button("Recent", systemImage: "clock") { self.recent = true }.help("Recent sessions and workspaces")
+            }
+            .buttonStyle(.borderless)
+        }
+    }
+
+    func beginDraft(_ workspace: WorkspaceID, useWorkspaceDirectory: Bool) {
+        if let draft = drafts[workspace] {
+            draft.reopen(useWorkspaceDirectory: useWorkspaceDirectory)
+        } else {
+            drafts[workspace] = SessionDraft(directory: workspaceDirectory(workspace))
+        }
+    }
+
+    func draftDirectory(_ workspace: WorkspaceID, focused: Bool) -> String? {
+        drafts[workspace]?.sidebarDirectory(focused: focused)
+    }
+
+    private var reopenTask: Task<Void, Never>?
+
+    var canReopenSession: Bool {
+        sessionStore.catalog.workspaces.contains { space in
+            space.native && space.sessions.contains { $0.native && $0.archived == true }
+        }
+    }
+
+    func reopenSession() {
+        // Resolve the next session only after the previous resume updates the catalog.
+        let previous = reopenTask
+        reopenTask = Task {
+            await previous?.value
+            guard let id = sessionStore.catalog.archivedSessions.first?.session.id else { return }
+            do {
+                try await sessionStore.execute(.resume(id))
+                pending = id
+            } catch {
+                sessionStore.actionError = error.localizedDescription
+            }
+        }
+    }
+
+    func createWorkspace(directory: String?) {
+        editor = .workspace(directory: directory)
+    }
+
+    func moveSession(_ pane: PaneID, to workspace: WorkspaceID, before next: PaneID?) {
+        Task {
+            guard let source = sessionStore.snapshot.pane(pane), source.workspaceID != workspace else { return }
+            await sessionStore.apply(.move(session: pane.rawValue, workspace: workspace.rawValue))
+            // The manager appends. Resolve the insertion point in the returned sidebar order, excluding archived sessions.
+            guard let next, sessionStore.snapshot.pane(pane)?.workspaceID == workspace,
+                  let anchor = sessionStore.snapshot.pane(next)?.tabID,
+                  let index = sessionStore.snapshot.tabs(in: workspace).firstIndex(where: { $0.id == anchor })
+            else { return }
+            await sessionStore.apply(.reorder(id: pane.rawValue, index: index))
+        }
+    }
+
+    func sessionDirectory(_ pane: PaneID) async throws -> String {
+        guard let session = sessionStore.catalog.session(pane.rawValue) else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return try await Task.detached { try session.currentDirectory() }.value
+    }
+
+    func sessionMenu(_ pane: PaneID, archiveShortcut: KeyboardShortcut?) -> AnyView {
+        AnyView(menu(pane.rawValue, archiveShortcut: archiveShortcut))
+    }
+
+    @ViewBuilder private func menu(_ id: String, archiveShortcut: KeyboardShortcut?) -> some View {
+        if let session = sessionStore.catalog.session(id) {
+            if session.provider == nil {
+                ForEach(Provider.agents, id: \.self) { provider in
+                    Button("Start \(provider.name) Here") {
+                        Task {
+                            do {
+                                self.pending = try await self.sessionStore.execute(.launch(terminal: id, provider: provider, directory: nil))
+                            } catch { self.sessionStore.actionError = error.localizedDescription }
+                        }
+                    }
+                }
+            } else if session.status == "disconnected" {
+                Button("Reconnect") { Task { await self.sessionStore.apply(.resume(id)) } }
+            }
+            if session.provider != nil, session.status == "done" {
+                Button("Mark as Read", systemImage: "envelope.open") {
+                    Task { await self.sessionStore.apply(.seen(id)) }
+                }
+            } else if session.provider != nil, session.status == "idle", session.hasSent != false {
+                Button("Mark as Unread", systemImage: "envelope.badge") {
+                    Task { await self.sessionStore.apply(.unseen(id)) }
+                }
+            }
+            if session.native, session.provider != nil, session.hasSent != false, session.sessionID != nil {
+                Button(forking.contains(id) ? "Forking…" : "Fork session", systemImage: "arrow.triangle.branch") {
+                    guard self.forking.insert(id).inserted else { return }
+                    Task {
+                        defer { self.forking.remove(id) }
+                        do { self.pending = try await self.sessionStore.execute(.fork(session: id, beforePrompt: nil)) }
+                        catch { self.sessionStore.actionError = error.localizedDescription }
+                    }
+                }
+                .disabled(forking.contains(id) || !["idle", "done"].contains(session.status))
+            }
+            Menu("Move to Workspace") {
+                ForEach(sessionStore.catalog.openWorkspaces.filter { !$0.sessions.contains { $0.id == id } }) { space in
+                    Button(space.name) {
+                        self.moveSession(PaneID(rawValue: id), to: WorkspaceID(rawValue: space.id), before: nil)
+                    }
+                }
+            }
+            if let ref = session.sessionID {
+                Button("Copy Session ID") { Self.copy(ref) }
+            }
+            if let command = session.resumeCommand {
+                Button("Copy Resume Command") { Self.copy(command) }
+            }
+            Button {
+                Task { await self.sessionStore.apply(.archive(id)) }
+            } label: {
+                Label("Archive", systemImage: "archivebox")
+            }
+            .keyboardShortcut(archiveShortcut)
+        }
+    }
+
+    private static func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    func terminal(_ pane: PaneID, control: Bool, attended: Bool) -> AnyView {
+        if let session = sessionStore.catalog.session(pane.rawValue), session.provider == nil {
+            return AnyView(Terminal(session: session, control: control, attended: attended))
+        }
+        return AnyView(EmptyView())
+    }
+
+    func edit(_ pane: PaneID, from view: NSView) {
+        guard let session = sessionStore.catalog.session(pane.rawValue) else { return }
+        popover?.close()
+        let panel = NSPopover()
+        panel.behavior = .transient
+        let editor = SessionTitle(session: session, sessionStore: sessionStore) { [weak panel] in panel?.close() }
+        panel.contentViewController = NSHostingController(rootView: editor)
+        popover = panel
+        panel.show(relativeTo: view.bounds, of: view, preferredEdge: .minY)
+    }
+
+    func refreshSessions() async throws {
+        try await sessionStore.execute(.catalog)
+    }
+}
+
+private struct WindowControls: View {
+    @Bindable var scene: FlockScene
+    @Binding var layout: SplitLayout
+    @Binding var collapsedWorkspaces: Set<WorkspaceID>
+    let token: UUID?
+    @Environment(\.openWindow) private var openWindow
+    @SceneStorage("windowID") private var restoredID = ""
+    @State private var loaded = false
+
+    private var retired: Set<String> {
+        Set(scene.sessionStore.catalog.workspaces.flatMap(\.sessions).filter { $0.archived == true }.map(\.id))
+    }
+
+    var body: some View {
+        Color.clear
+            .background {
+                if loaded {
+                    Color.clear.onWindow { scene.windows.attach($0, to: scene.window.id) }
+                }
+            }
+            .onAppear {
+                guard !loaded else { return }
+                scene.window = scene.windows.claim(restoredID, token: token)
+                restoredID = scene.window.id.uuidString
+                scene.window.removeSessions(retired)
+                collapsedWorkspaces = Set(scene.window.collapsedWorkspaces.map(WorkspaceID.init(rawValue:)))
+                restore()
+                loaded = true
+                reveal()
+            }
+            .task {
+                // Let SwiftUI claim restored scenes before opening the windows missing after a crash.
+                await Task.yield()
+                guard loaded, !Task.isCancelled else { return }
+                for id in scene.windows.unclaimedWindows() { openWindow(id: "main", value: id) }
+            }
+            .onDisappear {
+                if loaded { scene.windows.release(scene.window.id) }
+                loaded = false
+            }
+            .onChange(of: scene.pending) { _, _ in reveal() }
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.willEnterFullScreenNotification)) { note in
+                guard let host = note.object as? NSWindow,
+                      let placement = scene.windows.placement(for: scene.window.id, enteringFullScreen: host) else { return }
+                scene.window.placement = placement
+            }
+            .onChange(of: scene.window.selectedViewID) { _, _ in restore() }
+            .onChange(of: collapsedWorkspaces) { _, ids in
+                guard loaded else { return }
+                scene.window.collapsedWorkspaces = Set(ids.map(\.rawValue))
+            }
+            .onChange(of: layout) { _, value in
+                guard loaded else { return }
+                scene.window.updateColumns(value.splits.map { split in
+                    (split.id, split.savedPane?.rawValue, split.landingWorkspace?.rawValue, split.weight)
+                }, focus: value.focused, zoomed: value.zoomed, recency: value.recency)
+            }
+            .onChange(of: scene.sessionStore.catalog.openWorkspaces.map(\.id)) { _, ids in
+                scene.drafts = scene.drafts.filter { ids.contains($0.key.rawValue) }
+            }
+            .onChange(of: retired) { _, ids in scene.window.removeSessions(ids) }
+            .onChange(of: scene.window) { previous, window in
+                scene.windows.save(window)
+                if previous.collapsedWorkspaces != window.collapsedWorkspaces,
+                   let error = scene.windows.recoveryError, scene.sessionStore.actionError == nil {
+                    scene.sessionStore.actionError = "Couldn’t save workspace visibility: \(error)"
+                }
+            }
+            .sheet(item: $scene.editor) { action in
+                Editor(edit: action, sessionStore: scene.sessionStore) { scene.pending = $0 }
+            }
+            .sheet(item: $scene.archivePreview) { request in
+                ArchivePreview(request: request, sessionStore: scene.sessionStore)
+            }
+            .sheet(isPresented: $scene.recent) {
+                Recent(sessionStore: scene.sessionStore) { scene.pending = $0 }
+            }
+            .sheet(isPresented: $scene.discovery) {
+                Discovery(sessionStore: scene.sessionStore) { scene.pending = $0 }
+            }
+            .alert("View Name", isPresented: $scene.naming) {
+                TextField("View name", text: $scene.name)
+                Button("Save") { scene.window.renameView(scene.window.selectedViewID, name: scene.name) }
+                Button("Cancel", role: .cancel) {}
+            }
+            .alert("Flock", isPresented: Binding(get: { scene.sessionStore.actionError != nil }, set: {
+                if !$0 { scene.sessionStore.actionError = nil }
+            })) { Button("OK") { scene.sessionStore.actionError = nil } }
+                message: { Text(scene.sessionStore.actionError ?? "") }
+    }
+
+    private func restore() {
+        let view = scene.window.selectedView
+        layout = SplitLayout(restoring: view.splits.map {
+            var split = Split(id: $0.id, pane: $0.sessionID.map(PaneID.init(rawValue:)), weight: $0.weight)
+            if let workspace = $0.landingWorkspace.map(WorkspaceID.init(rawValue:)) {
+                let snapshot = scene.sessionStore.snapshot
+                if let first = snapshot.tabs(in: workspace).first {
+                    split.pane = snapshot.panes(in: first.id).first?.id
+                } else if snapshot.workspace(workspace) != nil || scene.sessionStore.connection != .live {
+                    split.landingWorkspace = workspace
+                }
+            }
+            return split
+        }, focused: view.focusedSplitID, zoomed: view.zoomed ?? false, recency: view.recency ?? [])
+    }
+
+    private func reveal() {
+        guard loaded, let id = scene.pending else { return }
+        if scene.sessionStore.catalog.openWorkspaces.contains(where: { $0.id == id }) {
+            let workspace = WorkspaceID(rawValue: id)
+            let snapshot = scene.sessionStore.snapshot
+            if let tab = snapshot.tabs(in: workspace).first, let pane = snapshot.panes(in: tab.id).first {
+                layout.reveal(pane.id, target: .splitShowingPane)
+            } else {
+                layout.showLanding(workspace)
+            }
+        } else {
+            layout.reveal(PaneID(rawValue: id), target: .splitShowingPane)
+        }
+        scene.pending = nil
+    }
+}

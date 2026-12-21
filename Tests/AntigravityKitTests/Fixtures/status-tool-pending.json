@@ -1,0 +1,48 @@
+{
+ "cwd": "/tmp/agylab/ws",
+ "session_id": "00000000-0000-4000-8000-000000000003",
+ "conversation_id": "00000000-0000-4000-8000-000000000003",
+ "transcript_path": "/Users/me/.gemini/antigravity/brain/00000000-0000-4000-8000-000000000003/.system_generated/logs/transcript.jsonl",
+ "model": {
+  "id": "Gemini 4 Hydrogen (High)",
+  "display_name": "Gemini 4 Hydrogen (High)",
+  "effort": "high"
+ },
+ "workspace": {
+  "current_dir": "/tmp/agylab/ws",
+  "project_dir": "/tmp/agylab/ws"
+ },
+ "version": "1.5.24",
+ "context_window": {
+  "total_input_tokens": 14423,
+  "total_output_tokens": 388,
+  "context_window_size": 1048576,
+  "used_percentage": 1.3754844665527344,
+  "remaining_percentage": 98.62451553344727,
+  "current_usage": {
+   "input_tokens": 2340,
+   "output_tokens": 120,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 7908
+  }
+ },
+ "exceeds_200k_tokens": false,
+ "product": "antigravity",
+ "quota": {
+  "gemini-weekly": {
+   "remaining_fraction": 0.9362816,
+   "reset_time": "2026-12-11T11:01:09Z",
+   "reset_in_seconds": 596894
+  }
+ },
+ "agent_state": "tool_use",
+ "vcs": {
+  "type": "git"
+ },
+ "sandbox": {
+  "enabled": false
+ },
+ "plan_tier": "Antigravity Starter Quota",
+ "tool_confirmation_pending": true,
+ "terminal_width": 119
+}
