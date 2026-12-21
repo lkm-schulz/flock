@@ -56,7 +56,8 @@ public struct WindowKeyDispatcher<AgentTarget: Sendable & Hashable>: Sendable {
     /// `textInputFocused`: a text input has keyboard focus (`TextInputPolicy` applies to Herdr chords).
     /// `chatFocused`: the focused split shows a chat, and the keyboard is in its prompt or in no text input.
     public mutating func handle(
-        _ chord: KeyChord, at now: ContinuousClock.Instant = .now, textInputFocused: Bool, chatFocused: Bool
+        _ chord: KeyChord, at now: ContinuousClock.Instant = .now, textInputFocused: Bool, chatFocused: Bool,
+        isRepeat: Bool = false
     ) -> Outcome {
         if chat.isPending(at: now), chatFocused {
             agent.reset()
@@ -77,6 +78,8 @@ public struct WindowKeyDispatcher<AgentTarget: Sendable & Hashable>: Sendable {
             switch result {
             case let .matched(command, sequence):
                 if !chatFocused, sequence.count == 1, ShellKeyBindings.chatOnly(command, chord: chord) { return .passOn }
+                // Focus moves to a neighboring session after an archive.
+                if isRepeat, command == .closePane || command == .closeTab { return .swallowed }
                 return .window(command)
             case .pending, .cancelled: return .swallowed
             case .unmatched: break

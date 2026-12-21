@@ -1102,15 +1102,16 @@ final class WindowModel {
                 }
                 return event
             }
-            // NSEvent is not Sendable; only the chord and window number cross into the main actor.
+            // NSEvent is not Sendable.
             guard let chord = KeyChord(
                 keyCode: event.keyCode, modifierFlags: UInt(event.modifierFlags.rawValue),
                 charactersIgnoringModifiers: event.charactersIgnoringModifiers
             ) else { return event }
             let windowNumber = event.windowNumber
             let text = event.charactersIgnoringModifiers
+            let isRepeat = event.isARepeat
             let consumed = MainActor.assumeIsolated {
-                self?.handle(chord, windowNumber: windowNumber, text: text) ?? false
+                self?.handle(chord, windowNumber: windowNumber, text: text, isRepeat: isRepeat) ?? false
             }
             return consumed ? nil : event
         }
@@ -1488,7 +1489,7 @@ final class WindowModel {
 
     /// Whether the key press was a Herdr, chat or agent binding and is consumed (`WindowKeyDispatcher` policy).
     /// While the command bar is open, the bar takes its keys and every other key goes to its search field and the menu.
-    private func handle(_ chord: KeyChord, windowNumber: Int, text: String? = nil) -> Bool {
+    private func handle(_ chord: KeyChord, windowNumber: Int, text: String? = nil, isRepeat: Bool = false) -> Bool {
         guard let window, window.windowNumber == windowNumber, window.attachedSheet == nil else { return false }
         if sessionSwitcher != nil {
             if chord.modifiers == .ctrl, case let .character(key) = chord.key, let digit = key.wholeNumberValue {
@@ -1569,7 +1570,7 @@ final class WindowModel {
         let promptFocused = isPromptFocused
         // Another text input (search field, rename dialog) keeps its keys; the transcript or no responder do not.
         let chatFocused = focusedChatTarget != nil && (promptFocused || !textInputFocused)
-        let result = dispatcher.handle(chord, textInputFocused: textInputFocused, chatFocused: chatFocused)
+        let result = dispatcher.handle(chord, textInputFocused: textInputFocused, chatFocused: chatFocused, isRepeat: isRepeat)
         if case let .window(.cycleRecentSession(offset)) = result {
             cycleRecentSession(offset, holdingControl: chord.modifiers.contains(.ctrl))
             return true
@@ -1605,7 +1606,8 @@ extension HerdrTarget {
     enum Level { case workspace, tab, pane }
 
     static func requiresConfirmation(_ targets: [HerdrTarget], nativeSessions: Bool, defaults: UserDefaults = .standard) -> Bool {
-        guard nativeSessions, defaults.object(forKey: PreferenceKey.confirmArchive) as? Bool == false else { return true }
+        guard nativeSessions, defaults.object(forKey: PreferenceKey.confirmArchive) != nil,
+              !defaults.bool(forKey: PreferenceKey.confirmArchive) else { return true }
         return targets.contains { if case .workspace = $0 { true } else { false } }
     }
 

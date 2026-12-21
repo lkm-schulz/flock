@@ -38,6 +38,17 @@ struct FlockWindowShortcutsTests {
         #expect(route(["ctrl+tab"], in: model(["recent_session": []])) == .passOn)
     }
 
+    @Test func holdingArchiveDoesNotArchiveTheNextSession() {
+        for text in ["ctrl+shift+w", "shift+cmd+w"] {
+            let shortcuts = model(["archive_session": [text]])
+            var dispatcher = WindowKeyDispatcher<String>(bindings: shortcuts.bindings, chat: .defaults)
+            #expect(dispatcher.handle(key(text), textInputFocused: true, chatFocused: true) == .window(.closePane))
+            #expect(dispatcher.handle(key(text), textInputFocused: true, chatFocused: true, isRepeat: true) == .swallowed)
+            #expect(dispatcher.handle(key("ctrl+tab"), textInputFocused: true, chatFocused: true, isRepeat: true)
+                == .window(.cycleRecentSession(offset: 1)))
+        }
+    }
+
     @Test func closeAndArchiveShortcutsAreDistinct() {
         for enabled in [false, true] {
             let shortcuts = model(enabled: enabled)

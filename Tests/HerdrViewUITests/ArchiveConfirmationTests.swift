@@ -18,6 +18,8 @@ struct ArchiveConfirmationTests {
 
         #expect(prompts([session]))
         #expect(prompts([session, other]))
+        defaults.set("NO", forKey: PreferenceKey.confirmArchive)
+        #expect(!prompts([session]))
         defaults.set(false, forKey: PreferenceKey.confirmArchive)
         #expect(!prompts([session]))
         #expect(!prompts([session, other]))
