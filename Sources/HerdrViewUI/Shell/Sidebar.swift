@@ -351,7 +351,6 @@ private struct WorkspaceHeader: View {
                 }
             }
         }
-        .help(Text(verbatim: path?.directory ?? ""))
         // Section headers run to the column edge; the counts keep clear of it and of the overlay panel corner.
         .padding(.trailing, 6)
         .background {
