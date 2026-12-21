@@ -122,6 +122,7 @@ struct GeneralSettings: View {
     @AppStorage(PreferenceKey.markSeenInHerdr) private var markSeenInHerdr = true
     @AppStorage(PreferenceKey.cycleIncludesTerminals) private var cycleIncludesTerminals = false
     @AppStorage(PreferenceKey.compactTerminalRows) private var compactTerminalRows = false
+    @AppStorage(PreferenceKey.confirmArchive) private var confirmArchive = true
     @AppStorage(PreferenceKey.readDelay) private var readDelay = Int(SeenDwell.defaultDwell)
     @AppStorage(PreferenceKey.collapsedSidebar) private var collapsedSidebar = CollapsedSidebar.dock
 
@@ -179,6 +180,9 @@ struct GeneralSettings: View {
             }
             .settingsGroup(.windows)
             Section {
+                if nativeSessions {
+                    Toggle("Confirm before archiving sessions", isOn: $confirmArchive)
+                }
                 Toggle("Mark finished agents as seen", isOn: $markSeenInHerdr)
                 if nativeSessions {
                     Stepper("Mark as read after \(readDelay) \(readDelay == 1 ? "second" : "seconds")", value: $readDelay, in: 1...60)

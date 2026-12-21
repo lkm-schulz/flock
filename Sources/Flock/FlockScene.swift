@@ -152,11 +152,11 @@ final class FlockScene: SessionWindow {
         return try await Task.detached { try session.currentDirectory() }.value
     }
 
-    func sessionMenu(_ pane: PaneID, archiveShortcut: KeyboardShortcut?) -> AnyView {
-        AnyView(menu(pane.rawValue, archiveShortcut: archiveShortcut))
+    func sessionMenu(_ pane: PaneID) -> AnyView {
+        AnyView(menu(pane.rawValue))
     }
 
-    @ViewBuilder private func menu(_ id: String, archiveShortcut: KeyboardShortcut?) -> some View {
+    @ViewBuilder private func menu(_ id: String) -> some View {
         if let session = sessionStore.catalog.session(id) {
             if session.provider == nil {
                 ForEach(Provider.agents, id: \.self) { provider in
@@ -204,12 +204,6 @@ final class FlockScene: SessionWindow {
             if let command = session.resumeCommand {
                 Button("Copy Resume Command") { Self.copy(command) }
             }
-            Button {
-                Task { await self.sessionStore.apply(.archive(id)) }
-            } label: {
-                Label("Archive", systemImage: "archivebox")
-            }
-            .keyboardShortcut(archiveShortcut)
         }
     }
 

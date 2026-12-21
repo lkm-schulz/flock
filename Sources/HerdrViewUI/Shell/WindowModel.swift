@@ -331,9 +331,9 @@ final class WindowModel {
         case .renameTab: focusedTarget(.tab).map(beginRename)
         case .renameWorkspace: focusedTarget(.workspace).map(beginRename)
         case .renamePane: focusedTarget(.pane).map(beginRename)
-        case .closeTab: closing = focusedTarget(.tab).map { [$0] } ?? []
-        case .closeWorkspace: closing = focusedTarget(.workspace).map { [$0] } ?? []
-        case .closePane: closing = focusedTarget(.pane).map { [$0] } ?? []
+        case .closeTab: if let target = focusedTarget(.tab) { requestClose([target]) }
+        case .closeWorkspace: if let target = focusedTarget(.workspace) { requestClose([target]) }
+        case .closePane: if let target = focusedTarget(.pane) { requestClose([target]) }
         case let .moveWorkspace(offset): focusedTarget(.workspace).map { apply(plannedMove($0, by: offset)) }
         case let .moveTab(offset): focusedTarget(.tab).map { apply(plannedMove($0, by: offset)) }
         case let .selectWorkspace(offset):
@@ -602,10 +602,21 @@ final class WindowModel {
         }
     }
 
-    /// Closes the confirmed entities one after another; stops at the first failure.
+    func requestClose(_ targets: [HerdrTarget]) {
+        if HerdrTarget.requiresConfirmation(targets, nativeSessions: sessions != nil) {
+            closing = targets
+        } else {
+            close(targets)
+        }
+    }
+
     func commitClose() {
         let targets = closing
         closing = []
+        close(targets)
+    }
+
+    private func close(_ targets: [HerdrTarget]) {
         guard !targets.isEmpty else { return }
         sidebarSelection.clear()
         run("Close") { [services] in
@@ -1592,6 +1603,11 @@ final class WindowModel {
 
 extension HerdrTarget {
     enum Level { case workspace, tab, pane }
+
+    static func requiresConfirmation(_ targets: [HerdrTarget], nativeSessions: Bool, defaults: UserDefaults = .standard) -> Bool {
+        guard nativeSessions, defaults.object(forKey: PreferenceKey.confirmArchive) as? Bool == false else { return true }
+        return targets.contains { if case .workspace = $0 { true } else { false } }
+    }
 
     /// "Panes", "Tabs" or "Workspaces" when every target is of that kind, else "Items".
     static func pluralNoun(of targets: [HerdrTarget]) -> String {

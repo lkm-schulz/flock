@@ -453,14 +453,16 @@ struct PaneMenu: View {
     let model: WindowModel
     let pane: Pane
     let tab: HerdrKit.Tab?
+    @AppStorage(PreferenceKey.confirmArchive) private var confirmArchive = true
     let isOnlyPaneOfTab: Bool
 
     var body: some View {
         let targets = model.closeTargets(clicked: pane.id)
         if targets.count > 1 {
-            let title = model.sessions == nil ? "Close \(targets.count) Panes…" : "Archive \(targets.count) Sessions…"
+            let archiveTitle = "Archive \(targets.count) Sessions" + (confirmArchive ? "…" : "")
+            let title = model.sessions == nil ? "Close \(targets.count) Panes…" : archiveTitle
             Button(title, systemImage: model.sessions == nil ? "xmark" : "archivebox", role: .destructive) {
-                model.closing = targets
+                model.requestClose(targets)
             }
         } else {
             Button("Open in New Split", systemImage: "rectangle.split.2x1") { model.openInNewSplit(pane.id) }
@@ -470,7 +472,7 @@ struct PaneMenu: View {
                 if model.sessions == nil {
                     Divider()
                     Button("Rename Tab…") { model.beginRename(.tab(tab.id)) }
-                    Button("Close Tab…") { model.closing = [.tab(tab.id)] }
+                    Button("Close Tab…") { model.requestClose([.tab(tab.id)]) }
                 }
                 MoveButtons(model: model, target: .tab(tab.id), noun: model.sessions == nil ? "Tab" : "Session")
             }
@@ -483,6 +485,7 @@ struct HerdrContextMenu: View {
     let model: WindowModel
     let target: HerdrTarget
     let workspace: WorkspaceID
+    @AppStorage(PreferenceKey.confirmArchive) private var confirmArchive = true
     @AppStorage(PreferenceKey.herdrPrefixEnabled) private var prefixEnabled = true
 
     var body: some View {
@@ -503,9 +506,13 @@ struct HerdrContextMenu: View {
                     Label("Open in Terminal", systemImage: "arrow.up.forward.app")
                 }
                 .keyboardShortcut(bindings?.shortcut(for: .openInTerminal))
-                sessions.sessionMenu(id, archiveShortcut: bindings?.shortcut(for: .closePane))
+                sessions.sessionMenu(id)
+                Button { model.requestClose([target]) } label: {
+                    Label(confirmArchive ? "Archive…" : "Archive", systemImage: "archivebox")
+                }
+                .keyboardShortcut(bindings?.shortcut(for: .closePane))
             } else {
-                Button { model.closing = [target] } label: {
+                Button { model.requestClose([target]) } label: {
                     Label("Close Workspace…", systemImage: "archivebox")
                 }
                 .keyboardShortcut(bindings?.shortcut(for: .closeWorkspace))
@@ -514,7 +521,7 @@ struct HerdrContextMenu: View {
             Button("Focus in Herdr", systemImage: "scope") { model.focusInHerdr(target) }
             Button("Open in Terminal", systemImage: "arrow.up.forward.app") { model.openInTerminal(target) }
             Divider()
-            Button("Close \(noun)…", systemImage: "xmark", role: .destructive) { model.closing = [target] }
+            Button("Close \(noun)…", systemImage: "xmark", role: .destructive) { model.requestClose([target]) }
         }
     }
 

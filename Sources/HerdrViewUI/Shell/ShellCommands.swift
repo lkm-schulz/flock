@@ -153,6 +153,7 @@ private struct ShellMenus: Commands {
     let bindings: ShellKeyBindings
     @FocusedValue(\.windowModel) private var model
     @Environment(\.openWindow) private var openWindow
+    @AppStorage(PreferenceKey.confirmArchive) private var confirmArchive = true
     @AppStorage(PreferenceKey.compactTerminalRows) private var compactTerminalRows = false
 
     var body: some Commands {
@@ -185,7 +186,8 @@ private struct ShellMenus: Commands {
             if !bindings.nativeSessions { item("Rename Tab…", .renameTab) }
             item("Rename Workspace…", .renameWorkspace)
             Divider()
-            item(bindings.nativeSessions ? "Archive Session…" : "Close Pane…", .closePane)
+            let archiveTitle = confirmArchive ? "Archive Session…" : "Archive Session"
+            item(bindings.nativeSessions ? archiveTitle : "Close Pane…", .closePane)
             if !bindings.nativeSessions { item("Close Tab…", .closeTab) }
             item("Close Workspace…", .closeWorkspace)
             Divider()

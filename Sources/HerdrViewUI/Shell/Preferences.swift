@@ -15,6 +15,7 @@ package enum PreferenceKey {
     /// A finished agent the user saw (`SeenDwell`) is marked seen in Herdr (`HerdrSeenSync`). The key keeps the name
     /// from the time the mark was a Herdr focus, so the stored choice survives.
     static let markSeenInHerdr = "focusPaneInHerdr"
+    static let confirmArchive = "confirmArchive"
     static let readDelay = "sessionReadDelaySeconds"
     /// Opacity of the theme background laid over unfocused splits, 0 (no dimming) to `UnfocusedSplitDim.maximum`.
     static let unfocusedSplitDim = "unfocusedSplitDim"

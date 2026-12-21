@@ -13,6 +13,7 @@ struct SettingsSearchTests {
     }
 
     @Test func searchesInjectedSettingsAndWidgetNames() {
+        #expect(SettingsSearch("confirm archive").results().map(\.id) == [.general])
         #expect(SettingsSearch("working hours").results().map(\.id) == [.general])
         #expect(SettingsSearch("mcp").results(agents: "MCP Servers").map(\.id) == [.agents])
         #expect(SettingsSearch("git branch").results().map(\.id) == [.statusline])

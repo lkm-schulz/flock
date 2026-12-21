@@ -12,7 +12,7 @@ package protocol SessionWindow: AnyObject {
                  finish: (@MainActor (PaneID?) -> Void)?) -> AnyView
     func sidebarFooter() -> AnyView
     func sessionDirectory(_ pane: PaneID) async throws -> String
-    func sessionMenu(_ pane: PaneID, archiveShortcut: KeyboardShortcut?) -> AnyView
+    func sessionMenu(_ pane: PaneID) -> AnyView
     func terminal(_ pane: PaneID, control: Bool, attended: Bool) -> AnyView
     func edit(_ pane: PaneID, from view: NSView)
     func beginDraft(_ workspace: WorkspaceID, useWorkspaceDirectory: Bool)

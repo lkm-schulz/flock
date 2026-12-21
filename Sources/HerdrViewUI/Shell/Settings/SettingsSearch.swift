@@ -64,7 +64,7 @@ struct SettingsSearch {
 package enum SettingsGroup: String, CaseIterable {
     case terminal = "Open in terminal app Ghostty custom command directory"
     case windows = "Windows prefix key sequences dim unfocused splits pane shown in another split switch"
-    case sessions = "Sessions mark finished agents as seen read delay seconds"
+    case sessions = "Sessions confirm before archiving archive confirmation mark finished agents as seen read delay seconds"
     case menuBar = "Show Flock in the menu bar session display activity only by workspace"
     case compaction = "Compaction compact while idle time minutes context threshold percentage tokens size used"
     case sidebar = "Sidebar compact terminal rows collapsed dock hidden"
