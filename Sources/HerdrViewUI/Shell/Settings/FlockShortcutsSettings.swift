@@ -30,11 +30,16 @@ struct FlockShortcutsSettings: View {
         let filterRows = settingsSearch.filtersShortcuts
         Form {
             Section {
+                if !filterRows {
+                    TextField("Filter shortcuts", text: $search)
+                        .textFieldStyle(.roundedBorder)
+                }
                 HStack {
-                    if !filterRows {
-                        TextField("Filter shortcuts", text: $search)
-                            .textFieldStyle(.roundedBorder)
+                    fileLink(shortcuts.store.url)
+                    if let config = services.keymaps as? FileKeymapSource {
+                        fileLink(config.configURL)
                     }
+                    Spacer()
                     Menu("Import") {
                         ForEach(services.agents.kinds, id: \.self) { kind in
                             if let agent = services.agents.integration(for: kind), agent.chatKeySettings != nil {
@@ -54,13 +59,6 @@ struct FlockShortcutsSettings: View {
                         let scope = kind == .claude ? "shared scrolling shortcuts and Claude Code actions" : "shared scrolling shortcuts"
                         Text("Replace \(scope) in Flock with a copy from \(name)? Flock won’t change or track the original file.")
                     }
-                }
-                HStack {
-                    fileLink(shortcuts.store.url)
-                    if let config = services.keymaps as? FileKeymapSource {
-                        fileLink(config.configURL)
-                    }
-                    Spacer()
                     Button("Reset All…") { confirmReset = true }
                         .disabled(readOnly || services.shortcutFile == FlockShortcutFile())
                         .confirmationDialog("Reset all Flock shortcuts?", isPresented: $confirmReset) {
