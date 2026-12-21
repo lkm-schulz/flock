@@ -283,9 +283,13 @@ private struct WorkspaceHeader: View {
         if let path {
             HStack(spacing: 6) {
                 Text(verbatim: name).foregroundStyle(Color.primary)
-                Text(verbatim: path.hint)
-                    .font(.caption).fontWeight(.regular).foregroundStyle(Color(nsColor: .secondaryLabelColor))
-                    .truncationMode(.head)
+                ViewThatFits(in: .horizontal) {
+                    ForEach(path.compactHints, id: \.self) { hint in
+                        Text(verbatim: hint)
+                    }
+                }
+                .font(.caption).fontWeight(.regular).foregroundStyle(Color(nsColor: .secondaryLabelColor))
+                .truncationMode(.head)
             }
             .lineLimit(1)
             .accessibilityElement(children: .combine)
@@ -347,6 +351,7 @@ private struct WorkspaceHeader: View {
                 }
             }
         }
+        .help(Text(verbatim: path?.directory ?? ""))
         // Section headers run to the column edge; the counts keep clear of it and of the overlay panel corner.
         .padding(.trailing, 6)
         .background {
