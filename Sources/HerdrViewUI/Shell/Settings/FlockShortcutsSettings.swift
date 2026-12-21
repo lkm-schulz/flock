@@ -34,38 +34,16 @@ struct FlockShortcutsSettings: View {
                     TextField("Filter shortcuts", text: $search)
                         .textFieldStyle(.roundedBorder)
                 }
-                HStack {
-                    fileLink(shortcuts.store.url)
-                    if let config = services.keymaps as? FileKeymapSource {
-                        fileLink(config.configURL)
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        shortcutFiles
+                        Spacer()
+                        shortcutActions
                     }
-                    Spacer()
-                    Menu("Import") {
-                        ForEach(services.agents.kinds, id: \.self) { kind in
-                            if let agent = services.agents.integration(for: kind), agent.chatKeySettings != nil {
-                                Button("From \(agent.displayName)…") { source = kind }
-                            }
-                        }
+                    VStack(alignment: .leading) {
+                        shortcutFiles
+                        shortcutActions
                     }
-                    .fixedSize()
-                    .disabled(readOnly)
-                    .confirmationDialog(
-                        "Import shortcuts?", isPresented: Binding(get: { source != nil }, set: { if !$0 { source = nil } }),
-                        presenting: source
-                    ) { kind in
-                        Button("Import") { importKeys(kind) }
-                    } message: { kind in
-                        let name = services.agents.integration(for: kind)?.displayName ?? kind.rawValue
-                        let scope = kind == .claude ? "shared scrolling shortcuts and Claude Code actions" : "shared scrolling shortcuts"
-                        Text("Replace \(scope) in Flock with a copy from \(name)? Flock won’t change or track the original file.")
-                    }
-                    Button("Reset All…") { confirmReset = true }
-                        .disabled(readOnly || services.shortcutFile == FlockShortcutFile())
-                        .confirmationDialog("Reset all Flock shortcuts?", isPresented: $confirmReset) {
-                            Button("Reset All", role: .destructive) { save { $0 = FlockShortcutFile() } }
-                        } message: {
-                            Text("Remove all edits and imports from shortcuts.json. Flock will use config.toml and the built-in defaults.")
-                        }
                 }
                 if let message { Text(message) }
                 if let problem = services.errors["Shortcut File"] {
@@ -109,6 +87,46 @@ struct FlockShortcutsSettings: View {
         .onChange(of: settingsSearch.terms) { search = ""; stop() }
         .onChange(of: services.shortcutFile) { stop() }
         .onDisappear { stop() }
+    }
+
+    private var shortcutFiles: some View {
+        HStack {
+            fileLink(shortcuts.store.url)
+            if let config = services.keymaps as? FileKeymapSource {
+                fileLink(config.configURL)
+            }
+        }
+    }
+
+    private var shortcutActions: some View {
+        HStack {
+            Menu("Import") {
+                ForEach(services.agents.kinds, id: \.self) { kind in
+                    if let agent = services.agents.integration(for: kind), agent.chatKeySettings != nil {
+                        Button("From \(agent.displayName)…") { source = kind }
+                    }
+                }
+            }
+            .fixedSize()
+            .disabled(readOnly)
+            .confirmationDialog(
+                "Import shortcuts?", isPresented: Binding(get: { source != nil }, set: { if !$0 { source = nil } }),
+                presenting: source
+            ) { kind in
+                Button("Import") { importKeys(kind) }
+            } message: { kind in
+                let name = services.agents.integration(for: kind)?.displayName ?? kind.rawValue
+                let scope = kind == .claude ? "shared scrolling shortcuts and Claude Code actions" : "shared scrolling shortcuts"
+                Text("Replace \(scope) in Flock with a copy from \(name)? Flock won’t change or track the original file.")
+            }
+            Button("Reset All…") { confirmReset = true }
+                .disabled(readOnly || services.shortcutFile == FlockShortcutFile())
+                .confirmationDialog("Reset all Flock shortcuts?", isPresented: $confirmReset) {
+                    Button("Reset All", role: .destructive) { save { $0 = FlockShortcutFile() } }
+                } message: {
+                    Text("Remove all edits and imports from shortcuts.json. Flock will use config.toml and the built-in defaults.")
+                }
+        }
     }
 
     private func fileLink(_ url: URL) -> some View {
