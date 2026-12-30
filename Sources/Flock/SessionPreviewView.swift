@@ -1,6 +1,6 @@
 import FlockKit
 import HerdrKit
-import HerdrViewUI
+import FlockUI
 import SwiftUI
 
 struct SessionPreviewView: View {

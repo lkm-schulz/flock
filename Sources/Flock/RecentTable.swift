@@ -1,6 +1,6 @@
 import AppKit
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import SwiftUI
 
 /// Table of the session browser, grouped into open and archived sessions, with the preview popover.

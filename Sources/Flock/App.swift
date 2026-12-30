@@ -2,7 +2,7 @@ import AgentKit
 import ClaudeKit
 import FlockKit
 import HerdrKit
-import HerdrViewUI
+import FlockUI
 import KeymapKit
 import ShellKit
 import StatuslineKit

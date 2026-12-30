@@ -1,7 +1,7 @@
 import AgentKit
 import AppKit
 import ClaudeKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Main-thread time of `StatusBar` updates in an offscreen window: each step changes the width (1100 to 240 pt and back)

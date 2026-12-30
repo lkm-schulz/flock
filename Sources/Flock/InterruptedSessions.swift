@@ -1,5 +1,5 @@
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import SwiftUI
 
 /// Sessions whose turn was cut off when the background service stopped. The presenter hosts the sign-in window.

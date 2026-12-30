@@ -2,7 +2,7 @@ import AgentKit
 import AppKit
 import ClaudeKit
 import HerdrKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 import TestSupport
 
@@ -128,7 +128,7 @@ enum SubagentShots {
         )))
         entry("s-c2", .toolCall(ToolCall(
             id: "s-c2", name: "Grep", input: ["pattern": "SubagentTray", "path": "Sources"], summary: "SubagentTray in Sources",
-            result: ToolResult(content: "Sources/HerdrViewUI/Chat/ChatView.swift:196")
+            result: ToolResult(content: "Sources/FlockUI/Chat/ChatView.swift:196")
         )))
         entry("s-a2", .assistantText("The tray sits below the status bar. Next I'll run the tracker tests."))
         entry("s-c3", .toolCall(ToolCall(

@@ -1,7 +1,7 @@
 import AgentKit
 import AppKit
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import ShellKit
 import SwiftUI
 
