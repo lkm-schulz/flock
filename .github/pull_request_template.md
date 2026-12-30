@@ -1,11 +1,21 @@
+[Closes/Part of] #[issue number]
+
 ## Summary
 
-<!-- Explain the user impact and link the issue, if any. -->
+[What changes and what effect does the change have? Use one or two sentences. For a short description, omit the heading. Remove unused sections.]
 
-## Verification
+## Context
 
-<!-- List checks, observations, and untested cases. Redact private session data. -->
+[What problem does the current behavior cause?]
 
-## Compatibility
+## Solution
 
-<!-- Describe changes to session data, helper compatibility, or recovery. Omit if unrelated. -->
+[How does the design solve the problem? Which trade-offs matter?]
+
+## Testing
+
+[What did you verify, with what result? What remains unverified?]
+
+## Rollout
+
+[What actions or deployment order are required?]
