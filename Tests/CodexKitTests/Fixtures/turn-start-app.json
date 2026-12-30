@@ -1,0 +1,442 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "turn/start from the app; the TUI renders the turn",
+ "messages": [
+  {
+   "dir": "out",
+   "msg": {
+    "method": "turn/start",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "input": [
+      {
+       "type": "text",
+       "text": "think: reply to app turn",
+       "text_elements": []
+      }
+     ]
+    },
+    "jsonrpc": "2.0",
+    "id": 111
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "warning",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "message": "Model metadata for `mock-model` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
+    },
+    "emittedAtMs": 1796378446479
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 111,
+    "result": {
+     "turn": {
+      "id": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "rootTurnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "items": [],
+      "itemsView": "notLoaded",
+      "status": "inProgress",
+      "error": null,
+      "startedAt": null,
+      "completedAt": null,
+      "durationMs": null
+     }
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "active",
+      "activeFlags": []
+     }
+    },
+    "emittedAtMs": 1796378446482
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/started",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "rootTurnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "items": [],
+      "itemsView": "notLoaded",
+      "status": "inProgress",
+      "error": null,
+      "startedAt": 1796378446,
+      "completedAt": null,
+      "durationMs": null
+     }
+    },
+    "emittedAtMs": 1796378446482
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a2407f-ca94-7e72-8aad-67d77d7e7e48",
+      "clientId": null,
+      "content": [
+       {
+        "type": "text",
+        "text": "think: reply to app turn",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378446485,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "startedAtMs": 1796378446485
+    },
+    "emittedAtMs": 1796378446485
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a2407f-ca94-7e72-8aad-67d77d7e7e48",
+      "clientId": null,
+      "content": [
+       {
+        "type": "text",
+        "text": "think: reply to app turn",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378446485,
+      "completedAtMs": 1796378446485
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "completedAtMs": 1796378446485
+    },
+    "emittedAtMs": 1796378446486
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "reasoning",
+      "id": "rs_16",
+      "summary": [],
+      "content": [],
+      "startedAtMs": 1796378446490,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "startedAtMs": 1796378446490
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "Thinking ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "about ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "the ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "request ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "step ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "by ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/reasoning/summaryTextDelta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "rs_16",
+     "delta": "step. ",
+     "summaryIndex": 0
+    },
+    "emittedAtMs": 1796378446490
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "reasoning",
+      "id": "rs_16",
+      "summary": [
+       "Thinking about the request step by step."
+      ],
+      "content": [],
+      "startedAtMs": 1796378446490,
+      "completedAtMs": 1796378446490
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "completedAtMs": 1796378446490
+    },
+    "emittedAtMs": 1796378446491
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_17",
+      "text": "",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378446491,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "startedAtMs": 1796378446491
+    },
+    "emittedAtMs": 1796378446491
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "msg_17",
+     "delta": "reply "
+    },
+    "emittedAtMs": 1796378446491
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "msg_17",
+     "delta": "to app"
+    },
+    "emittedAtMs": 1796378446491
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "itemId": "msg_17",
+     "delta": " turn"
+    },
+    "emittedAtMs": 1796378446491
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_17",
+      "text": "reply to app turn",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378446491,
+      "completedAtMs": 1796378446491
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "completedAtMs": 1796378446491
+    },
+    "emittedAtMs": 1796378446492
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/tokenUsage/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+     "tokenUsage": {
+      "total": {
+       "totalTokens": 8400,
+       "inputTokens": 8000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 400,
+       "reasoningOutputTokens": 0
+      },
+      "last": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+     }
+    },
+    "emittedAtMs": 1796378446494
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "idle"
+     }
+    },
+    "emittedAtMs": 1796378446497
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/completed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "rootTurnId": "01a2407f-ca8e-79c0-9f23-8dd2ec4d7011",
+      "items": [
+       {
+        "type": "agentMessage",
+        "id": "msg_17",
+        "text": "reply to app turn",
+        "phase": null,
+        "memoryCitation": null,
+        "delivery": null,
+        "questions": null,
+        "startedAtMs": 1796378446491,
+        "completedAtMs": 1796378446491
+       }
+      ],
+      "itemsView": "summary",
+      "status": "completed",
+      "error": null,
+      "startedAt": 1796378446,
+      "completedAt": 1796378446,
+      "durationMs": 16
+     }
+    },
+    "emittedAtMs": 1796378446497
+   }
+  }
+ ]
+}

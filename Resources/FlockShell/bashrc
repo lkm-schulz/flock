@@ -1,0 +1,10 @@
+# Bash ignores --rcfile for login shells. Read the login profiles in the usual order.
+if [[ -r /etc/profile ]]; then source /etc/profile; fi
+for __flock_profile in ~/.bash_profile ~/.bash_login ~/.profile ~/.bashrc; do
+    if [[ -r $__flock_profile ]]; then
+        source "$__flock_profile"
+        break
+    fi
+done
+unset __flock_profile
+source "$FLOCK_BIN/../FlockShell/agents.sh"

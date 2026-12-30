@@ -1,0 +1,9 @@
+{
+  "default": "santa-monica",
+  "icons": [
+    { "id": "santa-monica", "name": "Santa Monica" },
+    { "id": "terminal-night", "name": "Terminal Night" },
+    { "id": "terminal-day", "name": "Terminal Day" },
+    { "id": "split-quad", "name": "Split Quad" }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "prompt typed into the TUI pane through Herdr; userMessage carries the TUI clientId",
+ "messages": [
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/started",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+      "rootTurnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+      "items": [],
+      "itemsView": "notLoaded",
+      "status": "inProgress",
+      "error": null,
+      "startedAt": 1796378596,
+      "completedAt": null,
+      "durationMs": null
+     }
+    },
+    "emittedAtMs": 1796378596379
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a24082-141e-7cd1-81e1-3acb102bb2c7",
+      "clientId": "10a232bb-d818-4a0f-b074-c20580d905ce",
+      "content": [
+       {
+        "type": "text",
+        "text": "typed via herdr",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378596383,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "startedAtMs": 1796378596383
+    },
+    "emittedAtMs": 1796378596383
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "userMessage",
+      "id": "01a24082-141e-7cd1-81e1-3acb102bb2c7",
+      "clientId": "10a232bb-d818-4a0f-b074-c20580d905ce",
+      "content": [
+       {
+        "type": "text",
+        "text": "typed via herdr",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1796378596383,
+      "completedAtMs": 1796378596383
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "completedAtMs": 1796378596383
+    },
+    "emittedAtMs": 1796378596384
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/started",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_58",
+      "text": "",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378596389,
+      "completedAtMs": null
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "startedAtMs": 1796378596389
+    },
+    "emittedAtMs": 1796378596389
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "itemId": "msg_58",
+     "delta": "echo: t"
+    },
+    "emittedAtMs": 1796378596389
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "itemId": "msg_58",
+     "delta": "yped vi"
+    },
+    "emittedAtMs": 1796378596389
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/agentMessage/delta",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "itemId": "msg_58",
+     "delta": "a herdr"
+    },
+    "emittedAtMs": 1796378596389
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "item/completed",
+    "params": {
+     "item": {
+      "type": "agentMessage",
+      "id": "msg_58",
+      "text": "echo: typed via herdr",
+      "phase": null,
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "startedAtMs": 1796378596389,
+      "completedAtMs": 1796378596389
+     },
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "completedAtMs": 1796378596389
+    },
+    "emittedAtMs": 1796378596390
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/tokenUsage/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+     "tokenUsage": {
+      "total": {
+       "totalTokens": 17850,
+       "inputTokens": 17000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 850,
+       "reasoningOutputTokens": 0
+      },
+      "last": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+     }
+    },
+    "emittedAtMs": 1796378596392
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/status/changed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "status": {
+      "type": "idle"
+     }
+    },
+    "emittedAtMs": 1796378596396
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "turn/completed",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turn": {
+      "id": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+      "rootTurnId": "01a24082-1416-75b3-9c5a-8eaba437cea6",
+      "items": [
+       {
+        "type": "agentMessage",
+        "id": "msg_58",
+        "text": "echo: typed via herdr",
+        "phase": null,
+        "memoryCitation": null,
+        "delivery": null,
+        "questions": null,
+        "startedAtMs": 1796378596389,
+        "completedAtMs": 1796378596389
+       }
+      ],
+      "itemsView": "summary",
+      "status": "completed",
+      "error": null,
+      "startedAt": 1796378596,
+      "completedAt": 1796378596,
+      "durationMs": 16
+     }
+    },
+    "emittedAtMs": 1796378596396
+   }
+  }
+ ]
+}

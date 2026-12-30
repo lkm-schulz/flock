@@ -1,0 +1,256 @@
+{
+ "reverted": {
+  "data": [
+   {
+    "id": "01b00000-0000-7000-8000-000000000102",
+    "clientTurnId": null,
+    "rootTurnId": "01b00000-0000-7000-8000-000000000102",
+    "items": [
+     {
+      "type": "userMessage",
+      "id": "01b00000-0000-7000-8000-000000000202",
+      "clientId": null,
+      "content": [
+       {
+        "type": "localImage",
+        "detail": null,
+        "path": "/tmp/x.png"
+       },
+       {
+        "type": "text",
+        "text": "prompt with image",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1767348005123,
+      "completedAtMs": 1767348005900
+     },
+     {
+      "type": "plan",
+      "id": "01b00000-0000-7000-8000-000000000102-plan",
+      "text": "# Plan\n1. step",
+      "startedAtMs": 1767348006123,
+      "completedAtMs": 1767348006900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000003",
+      "text": "Which one?",
+      "phase": "final_answer",
+      "memoryCitation": null,
+      "delivery": "async",
+      "questions": [
+       {
+        "title": "Which one?",
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ],
+      "fileEnvironment": null,
+      "startedAtMs": 1767348007123,
+      "completedAtMs": 1767348007900
+     }
+    ],
+    "itemsView": "full",
+    "status": "completed",
+    "error": null,
+    "startedAt": 1767348120,
+    "completedAt": 1767348150,
+    "durationMs": 30000,
+    "metadata": null
+   },
+   {
+    "id": "01b00000-0000-7000-8000-000000000101",
+    "clientTurnId": null,
+    "rootTurnId": "01b00000-0000-7000-8000-000000000101",
+    "items": [
+     {
+      "type": "userMessage",
+      "id": "01b00000-0000-7000-8000-000000000201",
+      "clientId": "client-1",
+      "content": [
+       {
+        "type": "text",
+        "text": "first prompt",
+        "text_elements": []
+       },
+       {
+        "type": "text",
+        "text": "second part",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1767348001123,
+      "completedAtMs": 1767348001900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000001",
+      "text": "commentary in two parts",
+      "phase": "commentary",
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "fileEnvironment": null,
+      "startedAtMs": 1767348002123,
+      "completedAtMs": 1767348002900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000002",
+      "text": "first answer",
+      "phase": "final_answer",
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "fileEnvironment": null,
+      "startedAtMs": 1767348004123,
+      "completedAtMs": 1767348004900
+     }
+    ],
+    "itemsView": "full",
+    "status": "completed",
+    "error": null,
+    "startedAt": 1767348060,
+    "completedAt": 1767348090,
+    "durationMs": 30000,
+    "metadata": null
+   }
+  ],
+  "itemsRevision": null,
+  "nextCursor": null,
+  "backwardsCursor": "{\"requestedThreadId\":\"01b00000-0000-7000-8000-000000000001\",\"rolloutOrdinal\":11,\"includeAnchor\":true,\"scope\":{\"kind\":\"turns\"}}"
+ },
+ "fork": {
+  "data": [
+   {
+    "id": "01b00000-0000-7000-8000-000000000102",
+    "clientTurnId": null,
+    "rootTurnId": "01b00000-0000-7000-8000-000000000102",
+    "items": [
+     {
+      "type": "userMessage",
+      "id": "01b00000-0000-7000-8000-000000000202",
+      "clientId": null,
+      "content": [
+       {
+        "type": "localImage",
+        "detail": null,
+        "path": "/tmp/x.png"
+       },
+       {
+        "type": "text",
+        "text": "prompt with image",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1767348005123,
+      "completedAtMs": 1767348005900
+     },
+     {
+      "type": "plan",
+      "id": "01b00000-0000-7000-8000-000000000102-plan",
+      "text": "# Plan\n1. step",
+      "startedAtMs": 1767348006123,
+      "completedAtMs": 1767348006900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000003",
+      "text": "Which one?",
+      "phase": "final_answer",
+      "memoryCitation": null,
+      "delivery": "async",
+      "questions": [
+       {
+        "title": "Which one?",
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ],
+      "fileEnvironment": null,
+      "startedAtMs": 1767348007123,
+      "completedAtMs": 1767348007900
+     }
+    ],
+    "itemsView": "full",
+    "status": "completed",
+    "error": null,
+    "startedAt": 1767348120,
+    "completedAt": 1767348150,
+    "durationMs": 30000,
+    "metadata": null
+   },
+   {
+    "id": "01b00000-0000-7000-8000-000000000101",
+    "clientTurnId": null,
+    "rootTurnId": "01b00000-0000-7000-8000-000000000101",
+    "items": [
+     {
+      "type": "userMessage",
+      "id": "01b00000-0000-7000-8000-000000000201",
+      "clientId": "client-1",
+      "content": [
+       {
+        "type": "text",
+        "text": "first prompt",
+        "text_elements": []
+       },
+       {
+        "type": "text",
+        "text": "second part",
+        "text_elements": []
+       }
+      ],
+      "startedAtMs": 1767348001123,
+      "completedAtMs": 1767348001900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000001",
+      "text": "commentary in two parts",
+      "phase": "commentary",
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "fileEnvironment": null,
+      "startedAtMs": 1767348002123,
+      "completedAtMs": 1767348002900
+     },
+     {
+      "type": "agentMessage",
+      "moderation": null,
+      "id": "msg_00000000000000000000000000000000000000000000000002",
+      "text": "first answer",
+      "phase": "final_answer",
+      "memoryCitation": null,
+      "delivery": null,
+      "questions": null,
+      "fileEnvironment": null,
+      "startedAtMs": 1767348004123,
+      "completedAtMs": 1767348004900
+     }
+    ],
+    "itemsView": "full",
+    "status": "completed",
+    "error": null,
+    "startedAt": 1767348060,
+    "completedAt": 1767348090,
+    "durationMs": 30000,
+    "metadata": null
+   }
+  ],
+  "itemsRevision": null,
+  "nextCursor": null,
+  "backwardsCursor": "{\"requestedThreadId\":\"01b00000-0000-7000-8000-000000000003\",\"rolloutOrdinal\":11,\"includeAnchor\":true,\"scope\":{\"kind\":\"turns\"}}"
+ }
+}
