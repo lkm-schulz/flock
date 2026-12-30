@@ -1,0 +1,165 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Leave blank to prepare a release PR or enter an existing draft tag to retry publication
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: flock-release
+  cancel-in-progress: false
+jobs:
+  version:
+    if: >-
+      github.repository == 'lkm-schulz/flock' && github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      ((github.event_name == 'push' && !github.event.created) ||
+      (github.event_name == 'workflow_dispatch' && inputs.tag == ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+      created: ${{ steps.release.outputs.release_created }}
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+      # Pull requests opened by GITHUB_TOKEN do not reliably trigger pull_request workflows.
+      - name: Run CI on the generated version branch
+        if: steps.release.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.release.outputs.pr }}
+        run: |
+          branch=$(jq -er '.headBranchName' <<< "$PR")
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+  publish:
+    needs: version
+    if: >-
+      always() && !cancelled() && github.repository == 'lkm-schulz/flock' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      (needs.version.outputs.created == 'true' ||
+      (github.event_name == 'workflow_dispatch' && inputs.tag != ''))
+    runs-on: macos-26
+    environment: release
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || needs.version.outputs.tag }}
+      SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
+      RELEASE_SHA: ${{ needs.version.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify draft and select release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          sha=$(git rev-parse --verify "refs/tags/$TAG^{commit}")
+          test "$sha" = "${RELEASE_SHA:-$sha}"
+          git rev-list --first-parent origin/main > "$RUNNER_TEMP/main"
+          grep -Fxq "$sha" "$RUNNER_TEMP/main"
+          latest=$(gh release list --exclude-drafts --exclude-pre-releases --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName')
+          if [[ -n "$latest" ]]; then
+            git merge-base --is-ancestor "refs/tags/$latest" "$sha"
+            previous=$(gh release view "$latest" --json assets --jq '.assets[].name')
+            if grep -Fxq appcast.xml <<< "$previous"; then
+              : "${SPARKLE_PUBLIC_KEY:?Previous release has a signed feed}"
+              gh release download "$latest" --pattern appcast.xml --pattern Flock.dmg --dir "$RUNNER_TEMP"
+              echo "PREVIOUS_TAG=$latest" >> "$GITHUB_ENV"
+            fi
+          fi
+          git checkout --detach "$sha"
+          test "$(jq -r '.["."]' .release-please-manifest.json)" = "${TAG#v}"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - run: swift test --disable-keychain --disable-netrc --force-resolved-versions --no-parallel
+      - name: Fetch pinned Sparkle tools
+        if: env.SPARKLE_PUBLIC_KEY != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/sparkle"
+          cd "$RUNNER_TEMP/sparkle"
+          curl -fsSL --retry 3 -o tools.tar.xz https://github.com/sparkle-project/Sparkle/releases/download/2.11.0/Sparkle-2.11.0.tar.xz
+          echo '34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e  tools.tar.xz' | shasum -a 256 -c -
+          tar -xf tools.tar.xz
+      - name: Authenticate previous release before reusing the service
+        if: env.PREVIOUS_TAG != ''
+        env:
+          SIGNING_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          cd "$RUNNER_TEMP"
+          umask 077
+          printf '%s' "$SIGNING_KEY" > sparkle.key
+          unset SIGNING_KEY
+          trap 'rm -f sparkle.key' EXIT
+          sparkle/bin/sign_update --ed-key-file sparkle.key --verify appcast.xml
+          signature=$(python3 - "$PREVIOUS_TAG" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          entry = ET.parse("appcast.xml").find("./channel/item/enclosure")
+          if entry.get("url") != f"https://github.com/lkm-schulz/flock/releases/download/{sys.argv[1]}/Flock.dmg":
+              sys.exit("appcast: unexpected previous release")
+          print(entry.attrib["{http://www.andymatuschak.org/xml-namespaces/sparkle}edSignature"])
+          PY
+          )
+          sparkle/bin/sign_update --ed-key-file sparkle.key --verify Flock.dmg "$signature"
+          echo "FLOCK_PREVIOUS_DMG=$RUNNER_TEMP/Flock.dmg" >> "$GITHUB_ENV"
+      - name: Package ad hoc build
+        run: |
+          build=$((1000000 + $(git rev-list --first-parent --count HEAD)))
+          scripts/package-flock.sh "${TAG#v}" "$build"
+      - name: Prepare release notes
+        if: env.SPARKLE_PUBLIC_KEY != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$TAG" --json body --jq .body > build/release/Flock.md
+      - name: Sign update and feed
+        if: env.SPARKLE_PUBLIC_KEY != ''
+        env:
+          SIGNING_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          : "${SIGNING_KEY:?Sparkle private key required}"
+          umask 077
+          key="$RUNNER_TEMP/sparkle.key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$SIGNING_KEY" > "$key"
+          unset SIGNING_KEY
+          if [[ -f "$RUNNER_TEMP/appcast.xml" ]]; then
+            "$RUNNER_TEMP/sparkle/bin/sign_update" --ed-key-file "$key" --verify "$RUNNER_TEMP/appcast.xml"
+            cp "$RUNNER_TEMP/appcast.xml" build/release/
+          fi
+          scripts/sign-feed.sh "$RUNNER_TEMP/sparkle/bin" "$key" build/release "$TAG"
+      - name: Verify uploaded bytes before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: build/release
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          assets=(Flock.dmg Flock.dmg.sha256)
+          if [[ -n "$SPARKLE_PUBLIC_KEY" ]]; then
+            assets+=(appcast.xml)
+          fi
+          gh release upload "$TAG" "${assets[@]}" --clobber
+          for asset in "${assets[@]}"; do
+            gh release download "$TAG" --dir verify --pattern "$asset"
+            cmp "$asset" "verify/$asset"
+          done
+          (cd verify && shasum -a 256 -c Flock.dmg.sha256)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$(git rev-parse "refs/tags/$TAG")"
+          gh release edit "$TAG" --draft=false

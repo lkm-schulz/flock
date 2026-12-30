@@ -1,0 +1,417 @@
+{
+ "recorded_with": "codex-cli 0.167.0, app-server over control socket, fake provider",
+ "note": "deprecated full-history thread/resume, thread/read with includeTurns, thread/turns/list",
+ "messages": [
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/resume",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+    },
+    "jsonrpc": "2.0",
+    "id": 104
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/read",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "includeTurns": true
+    },
+    "jsonrpc": "2.0",
+    "id": 105
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/turns/list",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+    },
+    "jsonrpc": "2.0",
+    "id": 106
+   }
+  },
+  {
+   "dir": "out",
+   "msg": {
+    "method": "thread/loaded/list",
+    "params": {},
+    "jsonrpc": "2.0",
+    "id": 107
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 107,
+    "result": {
+     "data": [
+      "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+      "01a2407e-a3f2-7b00-9cce-8b8e97f54b84"
+     ],
+     "nextCursor": null
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 106,
+    "result": {
+     "data": [
+      {
+       "id": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+       "rootTurnId": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+       "items": [
+        {
+         "type": "userMessage",
+         "id": "01a2407e-a3e9-7840-a690-00e335d27d89",
+         "clientId": "b78b3b4c-597d-47f7-9ea6-9ce001840bed",
+         "content": [
+          {
+           "type": "text",
+           "text": "think: hello from tui",
+           "text_elements": []
+          }
+         ],
+         "startedAtMs": 1796378371050,
+         "completedAtMs": 1796378371050
+        },
+        {
+         "type": "agentMessage",
+         "id": "msg_5",
+         "text": "hello from tui",
+         "phase": null,
+         "memoryCitation": null,
+         "delivery": null,
+         "questions": null,
+         "startedAtMs": 1796378371062,
+         "completedAtMs": 1796378371062
+        }
+       ],
+       "itemsView": "summary",
+       "status": "completed",
+       "error": null,
+       "startedAt": 1796378371,
+       "completedAt": 1796378371,
+       "durationMs": 56
+      }
+     ],
+     "nextCursor": null,
+     "backwardsCursor": "{\"requestedThreadId\":\"01a2407e-49e2-7072-9c2b-3f832d1b4a26\",\"rolloutOrdinal\":1,\"includeAnchor\":true,\"scope\":{\"kind\":\"turns\"}}"
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "deprecationNotice",
+    "params": {
+     "summary": "Full-history hydration is deprecated for paginated threads; use `excludeTurns: true`, then page with `thread/turns/list` and `thread/items/list`.",
+     "details": null
+    },
+    "emittedAtMs": 1796378388823
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 104,
+    "result": {
+     "thread": {
+      "id": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+      "environments": [
+       {
+        "environmentId": "local",
+        "cwd": "/private/tmp/cxlab/work",
+        "runtimeWorkspaceRoots": [
+         "/private/tmp/cxlab/work"
+        ]
+       }
+      ],
+      "extra": null,
+      "sessionId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+      "forkedFromId": null,
+      "parentThreadId": null,
+      "preview": "think: hello from tui",
+      "ephemeral": false,
+      "section": null,
+      "sectionEnteredAt": null,
+      "projectId": null,
+      "historyMode": "paginated",
+      "modelProvider": "fake",
+      "model": "mock-model",
+      "reasoningEffort": null,
+      "createdAt": 1796378348,
+      "updatedAt": 1796378371,
+      "recencyAt": 1796378371,
+      "status": {
+       "type": "idle"
+      },
+      "path": "/private/tmp/cxlab/ch/sessions/2026/12/04/rollout-2026-12-04T10-59-08-01a2407e-49e2-7072-9c2b-3f832d1b4a26.jsonl",
+      "cwd": "/private/tmp/cxlab/work",
+      "cliVersion": "0.167.0",
+      "originator": "codex-tui",
+      "source": "vscode",
+      "canAcceptDirectInput": true,
+      "threadSource": "user",
+      "agentNickname": null,
+      "agentRole": null,
+      "gitInfo": {
+       "sha": "0ea8e65282d8ae44c6455940986632d43ec3f354",
+       "branch": "main",
+       "originUrl": null
+      },
+      "name": null,
+      "daybreakEnabled": null,
+      "turns": [
+       {
+        "id": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+        "rootTurnId": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+        "items": [
+         {
+          "type": "userMessage",
+          "id": "01a2407e-a3e9-7840-a690-00e335d27d89",
+          "clientId": "b78b3b4c-597d-47f7-9ea6-9ce001840bed",
+          "content": [
+           {
+            "type": "text",
+            "text": "think: hello from tui",
+            "text_elements": []
+           }
+          ],
+          "startedAtMs": 1796378371050,
+          "completedAtMs": 1796378371050
+         },
+         {
+          "type": "reasoning",
+          "id": "rs_4",
+          "summary": [
+           "Thinking about the request step by step."
+          ],
+          "content": [],
+          "startedAtMs": 1796378371059,
+          "completedAtMs": 1796378371060
+         },
+         {
+          "type": "agentMessage",
+          "id": "msg_5",
+          "text": "hello from tui",
+          "phase": null,
+          "memoryCitation": null,
+          "delivery": null,
+          "questions": null,
+          "startedAtMs": 1796378371062,
+          "completedAtMs": 1796378371062
+         }
+        ],
+        "itemsView": "full",
+        "status": "completed",
+        "error": null,
+        "startedAt": 1796378371,
+        "completedAt": 1796378371,
+        "durationMs": 56
+       }
+      ]
+     },
+     "model": "mock-model",
+     "modelProvider": "fake",
+     "serviceTier": null,
+     "disabledPluginIds": [],
+     "cwd": "/private/tmp/cxlab/work",
+     "runtimeWorkspaceRoots": [
+      "/private/tmp/cxlab/work"
+     ],
+     "instructionSources": [],
+     "approvalPolicy": "on-request",
+     "approvalsReviewer": "user",
+     "sandbox": {
+      "type": "workspaceWrite",
+      "writableRoots": [],
+      "networkAccess": false,
+      "excludeTmpdirEnvVar": false,
+      "excludeSlashTmp": false
+     },
+     "activePermissionProfile": null,
+     "reasoningEffort": null,
+     "collaborationMode": {
+      "mode": "default",
+      "settings": {
+       "model": "mock-model",
+       "reasoning_effort": null,
+       "developer_instructions": "# Collaboration Mode: Default\n\nYou are now in Default mode. Any previous instructions for other modes (e.g. Plan mode) are no longer active.\n\nYour active mode changes only when new developer instructi...[trimmed]"
+      }
+     },
+     "multiAgentMode": "explicitRequestOnly",
+     "initialTurnsPage": null,
+     "turnsBackwardsCursor": "{\"requestedThreadId\":\"01a2407e-49e2-7072-9c2b-3f832d1b4a26\",\"rolloutOrdinal\":1,\"includeAnchor\":true,\"scope\":{\"kind\":\"turns\"}}",
+     "itemsBackwardsCursor": "{\"requestedThreadId\":\"01a2407e-49e2-7072-9c2b-3f832d1b4a26\",\"rolloutOrdinal\":11,\"includeAnchor\":true,\"scope\":{\"kind\":\"itemsByCreatedAtOrdinal\"}}"
+    }
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/tokenUsage/updated",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+     "turnId": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+     "tokenUsage": {
+      "total": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "last": {
+       "totalTokens": 1050,
+       "inputTokens": 1000,
+       "cachedInputTokens": 0,
+       "cacheWriteInputTokens": 0,
+       "outputTokens": 50,
+       "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 258400
+     }
+    },
+    "emittedAtMs": 1796378388826
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "thread/goal/cleared",
+    "params": {
+     "threadId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26"
+    },
+    "emittedAtMs": 1796378388826
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "method": "deprecationNotice",
+    "params": {
+     "summary": "Full-history hydration is deprecated for paginated threads; omit `includeTurns` or set it to `false`, then page with `thread/turns/list` and `thread/items/list`.",
+     "details": null
+    },
+    "emittedAtMs": 1796378388828
+   }
+  },
+  {
+   "dir": "in",
+   "msg": {
+    "id": 105,
+    "result": {
+     "thread": {
+      "id": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+      "environments": [
+       {
+        "environmentId": "local",
+        "cwd": "/private/tmp/cxlab/work",
+        "runtimeWorkspaceRoots": [
+         "/private/tmp/cxlab/work"
+        ]
+       }
+      ],
+      "extra": null,
+      "sessionId": "01a2407e-49e2-7072-9c2b-3f832d1b4a26",
+      "forkedFromId": null,
+      "parentThreadId": null,
+      "preview": "think: hello from tui",
+      "ephemeral": false,
+      "section": null,
+      "sectionEnteredAt": null,
+      "projectId": null,
+      "historyMode": "paginated",
+      "modelProvider": "fake",
+      "model": "mock-model",
+      "reasoningEffort": null,
+      "createdAt": 1796378348,
+      "updatedAt": 1796378371,
+      "recencyAt": 1796378371,
+      "status": {
+       "type": "idle"
+      },
+      "path": "/private/tmp/cxlab/ch/sessions/2026/12/04/rollout-2026-12-04T10-59-08-01a2407e-49e2-7072-9c2b-3f832d1b4a26.jsonl",
+      "cwd": "/private/tmp/cxlab/work",
+      "cliVersion": "0.167.0",
+      "originator": "codex-tui",
+      "source": "vscode",
+      "canAcceptDirectInput": true,
+      "threadSource": "user",
+      "agentNickname": null,
+      "agentRole": null,
+      "gitInfo": {
+       "sha": "0ea8e65282d8ae44c6455940986632d43ec3f354",
+       "branch": "main",
+       "originUrl": null
+      },
+      "name": null,
+      "daybreakEnabled": null,
+      "turns": [
+       {
+        "id": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+        "rootTurnId": "01a2407e-a3bf-7383-95f0-151921f16fbf",
+        "items": [
+         {
+          "type": "userMessage",
+          "id": "01a2407e-a3e9-7840-a690-00e335d27d89",
+          "clientId": "b78b3b4c-597d-47f7-9ea6-9ce001840bed",
+          "content": [
+           {
+            "type": "text",
+            "text": "think: hello from tui",
+            "text_elements": []
+           }
+          ],
+          "startedAtMs": 1796378371050,
+          "completedAtMs": 1796378371050
+         },
+         {
+          "type": "reasoning",
+          "id": "rs_4",
+          "summary": [
+           "Thinking about the request step by step."
+          ],
+          "content": [],
+          "startedAtMs": 1796378371059,
+          "completedAtMs": 1796378371060
+         },
+         {
+          "type": "agentMessage",
+          "id": "msg_5",
+          "text": "hello from tui",
+          "phase": null,
+          "memoryCitation": null,
+          "delivery": null,
+          "questions": null,
+          "startedAtMs": 1796378371062,
+          "completedAtMs": 1796378371062
+         }
+        ],
+        "itemsView": "full",
+        "status": "completed",
+        "error": null,
+        "startedAt": 1796378371,
+        "completedAt": 1796378371,
+        "durationMs": 56
+       }
+      ]
+     },
+     "readState": {
+      "firstUnread": null,
+      "revision": "981443c0-ac67-4288-95a5-9453650fd521"
+     }
+    }
+   }
+  }
+ ]
+}

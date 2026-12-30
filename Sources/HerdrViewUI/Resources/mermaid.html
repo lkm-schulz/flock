@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  #out { display: flex; justify-content: center; }
+  #out svg { max-width: 100%; height: auto; }
+</style>
+<script src="mermaid.min.js"></script>
+</head>
+<body>
+<div id="out"></div>
+<script>
+  const out = document.getElementById("out");
+  // The SVG scales with the transcript width, which can change after rendering.
+  new ResizeObserver(reportSize).observe(out);
+
+  function reportSize() {
+    const height = Math.ceil(out.getBoundingClientRect().height);
+    if (height > 0) window.webkit.messageHandlers.size.postMessage(height);
+  }
+
+  async function renderDiagram(source, dark) {
+    // Errors go to the app, which shows the source instead; mermaid draws its own error diagram without the flag.
+    mermaid.initialize({
+      startOnLoad: false, securityLevel: "strict", suppressErrorRendering: true, theme: dark ? "dark" : "default"
+    });
+    try {
+      const { svg } = await mermaid.render("diagram" + Date.now(), source);
+      out.innerHTML = svg;
+      // A streaming error can clear and restore the same height between observer callbacks.
+      reportSize();
+    } catch (e) {
+      out.innerHTML = "";
+      window.webkit.messageHandlers.failure.postMessage(String(e && e.message ? e.message : e));
+    }
+  }
+</script>
+</body>
+</html>
