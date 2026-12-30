@@ -9,6 +9,8 @@ Usage: scripts/install-flock.sh [--manager] [--name <slug>]
 
 Install Flock Dev from this checkout. Use --manager to replace the helper too.
 Set FLOCK_INSTALL_MODE=main to install Flock from a clean main checkout.
+Before renaming a release to Flock (Release).app, stop its background service
+from the menu bar when idle. Open new terminals after switching installations.
 --name preview installs Flock Dev (Preview) regardless of FLOCK_INSTALL_MODE.
 USAGE
 }
@@ -36,12 +38,16 @@ if [ -z "$install_id" ]; then
 fi
 . scripts/flock-installation.sh
 if [ "$install_id" = main ]; then
-    if [ "$(git branch --show-current)" != main ] || [ -n "$(git status --porcelain)" ]; then
+    branch=$(git branch --show-current)
+    changes=$(git status --porcelain)
+    if [ "$branch" != main ] || [ -n "$changes" ]; then
         echo "Flock: clean main checkout required, use --name for a feature build" >&2
         exit 1
     fi
     git fetch origin main
-    if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+    head=$(git rev-parse --verify HEAD)
+    remote=$(git rev-parse --verify FETCH_HEAD)
+    if [ "$head" != "$remote" ]; then
         echo "Flock: local main differs from origin/main" >&2
         exit 1
     fi
@@ -68,12 +74,26 @@ if [ -e "$app" ]; then
     esac
 else
     update=1
+    if [ "$install_id" = main ]; then
+        # A running release can retain the old executable path after a Finder rename.
+        swift - <<'SWIFT'
+import AppKit
+for id in ["dev.flock.Flock", "dev.flock.flockd"] {
+    if !NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty {
+        fputs("Flock: quit the release and stop its background service when idle before installing main for the first time.\n", stderr)
+        exit(1)
+    }
+}
+SWIFT
+    fi
 fi
+
 swift build --disable-keychain --disable-netrc --product Flock
 if [ "$update" = 1 ]; then swift build --disable-keychain --disable-netrc --product flockd; fi
 bin=$(swift build --disable-keychain --disable-netrc --show-bin-path)
 mkdir -p "$HOME/Applications"
 stage=$(mktemp -d "$HOME/Applications/.Flock.install.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
 bundle=$stage/Flock.app
 previous=
 if [ "$update" = 0 ]; then previous=$app; fi
@@ -103,10 +123,22 @@ register() {
 # Service Management requires re-registration when the helper or plist changes.
 refresh=0
 if [ "$installed" = "$bundle_id" ] && [ "$update" = 1 ]; then
-    "$app/$helper" --reserve-update
-    "$app/Contents/MacOS/Flock" --unregister-agent
-    refresh=1
+    registration=$("$app/Contents/MacOS/Flock" --agent-status)
+    case "$registration" in
+        enabled)
+            "$app/$helper" --reserve-update > "$stage/reservation"
+            "$app/Contents/MacOS/Flock" --unregister-agent || {
+                result=$?
+                "$app/$helper" --cancel-update < "$stage/reservation" || true
+                exit "$result"
+            }
+            refresh=1 ;;
+        unregistered) ;;
+        *) echo "Flock: unknown background service status" >&2; exit 1 ;;
+    esac
 fi
+# After the swap the staging directory may hold the only rollback copy.
+trap - EXIT
 if [ -n "$installed" ]; then
     if ! swap_app; then
         if [ "$refresh" = 1 ]; then register; fi

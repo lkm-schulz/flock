@@ -26,6 +26,16 @@ package struct FlockInstallation: Sendable {
         return override
     }
 
+    package func peerFolder(serviceName: String) -> String? {
+        guard serviceName != service else { return nil }
+        if serviceName == Self.servicePrefix { return FlockInstallation(id: nil).stateFolder }
+        let prefix = Self.servicePrefix + "."
+        guard serviceName.hasPrefix(prefix) else { return nil }
+        let id = String(serviceName.dropFirst(prefix.count))
+        guard id.wholeMatch(of: /main|dev(\.[a-z0-9-]{1,48})?/) != nil else { return nil }
+        return FlockInstallation(id: id).stateFolder
+    }
+
     package var stateFolder: String {
         switch id {
         case nil: "Flock"

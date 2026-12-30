@@ -11,7 +11,10 @@ enum FlockDaemon {
             throw LaunchError("usage: flock <path> | flock (ws|workspace) open <path> | " + agents)
         }
         let environment = ProcessInfo.processInfo.environment
-        let terminal = environment["FLOCK_SERVICE"] == FlockIPC.service ? environment["FLOCK_SESSION_ID"] : nil
+        let terminal = environment["FLOCK_SESSION_ID"]
+        guard terminal == nil || environment["FLOCK_SERVICE"] == FlockIPC.service else {
+            throw LaunchError("flock: terminal belongs to another installation. Open a new terminal in Flock.")
+        }
         let source = terminal.flatMap(flockID)
         let command: FlockCommand
         let action: String
@@ -85,7 +88,8 @@ enum FlockDaemon {
         let args = CommandLine.arguments.dropFirst()
         let ping = args.elementsEqual(["--ping"])
         let reserveUpdate = args.elementsEqual(["--reserve-update"])
-        if ping || reserveUpdate || args.elementsEqual(["--check"]) || args.first == "--launch" {
+        let cancelUpdate = args.elementsEqual(["--cancel-update"])
+        if ping || reserveUpdate || cancelUpdate || args.elementsEqual(["--check"]) || args.first == "--launch" {
             Task {
                 do {
                     if args.first == "--launch" {
@@ -98,9 +102,17 @@ enum FlockDaemon {
                     }
                     if reserveUpdate {
                         let status = try await FlockClient().reserveUpdate(force: false)
-                        guard status.reservation != nil else {
+                        guard let reservation = status.reservation else {
                             throw LaunchError("flockd: background service busy: " + status.blockers.joined(separator: ", "))
                         }
+                        print(reservation.uuidString)
+                        exit(EXIT_SUCCESS)
+                    }
+                    if cancelUpdate {
+                        guard let line = readLine(), let token = UUID(uuidString: line) else {
+                            throw LaunchError("flockd: invalid update reservation")
+                        }
+                        try await FlockClient().cancelUpdate(token)
                         exit(EXIT_SUCCESS)
                     }
                     let catalog = try await FlockClient().snapshot()
@@ -119,17 +131,23 @@ enum FlockDaemon {
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         let path = ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin"
         setenv("PATH", "\(home)/.local/bin:/opt/homebrew/bin:/usr/local/bin:\(path)", 1)
-        let engine = SessionEngine()
+        let environment = ProcessInfo.processInfo.environment
+        let installed = environment["FLOCK_SERVICE"] == nil && environment["FLOCK_STATE_DIR"] == nil && FlockIPC.containingApp != nil
+        let engine = SessionEngine(peerDirectories: {
+            guard installed else { return [] }
+            return NSWorkspace.shared.runningApplications.compactMap { app in
+                guard let id = app.bundleIdentifier, let folder = FlockIPC.installation.peerFolder(serviceName: id) else { return nil }
+                return URL.applicationSupportDirectory.appending(path: folder)
+            }
+        })
         let delegate = FlockService(engine: engine)
         let termination = stopAgentsOnTermination(engine)
         startMaintenance(engine, power: RootDomainPower())
         let listener = NSXPCListener(machServiceName: FlockIPC.service)
         listener.delegate = delegate
         listener.resume()
-        let environment = ProcessInfo.processInfo.environment
         withExtendedLifetime((delegate, listener, termination)) {
-            guard environment["FLOCK_SERVICE"] == nil, environment["FLOCK_STATE_DIR"] == nil,
-                  let app = FlockIPC.containingApp else { dispatchMain() }
+            guard installed, let app = FlockIPC.containingApp else { dispatchMain() }
             let application = NSApplication.shared
             application.setActivationPolicy(.accessory)
             let menu = ServiceMenu(engine: engine, app: app)

@@ -32,8 +32,11 @@ else
 fi
 protocol=$("$bin/Flock" --protocol-version)
 if [ -n "$app" ]; then
-    test "$(plutil -extract CFBundleIdentifier raw -o - "$app/Contents/Info.plist")" = "$bundle_id"
-    test "$(plutil -extract CFBundleIdentifier raw -o - "$app/$service/Contents/Info.plist")" = "$label"
+    if [ "$(plutil -extract CFBundleIdentifier raw -o - "$app/Contents/Info.plist")" != "$bundle_id" ] ||
+        [ "$(plutil -extract CFBundleIdentifier raw -o - "$app/$service/Contents/Info.plist")" != "$label" ]; then
+        echo "$app: cannot reuse a background service from another installation" >&2
+        exit 1
+    fi
     current=$(plutil -extract FlockProtocolVersion raw -o - "$app/Contents/Info.plist" 2>/dev/null || true)
     if [ "$current" != "$protocol" ] || [ ! -x "$app/$helper" ]; then
         echo "Flock: incompatible background service, install with --manager" >&2

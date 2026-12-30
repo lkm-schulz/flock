@@ -125,8 +125,8 @@ struct PauseTests {
     private let agents = Agents()
     private var file: RecoveryFile<Catalog> { RecoveryFile(catalogAt: directory.appending(path: "state.json")) }
 
-    private func makeEngine() -> SessionEngine {
-        let engine = SessionEngine(file: file, suspension: FakeSuspension(journal)) { [self] provider in
+    private func makeEngine(peers: [URL] = []) -> SessionEngine {
+        let engine = SessionEngine(file: file, suspension: FakeSuspension(journal), peerDirectories: { peers }) { [self] provider in
             let agent = FakeAgent(provider, journal)
             agents.started.withLock { $0[provider, default: []].append(agent) }
             return agent
@@ -182,6 +182,17 @@ struct PauseTests {
     }
 
     private func signals() -> [String] { journal.entries.filter { $0 != "release" } }
+
+    @Test func anotherInstallationPreventsSuspendingSharedAgents() async throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let engine = makeEngine(peers: [directory.appending(path: "Other")])
+        _ = try await open(.codex, in: engine)
+        _ = try await open(.claude, in: engine)
+        await power.sleep()
+        #expect(signals() == ["suspend claude"])
+        await power.wake()
+        #expect(!signals().contains("resume codex"))
+    }
 
     @Test func resumesAllSessionsAtOnceWithinTheCacheLifetime() async throws {
         defer { try? FileManager.default.removeItem(at: directory) }
