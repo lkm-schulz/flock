@@ -39,12 +39,16 @@ Before sending any input, verify every endpoint in the test client, service, and
 | --- | --- |
 | Flock storage | Set a nonempty `FLOCK_STATE_DIR` under a fresh temporary directory. |
 | Flock service | Register a separate test Mach service and set `FLOCK_SERVICE` to the same unique name in client and service. |
+| Working directory | Use a disposable directory for each test workspace. Agents can run project hooks and modify files in the selected directory. |
 | Agent state | Use disposable `HOME`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, and `GEMINI_CLI_HOME` directories, including in terminal panes. Set [`HERDR_VIEW_GEMINI_HOME`](../Sources/AntigravityKit/GeminiHome.swift) to the disposable Gemini configuration directory for Flock. |
 | Herdr Core | Use a unique `HC_SESSION` and temporary `XDG_CONFIG_HOME`, `XDG_STATE_HOME`, and `XDG_RUNTIME_DIR`. |
 
 [FlockIPC](../Sources/FlockKit/IPC.swift) uses the service of the installed build unless `FLOCK_SERVICE` overrides the service name.
 Setting `FLOCK_STATE_DIR` alone leaves the service connection unchanged.
 Stop if a separate service is unavailable.
+
+Avoid the `flock` launcher and bare agent commands that Flock shell aliases route through the launcher.
+After a successful service request, the launcher opens the app by bundle ID even when `FLOCK_SERVICE` points to a test service.
 
 ## Named Herdr Session
 
