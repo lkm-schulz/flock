@@ -10,7 +10,8 @@ enum FlockDaemon {
             let agents = Provider.agents.map { "flock " + $0.kind.rawValue }.joined(separator: " | ")
             throw LaunchError("usage: flock <path> | flock (ws|workspace) open <path> | " + agents)
         }
-        let terminal = ProcessInfo.processInfo.environment["FLOCK_SESSION_ID"]
+        let environment = ProcessInfo.processInfo.environment
+        let terminal = environment["FLOCK_SERVICE"] == FlockIPC.service ? environment["FLOCK_SESSION_ID"] : nil
         let source = terminal.flatMap(flockID)
         let command: FlockCommand
         let action: String
@@ -32,7 +33,8 @@ enum FlockDaemon {
         let from = source.map { "?from=" + $0.uuidString } ?? ""
         let open = Process()
         open.executableURL = URL(filePath: "/usr/bin/open")
-        open.arguments = ["-b", "dev.flock.Flock", "flock://\(action)/\(id.uuidString)\(from)"]
+        let installation = FlockIPC.installation
+        open.arguments = ["-b", installation.appID, "\(installation.scheme)://\(action)/\(id.uuidString)\(from)"]
         try open.run()
         open.waitUntilExit()
         guard open.terminationStatus == 0 else {
@@ -82,7 +84,8 @@ enum FlockDaemon {
     @MainActor static func main() {
         let args = CommandLine.arguments.dropFirst()
         let ping = args.elementsEqual(["--ping"])
-        if ping || args.elementsEqual(["--check"]) || args.first == "--launch" {
+        let reserveUpdate = args.elementsEqual(["--reserve-update"])
+        if ping || reserveUpdate || args.elementsEqual(["--check"]) || args.first == "--launch" {
             Task {
                 do {
                     if args.first == "--launch" {
@@ -91,6 +94,13 @@ enum FlockDaemon {
                     }
                     if ping {
                         try await FlockClient().ping()
+                        exit(EXIT_SUCCESS)
+                    }
+                    if reserveUpdate {
+                        let status = try await FlockClient().reserveUpdate(force: false)
+                        guard status.reservation != nil else {
+                            throw LaunchError("flockd: background service busy: " + status.blockers.joined(separator: ", "))
+                        }
                         exit(EXIT_SUCCESS)
                     }
                     let catalog = try await FlockClient().snapshot()

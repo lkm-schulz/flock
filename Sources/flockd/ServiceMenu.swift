@@ -6,6 +6,7 @@ import FlockKit
 final class ServiceMenu: NSObject, NSMenuDelegate {
     private let engine: SessionEngine
     private let app: URL
+    private var appName: String { app.deletingPathExtension().lastPathComponent }
     private let preferences = MenuActivity.preferences
     private var item: NSStatusItem?
     private var activity = MenuActivity(Catalog())
@@ -59,8 +60,8 @@ final class ServiceMenu: NSObject, NSMenuDelegate {
     private func updateButton() {
         guard let button = item?.button else { return }
         button.image = MenuBird.image(activity.indicator)
-        button.toolTip = "Flock: " + summary
-        button.setAccessibilityLabel("Flock: " + summary)
+        button.toolTip = "\(appName): " + summary
+        button.setAccessibilityLabel("\(appName): " + summary)
     }
 
     private var runningApp: NSRunningApplication? {
@@ -78,7 +79,7 @@ final class ServiceMenu: NSObject, NSMenuDelegate {
             row.isEnabled = action != nil && !stopping
             return row
         }
-        add(stopping ? "Stopping Flock…" : "Flock · " + summary, nil)
+        add(stopping ? "Stopping \(appName)…" : "\(appName) · " + summary, nil)
         if let error = activity.error { add(error, nil) }
         func singleLine(_ text: String) -> String {
             text.split(whereSeparator: \.isNewline).joined(separator: " ")
@@ -105,7 +106,7 @@ final class ServiceMenu: NSObject, NSMenuDelegate {
                 let title = singleLine("\(entry.workspace) · \(entry.name)")
                 let id = entry.id.dropFirst("Flock/".count)
                 let row = add(truncated(group.heading == nil ? title : singleLine(entry.name)), #selector(openApp),
-                              link: URL(string: "flock://session/\(id)"))
+                              link: URL(string: "\(FlockIPC.installation.scheme)://session/\(id)"))
                 row.image = images[appearance.symbol]
                 #if compiler(>=6.4)
                 if #available(macOS 27.0, *) { row.preferredImageVisibility = .visible }
@@ -115,12 +116,12 @@ final class ServiceMenu: NSObject, NSMenuDelegate {
             }
         }
         menu.addItem(.separator())
-        add("Open Flock", #selector(openApp))
-        add("Settings…", #selector(openApp), link: URL(string: "flock://settings"))
+        add("Open \(appName)", #selector(openApp))
+        add("Settings…", #selector(openApp), link: URL(string: "\(FlockIPC.installation.scheme)://settings"))
         menu.addItem(.separator())
         let running = runningApp != nil
-        if running { add("Quit Flock", #selector(quit)) }
-        add(running ? "Quit Flock and Stop Background Service…" : "Stop Background Service…", #selector(stop))
+        if running { add("Quit \(appName)", #selector(quit)) }
+        add(running ? "Quit \(appName) and Stop Background Service…" : "Stop Background Service…", #selector(stop))
     }
 
     @objc private func openApp(_ sender: NSMenuItem) {

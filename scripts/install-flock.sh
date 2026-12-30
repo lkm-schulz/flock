@@ -3,24 +3,58 @@ set -eu
 umask 077
 cd "$(dirname "$0")/.."
 
-update=0
-case "$#:${1-}" in
-    0:) ;;
-    1:--manager) update=1 ;;
-    *) echo "usage: scripts/install-flock.sh [--manager]" >&2; exit 2 ;;
-esac
+usage() {
+    cat <<'USAGE'
+Usage: scripts/install-flock.sh [--manager] [--name <slug>]
 
-app=$HOME/Applications/Flock.app
-bundle_id=dev.flock.Flock
+Install Flock Dev from this checkout. Use --manager to replace the helper too.
+Set FLOCK_INSTALL_MODE=main to install Flock from a clean main checkout.
+--name preview installs Flock Dev (Preview) regardless of FLOCK_INSTALL_MODE.
+USAGE
+}
+
+update=0
+install_id=
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --manager) update=1 ;;
+        --name)
+            if [ "$#" -lt 2 ] || [ -n "$install_id" ]; then usage >&2; exit 2; fi
+            install_id=dev.$2
+            shift ;;
+        -h|--help) usage; exit 0 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [ -z "$install_id" ]; then
+    case "${FLOCK_INSTALL_MODE:-dev}" in
+        main|dev) install_id=${FLOCK_INSTALL_MODE:-dev} ;;
+        *) echo "FLOCK_INSTALL_MODE: expected main or dev" >&2; exit 2 ;;
+    esac
+fi
+. scripts/flock-installation.sh
+if [ "$install_id" = main ]; then
+    if [ "$(git branch --show-current)" != main ] || [ -n "$(git status --porcelain)" ]; then
+        echo "Flock: clean main checkout required, use --name for a feature build" >&2
+        exit 1
+    fi
+    git fetch origin main
+    if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+        echo "Flock: local main differs from origin/main" >&2
+        exit 1
+    fi
+fi
+
+# Running from another build's terminal must not redirect registration or health checks.
+unset FLOCK_SERVICE FLOCK_STATE_DIR FLOCK_SESSION_ID
+app=$HOME/Applications/$display_name.app
 service=Contents/Helpers/FlockService.app
 helper=$service/Contents/MacOS/flockd
-legacy=dev.herdrview.Flock.manager
-agent=$HOME/Library/LaunchAgents/$legacy.plist
-manager="$HOME/Library/Application Support/Flock/bin/FlockManager"
-domain=gui/$(id -u)
 identity=${FLOCK_SIGN_IDENTITY:--}
 
-if [ -L "$app" ] || [ -L "$agent" ] || [ -L "$manager" ]; then
+if [ -L "$app" ]; then
     echo "Flock: symbolic links are not supported" >&2
     exit 1
 fi
@@ -29,23 +63,12 @@ if [ -e "$app" ]; then
     installed=$(plutil -extract CFBundleIdentifier raw -o - "$app/Contents/Info.plist")
     case "$installed" in
         "$bundle_id") codesign --verify --deep --strict "$app" ;;
-        dev.herdrview.Flock) update=1 ;;
+        dev.flock.Flock) echo "$app: move the existing Flock installation before installing $display_name" >&2; exit 1 ;;
         *) echo "$app: refusing to replace unrelated application" >&2; exit 1 ;;
     esac
 else
     update=1
 fi
-if [ -e "$agent" ]; then
-    if [ "$(plutil -extract Label raw -o - "$agent")" != "$legacy" ] ||
-        [ "$(plutil -extract Program raw -o - "$agent")" != "$manager" ]; then
-        echo "$agent: unexpected launch agent" >&2
-        exit 1
-    fi
-elif launchctl print "$domain/$legacy" >/dev/null 2>&1; then
-    echo "$legacy: missing launch agent property list" >&2
-    exit 1
-fi
-
 swift build --disable-keychain --disable-netrc --product Flock
 if [ "$update" = 1 ]; then swift build --disable-keychain --disable-netrc --product flockd; fi
 bin=$(swift build --disable-keychain --disable-netrc --show-bin-path)
@@ -56,7 +79,7 @@ previous=
 if [ "$update" = 0 ]; then previous=$app; fi
 version=$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')
 build_number=$(git rev-list --count HEAD)
-scripts/bundle-flock.sh "$stage" "$bin" "$version" "$build_number" "$identity" "$previous"
+scripts/bundle-flock.sh "$stage" "$bin" "$version" "$build_number" "$identity" "$previous" "" "$install_id"
 
 swap_app() {
     swift - "$bundle" "$app" <<'SWIFT'
@@ -80,6 +103,7 @@ register() {
 # Service Management requires re-registration when the helper or plist changes.
 refresh=0
 if [ "$installed" = "$bundle_id" ] && [ "$update" = 1 ]; then
+    "$app/$helper" --reserve-update
     "$app/Contents/MacOS/Flock" --unregister-agent
     refresh=1
 fi
@@ -111,13 +135,5 @@ if ! activate; then
     exit 1
 fi
 
-# Retire only the validated preview job after the new registration succeeds.
-if [ -e "$agent" ]; then
-    if launchctl print "$domain/$legacy" >/dev/null 2>&1; then
-        launchctl bootout "$domain/$legacy"
-    fi
-    mv "$agent" "$stage/legacy.plist"
-    if [ -f "$manager" ]; then mv "$manager" "$stage/legacy-manager"; fi
-fi
 rm -rf "$stage"
 echo "Installed $app"

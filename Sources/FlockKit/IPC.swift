@@ -3,7 +3,8 @@ import Foundation
 import ShellKit
 
 package enum FlockIPC {
-    package static let service = ProcessInfo.processInfo.environment["FLOCK_SERVICE"] ?? "dev.flock.flockd"
+    package static let installation = FlockInstallation.current
+    package static let service = installation.serviceName(in: ProcessInfo.processInfo.environment)
     package static let version = 39
 
     package static var containingApp: URL? {
