@@ -17,7 +17,7 @@ import HerdrKit
 /// - `asyncQuestions` holds the questions of every async question message seen, by item id (`AsyncQuestions`).
 /// - At turn end, running tools of the turn close: interrupted on an interrupted or failed turn, completed on a
 ///   completed turn, except commands, whose output and completion may still follow (background terminals).
-/// - A new item of a turn that already ended (a subagent completing after the root turn, Q12) joins that turn, through a
+/// - A new item of a turn that already ended (a subagent completing after the root turn) joins that turn, through a
 ///   `.reset`, so the turn stays ended: before the first item of the turn that started after it, else right before its
 ///   `turnEnded` item; without a start time, before the closing text of the turn. An item already shown updates in
 ///   place.

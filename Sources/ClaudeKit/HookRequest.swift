@@ -59,7 +59,7 @@ public struct HookRequest: Identifiable, Sendable, Hashable {
     }
 }
 
-/// The app answer to a `HookRequest`. Output shapes verified live with Claude Code 2.1.326 (docs/decisions.md).
+/// The app answer to a `HookRequest`. Output shapes verified live with Claude Code 2.1.326 (docs/design-rationale.md).
 public enum HookDecision: Sendable, Hashable {
     /// Allows the call unchanged. For a plan, Claude Code then continues in `acceptEdits`.
     case allow

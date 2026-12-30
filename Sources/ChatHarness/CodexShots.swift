@@ -118,7 +118,7 @@ enum CodexShots {
     }
 
     /// A dev server started in the latest turn of the history, running at the attach: `thread/turns/list` omits its
-    /// command item, the daemon lists its process (Q12, Background Terminals).
+    /// command item, the daemon lists its process (docs/research/codex.md#background-terminals).
     static let listedShells: [JSONValue] = [
         ["itemId": "call_listed", "processId": "48214", "command": "npm run dev", "cwd": "/Users/demo/app"],
     ]
@@ -204,8 +204,8 @@ enum CodexShots {
         if scene == .subagents || scene == .subagentView { spawnSubagents(on: transport) }
     }
 
-    /// A dev server that outlives its turn as a unified-exec process, as Codex 0.177.4 reports it (`docs/research/codex.md`
-    /// Q12, Background Terminals).
+    /// A dev server that outlives its turn as a unified-exec process, as Codex 0.177.4 reports it
+    /// (`docs/research/codex.md#background-terminals`).
     private static func startBackgroundShell(on transport: FakeCodexTransport, polling: Bool) {
         let thread = JSONValue.string(thread)
         let started = (Date.now.timeIntervalSince1970 - 154) * 1000
@@ -253,8 +253,8 @@ enum CodexShots {
         transport.notify("thread/queue/changed", ["threadId": thread])
     }
 
-    /// A review, then two subagents as multi-agent v2 reports them (`docs/research/codex.md` Q12): both start in one
-    /// root turn; the docs agent finishes, the tests agent still streams its reply and runs a command.
+    /// A review, then two subagents as multi-agent v2 reports them (`docs/research/codex.md#subagents-and-reviews`).
+    /// Both start in one root turn. The docs agent finishes while the tests agent streams a reply and runs a command.
     private static func spawnSubagents(on transport: FakeCodexTransport) {
         func item(_ turn: String, _ item: JSONValue, thread: String = thread, started: Bool = false) {
             transport.notify(started ? "item/started" : "item/completed", ["threadId": .string(thread), "turnId": .string(turn), "item": item])
@@ -297,7 +297,7 @@ enum CodexShots {
         ], thread: runningChild, started: true)
     }
 
-    /// An async question message as Codex 0.177.4 sends it (`docs/research/codex.md` Q12), answered by a reply envelope.
+    /// Codex 0.177.4 async question and reply envelope (`docs/research/codex.md#async-questions`).
     private static func askAsync(answered: Bool, on transport: FakeCodexTransport) {
         transport.notify("item/completed", [
             "threadId": .string(thread), "turnId": "ask-turn",

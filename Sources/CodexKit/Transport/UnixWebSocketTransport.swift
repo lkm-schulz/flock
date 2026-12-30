@@ -5,7 +5,7 @@ import Foundation
 import Synchronization
 
 /// `CodexTransport` over the Unix socket of the app-server daemon of one `CODEX_HOME`, speaking WebSocket by hand.
-/// Network.framework cannot run WebSocket over a Unix endpoint (`docs/decisions.md`).
+/// Network.framework cannot run WebSocket over a Unix endpoint (`docs/design-rationale.md`).
 public struct UnixWebSocketTransport: CodexTransport {
     /// Socket path; a symlink is resolved before connecting, because the daemon keeps the real socket under a short
     /// path to stay within the `sun_path` limit.

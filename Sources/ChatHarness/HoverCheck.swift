@@ -11,7 +11,7 @@ import SwiftUI
 /// Nothing calls `setHoveredLink` or forces a full redraw: the run loop draws only views that the events marked as
 /// needing display, as the display cycle of the app does.
 /// Synthetic events reach no tracking area through `NSWindow.sendEvent` in the offscreen inactive harness
-/// (docs/decisions.md), so `deliver` routes each event to the owners of the mouse-moved tracking areas under it, as
+/// (docs/design-rationale.md), so `deliver` routes each event to the owners of the mouse-moved tracking areas under it, as
 /// AppKit does for the areas the window server reports the pointer inside.
 @MainActor
 enum HoverCheck {

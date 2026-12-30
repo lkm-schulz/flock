@@ -5,7 +5,7 @@ import ShellKit
 import SwiftUI
 
 /// Window content: the shell host with the sidebar and the splits of `model`, and the window toolbar. SwiftUI hosts
-/// the shell; AppKit lays out sidebar, splits and toolbar (docs/decisions.md, "Mail-style shell").
+/// the shell; AppKit lays out sidebar, splits and toolbar (docs/design-rationale.md#mail-style-shell).
 struct WindowShell: View {
     let model: WindowModel
 

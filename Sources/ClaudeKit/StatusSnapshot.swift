@@ -95,7 +95,7 @@ public struct StatusSnapshot: Sendable, Hashable {
         self.capturedAt = capturedAt
     }
 
-    /// Decodes statusline JSON (fields per docs/research/claude-code.md section 4). Unknown fields are ignored;
+    /// Decodes statusline JSON (fields per docs/research/claude-code.md#statusline). Unknown fields are ignored;
     /// `prompt_id`, `transcript_path` and the prompt cache miss statistics have no field.
     public init(statusline json: JSONValue, capturedAt: Date) {
         func limit(_ value: JSONValue?) -> RateLimitWindow? {

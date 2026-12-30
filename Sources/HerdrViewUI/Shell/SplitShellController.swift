@@ -122,7 +122,7 @@ final class SplitShellController: NSSplitViewController, ShellHost {
     /// never showed the layout width) expands, takes the layout width and collapses again before the next display.
     /// A sidebar whose collapse animation still runs is skipped: the split view collapses the sidebar at the end of that
     /// animation whatever the item says meanwhile, so the item came out expanded over a collapsed split view, and the
-    /// hover peek of AppKit then asserted (docs/decisions.md, "Sidebar hover peek assertion"). The sidebar in that
+    /// hover peek of AppKit then asserted (docs/design-rationale.md#sidebar-hover-peek-assertion). The sidebar in that
     /// animation started from the layout width, and the expand animation returns to it.
     private func resizeCollapsedSidebar() {
         guard let sidebar = splitView.arrangedSubviews.first, splitView.isSubviewCollapsed(sidebar),

@@ -1,7 +1,7 @@
 import AgentKit
 import Foundation
 
-/// Background shells of one Codex thread: unified-exec commands that outlive their turn (docs/research/codex.md Q12,
+/// Background shells of one Codex thread: unified-exec commands that outlive their turn (docs/research/codex.md,
 /// Background Terminals). Pure.
 ///
 /// Contract:

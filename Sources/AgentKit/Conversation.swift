@@ -3,8 +3,7 @@ import HerdrKit
 
 /// One item of an agent conversation, in the shape every agent integration produces.
 ///
-/// Claude Code transcript entries and Codex thread items map onto the same cases (mapping table in
-/// `docs/architecture.md`, section Agent Integrations).
+/// Claude Code transcript entries and Codex thread items map onto the same cases.
 public struct ConversationItem: Identifiable, Sendable, Hashable, Codable {
     public enum Content: Sendable, Hashable, Codable {
         case userPrompt(UserPrompt)

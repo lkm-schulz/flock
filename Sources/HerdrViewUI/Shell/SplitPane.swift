@@ -62,7 +62,7 @@ private struct DialogNoticeStrip: View {
 /// Opaque band over the top safe area (the window toolbar over a split) while the window is inactive: the split
 /// background at full opacity under the inactive titlebar material, the look of the active toolbar band without its blur.
 /// The hard top scroll edge effect redraws in rectangles in inactive windows; the band covers it until the window is
-/// active again (docs/decisions.md). Reads `appearsActive` itself, so window activation re-renders no column body.
+/// active again (docs/design-rationale.md). Reads `appearsActive` itself, so window activation re-renders no column body.
 private struct InactiveToolbarBand: View {
     let color: Color
     @Environment(\.appearsActive) private var appearsActive

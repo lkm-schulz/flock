@@ -151,7 +151,7 @@ struct LiveDaemonTests {
     }
 
     /// Needs a model catalog with `multi_agent_version` `v2` and the fake provider directive
-    /// `tool: <namespace>.<name> <json>` (docs/research/codex.md Q12).
+    /// `tool: <namespace>.<name> <json>` (docs/research/codex.md#app-server-behavior).
     @Test(.enabled(if: ProcessInfo.processInfo.environment["CODEXKIT_LIVE_MULTI_AGENT"] != nil))
     func subagentListsStreamsAndStops() async throws {
         let client = CodexClient(transport: UnixWebSocketTransport(codexHome: home))

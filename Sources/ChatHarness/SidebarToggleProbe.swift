@@ -8,7 +8,7 @@ import AppKit
 /// Fails (exit status 1) when the split view and the sidebar item disagree on the collapse state once the animations
 /// end (`NSSplitView.isSubviewCollapsed` against `NSSplitViewItem.isCollapsed`), or when the expanded sidebar misses
 /// the layout width. In that state the proactive hover peek of AppKit asserts ("Cannot peek a view that is
-/// uncollapsed") and leaves the split view without its sidebar (docs/decisions.md, "Sidebar hover peek assertion").
+/// uncollapsed") and leaves the split view without its sidebar (docs/design-rationale.md#sidebar-hover-peek-assertion).
 @MainActor
 enum SidebarToggleProbe {
     private static let offscreen = OffscreenWindows()

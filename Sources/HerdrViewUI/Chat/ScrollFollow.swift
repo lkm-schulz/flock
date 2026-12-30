@@ -182,7 +182,7 @@ extension View {
     /// macOS 26 draws the edge effect from each scroll view, not from the toolbar, so every transcript sets the styles
     /// itself. Under the AppKit window toolbar the automatic top style resolves to soft, a light blur that leaves
     /// transcript lines legible behind the split title; hard backs the toolbar band and draws the divider. The soft
-    /// bottom edge fades the transcript under the bottom bar without a dividing line (docs/decisions.md).
+    /// bottom edge fades the transcript under the bottom bar without a dividing line (docs/design-rationale.md).
     func transcriptScrollEdges() -> some View {
         scrollEdgeEffectStyle(.hard, for: .top).scrollEdgeEffectStyle(.soft, for: .bottom)
     }
@@ -200,7 +200,7 @@ extension View {
 
 /// Empty, non-scrolling scroll view over `background`, hosted like a transcript (`CachedChatHost`): in its own
 /// autoresizing `NSHostingView`. A scroll view in the shell hosting view drew no edge effect under the AppKit toolbar,
-/// and the terminal mirror inside a scroll view looped on constraint updates (docs/decisions.md).
+/// and the terminal mirror inside a scroll view looped on constraint updates (docs/design-rationale.md).
 private struct ToolbarBandScrollView: NSViewRepresentable {
     let background: Color?
 

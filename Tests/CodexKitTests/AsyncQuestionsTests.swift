@@ -41,7 +41,7 @@ import Testing
         #expect(first == #"["request_user_input_async","call_5",0]"#)
     }
 
-    /// The text the TUI sends (`docs/research/codex.md` Q12), byte for byte.
+    /// The text the TUI sends (`docs/research/codex.md#async-questions`), byte for byte.
     @Test func envelopeMatchesTheTUI() {
         let text = AsyncQuestions.envelope([QuestionReply(questionID: first, question: "Which env?", answer: "Staging")])
         #expect(text == #"""
