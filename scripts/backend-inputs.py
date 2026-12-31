@@ -12,7 +12,7 @@ def output(*args):
 package = json.loads(output("swift", "package", "--disable-keychain", "--disable-netrc", "describe", "--type", "json"))
 paths = {Path(name) for name in (
     "Package.swift", "Package.resolved", "scripts/backend-inputs.py",
-    "scripts/package-flock.sh", "scripts/bundle-flock.sh",
+    "scripts/package-flock.sh", "scripts/bundle-flock.sh", "scripts/flock-installation.sh",
 )}
 targets = [t for t in package["targets"] if "flockd" in t.get("product_memberships", [])]
 if not any(t["name"] == "flockd" for t in targets):
