@@ -1,6 +1,6 @@
 import AgentKit
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 
 /// Collapses the sidebar of the AppKit shell host (`SplitShellController`) with animation in an offscreen window and
 /// expands it again after a delay, from within the collapse animation to after its end, then once more at another

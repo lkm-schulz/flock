@@ -1,6 +1,6 @@
 import AgentKit
 import FlockKit
-import HerdrViewUI
+import FlockUI
 
 /// Account requests to the background service.
 struct FlockAccounts: AccountControl {

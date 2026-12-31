@@ -21,7 +21,7 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=2048, --enforce-all]
-        exclude: '^Sources/HerdrViewUI/Resources/mermaid[.]min[.]js$'
+        exclude: '^Sources/FlockUI/Resources/mermaid[.]min[.]js$'
       - id: check-json
         files: '^\.?release-please.*\.json$'
       - id: check-yaml

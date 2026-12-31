@@ -1,5 +1,5 @@
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import SwiftUI
 
 /// Skills, hooks, and agent definitions found on disk.
