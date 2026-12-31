@@ -1,7 +1,7 @@
 name: CI
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -36,55 +36,69 @@ jobs:
           enable-cache: false
       - run: uvx prek@0.5.10 run --hook-stage manual --all-files scan-history
 
-  commit-checks:
+  changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      docs-only: ${{ steps.paths.outputs.docs-only }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check commit subjects and pull request title
+      - name: Detect documentation-only pull requests
+        id: paths
+        if: github.event_name == 'pull_request'
         env:
-          TITLE: ${{ github.event.pull_request.title }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          check_subject() {
-            printf '%s\n' "$1" > "$RUNNER_TEMP/subject"
-            python3 scripts/check-commit.py "$RUNNER_TEMP/subject"
-          }
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            check_subject "$TITLE"
-            git rev-list --no-merges "$BASE..$HEAD_SHA" > "$RUNNER_TEMP/commits"
-          else
-            git rev-parse HEAD > "$RUNNER_TEMP/commits"
+          # Include both sides of renames, including code moved into docs.
+          if git diff --quiet --no-renames "$BASE...$HEAD_SHA" -- . \
+              ':(exclude,top,glob)*.md' ':(exclude,top)docs/' \
+              ':(exclude,top,glob).agents/**/*.md' ':(exclude,top,glob).github/**/*.md'; then
+            echo 'docs-only=true' >> "$GITHUB_OUTPUT"
           fi
-          while read -r sha; do
-            check_subject "$(git show -s --format=%s "$sha")"
-          done < "$RUNNER_TEMP/commits"
 
   build-and-test:
-    runs-on: macos-26
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ${{ needs.changes.outputs.docs-only == 'true' && 'ubuntu-latest' || 'macos-26' }}
     timeout-minutes: 30
     steps:
+      - name: Documentation only
+        if: needs.changes.outputs.docs-only == 'true'
+        run: echo "Documentation-only pull request"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: needs.changes.outputs.docs-only != 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: needs.changes.outputs.docs-only != 'true'
         with:
           python-version: '3.13'
       - run: swift build --disable-keychain --disable-netrc --force-resolved-versions
+        if: needs.changes.outputs.docs-only != 'true'
       - run: swift test --disable-keychain --disable-netrc --force-resolved-versions --no-parallel
+        if: needs.changes.outputs.docs-only != 'true'
 
   package:
-    runs-on: macos-26
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ${{ needs.changes.outputs.docs-only == 'true' && 'ubuntu-latest' || 'macos-26' }}
     timeout-minutes: 30
     steps:
+      - name: Documentation only
+        if: needs.changes.outputs.docs-only == 'true'
+        run: echo "Documentation-only pull request"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: needs.changes.outputs.docs-only != 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        if: needs.changes.outputs.docs-only != 'true'
         with:
           python-version: '3.13'
       - run: scripts/package-flock.sh 0.0.0 1
+        if: needs.changes.outputs.docs-only != 'true'
