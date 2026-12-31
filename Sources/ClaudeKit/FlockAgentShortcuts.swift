@@ -3,7 +3,7 @@ import Foundation
 import KeymapKit
 
 extension FlockAgentShortcuts {
-    package init(kind: AgentKind, overrides: [String: [String]]) {
+    package init(kind: AgentKind, overrides: [String: [String]], configPath: String = "~/Library/Application Support/Flock/shortcuts.json") {
         let native = AgentKeymap(claude: .defaults)
         var menu = native.menuItems.filter { item in
             switch item.action {
@@ -62,7 +62,7 @@ extension FlockAgentShortcuts {
         }
         let keymap = AgentKeymap(
             bindings: bindings, routing: bindings, chordTimeout: native.chordTimeout, menuItems: menu,
-            settingShortcuts: native.settingShortcuts, configPath: "~/Library/Application Support/Flock/shortcuts.json",
+            settingShortcuts: native.settingShortcuts, configPath: configPath,
             issues: issues
         )
         self.init(keymap: keymap, rows: rows)

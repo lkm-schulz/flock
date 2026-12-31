@@ -11,7 +11,7 @@ public enum FlockPaths {
         if let path = ProcessInfo.processInfo.environment["FLOCK_STATE_DIR"], !path.isEmpty {
             return URL(filePath: path, directoryHint: .isDirectory)
         }
-        return URL.applicationSupportDirectory.appending(path: "Flock")
+        return URL.applicationSupportDirectory.appending(path: FlockInstallation.current.stateFolder)
     }
 }
 

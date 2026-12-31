@@ -273,6 +273,22 @@ struct SessionEngineTests {
         #expect(try await engine.perform(.reserveUpdate(force: false)).serviceUpdate?.reservation != nil)
     }
 
+    @Test func anotherInstallationOwnsAnOpenAgentSession() async throws {
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let peer = directory.appending(path: "Other")
+        let first = SessionEngine(file: RecoveryFile(catalogAt: peer.appending(path: "state.json"))) { _ in TestAgent() }
+        let second = SessionEngine(file: file, peerDirectories: { [peer] }) { _ in TestAgent() }
+        let folder = FileManager.default.temporaryDirectory.path
+        let workspace = FlockCommand.workspace(name: "Project", directory: folder)
+        let source = try #require(try await first.perform(workspace).selected)
+        let target = try #require(try await second.perform(workspace).selected)
+        _ = try await first.perform(.create(workspace: source, name: "One", provider: .codex, directory: folder, resume: "thread"))
+        await #expect(throws: RuntimeError.self) {
+            _ = try await second.perform(.create(workspace: target, name: "Two", provider: .codex, directory: folder, resume: "thread"))
+        }
+        _ = try await second.perform(.create(workspace: target, name: "Three", provider: .codex, directory: folder, resume: "other"))
+    }
+
     @Test func forcedUpdateCannotRaceAnInFlightCommand() async throws {
         defer { try? FileManager.default.removeItem(at: directory) }
         let started = AsyncStream<Void>.makeStream()

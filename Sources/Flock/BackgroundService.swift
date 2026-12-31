@@ -56,6 +56,13 @@ enum BackgroundService {
         do {
             if args.elementsEqual(["--protocol-version"]) {
                 print(FlockIPC.version)
+            } else if args.elementsEqual(["--agent-status"]) {
+                switch agent.status {
+                case .enabled: print("enabled")
+                case .notRegistered: print("unregistered")
+                case .requiresApproval: throw Failure.approval
+                default: throw Failure.unavailable
+                }
             } else if args.elementsEqual(["--register-agent"]) {
                 try enable()
             } else if args.elementsEqual(["--unregister-agent"]) {
