@@ -1,0 +1,54 @@
+name: Commits
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: commits-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  commit-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # A retarget changes the diff without changing the head SHA. Later title edits must also check the base.
+      - name: Verify the CI target after a pull request edit
+        if: github.event.action == 'edited'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EXPECTED: 'PR #${{ github.event.number }} into ${{ github.base_ref }}'
+        run: |
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=pull_request&head_sha=$HEAD_SHA")
+          if ! jq -e 'any(.workflow_runs[]; .display_title == env.EXPECTED)' <<< "$runs" >/dev/null; then
+            echo "::error::No CI run for the current target. Reopen the pull request or push a commit to run CI."
+            exit 1
+          fi
+      - name: Check commit subjects and pull request title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          check_subject() {
+            printf '%s\n' "$1" > "$RUNNER_TEMP/subject"
+            python3 scripts/check-commit.py "$RUNNER_TEMP/subject"
+          }
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            check_subject "$TITLE"
+            git rev-list --no-merges "$BASE..$HEAD_SHA" > "$RUNNER_TEMP/commits"
+          else
+            git rev-parse HEAD > "$RUNNER_TEMP/commits"
+          fi
+          while read -r sha; do
+            check_subject "$(git show -s --format=%s "$sha")"
+          done < "$RUNNER_TEMP/commits"
