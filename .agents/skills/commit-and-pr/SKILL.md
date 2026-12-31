@@ -44,8 +44,8 @@ To check a message before committing, save the message to a file and run `python
 - Link a GitHub issue on the first line when applicable. Write `Closes #123` to close the issue on merge or `Part of #123` for a partial change. Omit the line when no issue applies.
 - Push with `git push -u origin <branch>`. Open a draft with `gh pr create --draft --base main --title "<title>" --body-file <file>` when requested or directed by the repository or workspace instructions.
 - Update the description with `gh pr edit <number> --body-file <file>`. Retitle with `gh pr edit <number> --title "<title>"`.
-- CI runs on draft PRs. Resolve review findings and inspect each required check on the current head. A maintainer may need to approve workflow runs from external forks.
-- Wait for maintainer sign-off before marking the draft ready or merging. Run `gh pr ready <number>` if needed and wait for every required check to pass on the current head.
+- Resolve review findings while the PR is a draft. CI skips drafts, and GitHub counts a skipped check as passed.
+- Wait for maintainer sign-off before marking the draft ready or merging. Run `gh pr ready <number>` to start CI, fix any failures, and wait for every required check to run and pass on the current head. A maintainer may need to approve workflow runs from external forks.
 - Squash with the reviewed title and description. Use `gh pr merge <number> --squash --subject "<title> (#<number>)" --body-file <file>`.
 
 ## PR Descriptions
