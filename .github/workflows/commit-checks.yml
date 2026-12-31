@@ -1,4 +1,4 @@
-name: Commit checks
+name: Commits
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, ready_for_review]
@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: commits-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -19,6 +20,19 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # A retarget changes the diff without changing the head SHA. Later title edits must also check the base.
+      - name: Verify the CI target after a pull request edit
+        if: github.event.action == 'edited'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EXPECTED: 'PR #${{ github.event.number }} into ${{ github.base_ref }}'
+        run: |
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=pull_request&head_sha=$HEAD_SHA")
+          if ! jq -e 'any(.workflow_runs[]; .display_title == env.EXPECTED)' <<< "$runs" >/dev/null; then
+            echo "::error::No CI run for the current target. Reopen the pull request or push a commit to run CI."
+            exit 1
+          fi
       - name: Check commit subjects and pull request title
         env:
           TITLE: ${{ github.event.pull_request.title }}
