@@ -1,7 +1,7 @@
 import AgentKit
 import AppKit
 import ClaudeKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Hovers a link in a `ChatView` through mouse-moved events and checks the window server image for the underline,

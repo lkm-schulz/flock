@@ -3,7 +3,7 @@ import AppKit
 import ClaudeKit
 import enum FlockKit.Provider
 import HerdrKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 import TerminalKit
 import TestSupport

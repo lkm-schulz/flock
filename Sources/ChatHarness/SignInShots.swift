@@ -1,6 +1,6 @@
 import AgentKit
 import FlockKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import HerdrKit
 import SwiftUI
 import ThemeKit

@@ -1,7 +1,7 @@
 import AgentKit
 import ClaudeKit
 import Foundation
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 import ThemeKit
 
@@ -73,7 +73,7 @@ enum MessageTimeShots {
         entry("t1", at(yesterday, 9, 10), .thinking(durationMilliseconds: 3100))
         entry("c1", at(yesterday, 9, 11), .toolCall(ToolCall(
             id: "c1", name: "Grep", input: ["pattern": "paneClosed", "path": "Sources"], summary: "paneClosed in Sources",
-            result: ToolResult(content: "Sources/HerdrViewUI/Shell/Sidebar.swift:88")
+            result: ToolResult(content: "Sources/FlockUI/Shell/Sidebar.swift:88")
         )))
         entry("a1", at(yesterday, 9, 13), .assistantText(
             "The sidebar rebuilds its whole selection when a pane closes, so the row under the pointer loses its highlight for one frame. Keeping the selection by pane ID fixes it."

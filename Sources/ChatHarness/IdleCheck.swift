@@ -1,7 +1,7 @@
 import AgentKit
 import AppKit
 import ClaudeKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 import TestSupport
 

@@ -61,7 +61,7 @@ if [ -L "$launcher" ]; then launcher=$(/usr/bin/readlink "$launcher") || exit 1;
 exec "${launcher%/*}/../../Helpers/FlockService.app/Contents/MacOS/flockd" --launch "$@"
 COMMAND
 chmod +x "$bundle/Contents/Resources/bin/flock"
-cp -R "$bin/SwiftMath_SwiftMath.bundle" "$bin/HerdrView_HerdrViewUI.bundle" "$bundle/Contents/Resources/"
+cp -R "$bin/SwiftMath_SwiftMath.bundle" "$bin/Flock_FlockUI.bundle" "$bundle/Contents/Resources/"
 cp -R Resources/Notices Resources/FlockShell "$bundle/Contents/Resources/"
 cp Resources/Sounds/*.aiff "$bundle/Contents/Resources/"
 cat > "$bundle/Contents/Info.plist" <<PLIST
