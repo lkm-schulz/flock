@@ -213,6 +213,25 @@ struct StatusFormatTests {
     }
 }
 
+@MainActor struct SpinnerClockTests {
+    @Test func runsUntilLastReaderLeaves() async throws {
+        let clock = SpinnerClock()
+        clock.appear()
+        clock.appear()
+        clock.disappear()
+        let initial = clock.phase
+        let deadline = ContinuousClock.now + .seconds(2)
+        while clock.phase == initial && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(clock.phase != initial)
+        clock.disappear()
+        let stopped = clock.phase
+        try await Task.sleep(for: .milliseconds(250))
+        #expect(clock.phase == stopped)
+    }
+}
+
 @MainActor struct PromptMotionTests {
     @Test func confirmationContinuesTheSendSpring() throws {
         let elapsed = 0.06

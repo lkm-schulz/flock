@@ -403,7 +403,7 @@ public final class AppServices {
         }
     }
 
-    private func runChatKeymap() async {
+    func runChatKeymap() async {
         if let flockShortcuts {
             for await state in flockShortcuts.store.states() {
                 if shortcutFile != state.file { shortcutFile = state.file }

@@ -49,6 +49,24 @@ import Testing
         #expect(menus.session("Flock/1")?.handedOff == true)
     }
 
+    @Test func membershipIsObservedPerSession() {
+        var catalog = catalog()
+        menus.update(catalog)
+        let other = catalog.workspaces[0].sessions.removeLast()
+        catalog.workspaces[1].sessions.append(other)
+        menus.update(catalog)
+        catalog.workspaces[1].sessions.removeAll()
+        #expect(!notifiesReader(catalog))
+        catalog.workspaces[1].sessions.append(other)
+        #expect(!notifiesReader(catalog))
+        let first = catalog.workspaces[0].sessions.removeFirst()
+        #expect(notifiesReader(catalog))
+        #expect(menus.session(first.id) == nil)
+        catalog.workspaces[0].sessions.append(first)
+        #expect(notifiesReader(catalog))
+        #expect(menus.session(first.id)?.id == first.id)
+    }
+
     @Test func moveArchiveAndRestore() {
         var catalog = catalog()
         menus.update(catalog)

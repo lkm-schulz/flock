@@ -1,10 +1,33 @@
 import Foundation
+import Observation
+import Synchronization
 import HerdrKit
 @testable import FlockUI
 import Testing
 import TestSupport
 
 struct ArchiveConfirmationTests {
+    @MainActor @Test func menuActionsIgnoreStatusAndFollowOrder() throws {
+        let model = WindowModel.restoredForTests()
+        let store = try #require(model.services.session as? FakeHerdrSessionStore)
+        let panes = store.snapshot.panes.map(\.id)
+        let first = try #require(panes.first)
+        let workspace = try #require(store.snapshot.orderedWorkspaces.first?.id)
+        _ = model.sidebarSelection.select(Set(panes))
+        let changed = Mutex(false)
+        withObservationTracking {
+            _ = model.closeTargets(clicked: first)
+            _ = model.plannedMove(.workspace(workspace), by: 1)
+        } onChange: {
+            changed.withLock { $0 = true }
+        }
+        store.snapshot.panes[0].agentStatus = .working
+        #expect(!changed.withLock { $0 })
+        store.snapshot.panes.removeFirst()
+        #expect(changed.withLock { $0 })
+        #expect(model.closeTargets(clicked: first) == panes.dropFirst().map(HerdrTarget.pane))
+    }
+
     @MainActor @Test func archiveShortcutUsesSidebarSelectionInOrder() throws {
         let model = WindowModel.restoredForTests()
         let focused = try #require(model.focusedTarget(.pane))

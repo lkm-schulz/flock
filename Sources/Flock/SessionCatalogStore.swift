@@ -8,8 +8,13 @@ final class SessionCatalogStore: HerdrSessionStore {
     let menus = SessionMenus()
     private let paneAgents = PaneAgents()
     private(set) var snapshot = SessionSnapshot.empty {
-        didSet { paneAgents.update(snapshot) }
+        didSet {
+            paneAgents.update(snapshot)
+            let order = SidebarOrder(snapshot)
+            if sidebarOrder != order { sidebarOrder = order }
+        }
     }
+    private(set) var sidebarOrder = SidebarOrder(.empty)
 
     func agent(in pane: PaneID) -> Agent? { paneAgents.agent(in: pane) }
 

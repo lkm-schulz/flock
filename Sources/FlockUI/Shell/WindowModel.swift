@@ -716,7 +716,7 @@ final class WindowModel {
 
     /// Close targets of a context menu on the row of `pane`: every selected pane when the selection holds it.
     func closeTargets(clicked pane: PaneID) -> [HerdrTarget] {
-        sidebarSelection.targets(clicked: pane, order: navigator.orderedPanes.map(\.id)).map(HerdrTarget.pane)
+        sidebarSelection.targets(clicked: pane, order: services.session.sidebarOrder.orderedPanes).map(HerdrTarget.pane)
     }
 
     // MARK: Reordering
@@ -724,18 +724,18 @@ final class WindowModel {
     /// Move of `target` by `offset` sidebar places (negative = up): a Herdr move for workspaces and tabs, a swap with
     /// the neighbour in layout order for panes. Nil at either end.
     func plannedMove(_ target: HerdrTarget, by offset: Int) -> SidebarMove? {
-        let snapshot = snapshot
+        let order = services.session.sidebarOrder
         switch target {
         case let .workspace(id):
-            return Reorder.insertIndex(moving: id, by: offset, in: snapshot.orderedWorkspaces.map(\.id))
+            return Reorder.insertIndex(moving: id, by: offset, in: order.workspaces)
                 .map { .workspace(id, insertIndex: $0) }
         case let .tab(id):
-            guard let workspace = snapshot.tab(id)?.workspaceID else { return nil }
-            return Reorder.insertIndex(moving: id, by: offset, in: snapshot.tabs(in: workspace).map(\.id))
+            guard let tabs = order.tabs.values.first(where: { $0.contains(id) }) else { return nil }
+            return Reorder.insertIndex(moving: id, by: offset, in: tabs)
                 .map { .tab(id, insertIndex: $0) }
         case let .pane(id):
-            guard let tab = snapshot.pane(id)?.tabID else { return nil }
-            return Reorder.swapTarget(moving: id, by: offset, in: snapshot.panes(in: tab).map(\.id)).map { .swap(id, $0) }
+            guard let panes = order.panes.values.first(where: { $0.contains(id) }) else { return nil }
+            return Reorder.swapTarget(moving: id, by: offset, in: panes).map { .swap(id, $0) }
         }
     }
 

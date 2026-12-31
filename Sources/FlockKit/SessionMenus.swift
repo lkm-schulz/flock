@@ -23,17 +23,22 @@ package final class SessionMenus {
     }
 
     @Observable fileprivate final class Cell {
-        var value: Session
-
-        init(_ value: Session) { self.value = value }
+        var value: Session?
     }
 
     package private(set) var workspaces: [Workspace] = []
-    private var sessions: [String: Cell] = [:]
+    @ObservationIgnored private var sessions: [String: Cell] = [:]
 
     package init() {}
 
-    package func session(_ id: String) -> Session? { sessions[id]?.value }
+    private func cell(_ id: String) -> Cell {
+        if let cell = sessions[id] { return cell }
+        let cell = Cell()
+        sessions[id] = cell
+        return cell
+    }
+
+    package func session(_ id: String) -> Session? { cell(id).value }
 
     package func update(_ catalog: Catalog) {
         let spaces = catalog.workspaces.map {
@@ -49,13 +54,10 @@ package final class SessionMenus {
                     hasSent: session.hasSent, sessionID: session.sessionID, handedOff: session.handoffTerminalID != nil,
                     canHandoff: session.canHandoff, resumeCommand: session.resumeCommand
                 )
-                if let cell = sessions[session.id] {
-                    if cell.value != value { cell.value = value }
-                } else {
-                    sessions[session.id] = Cell(value)
-                }
+                let current = cell(session.id)
+                if current.value != value { current.value = value }
             }
         }
-        for id in sessions.keys where !active.contains(id) { sessions[id] = nil }
+        for (id, cell) in sessions where !active.contains(id) && cell.value != nil { cell.value = nil }
     }
 }
