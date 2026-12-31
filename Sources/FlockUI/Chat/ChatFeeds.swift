@@ -146,7 +146,7 @@ final class ChatFeed {
 
     /// Applies a live delta at once when no batch was applied within `batchInterval`, else with the next batch. Any
     /// other update applies at once, together with the deltas waiting before it: merging history pages into one change
-    /// makes the lazy transcript draw blank below a tall reply more often (`docs/decisions.md`).
+    /// makes the lazy transcript draw blank below a tall reply more often (`docs/design-rationale.md`).
     private func receive(_ update: ConversationUpdate) {
         batch.append(update)
         if case .appendText = update {} else {

@@ -2,7 +2,7 @@ import AgentKit
 import Foundation
 
 /// Subagents of one Codex thread from its conversation items: multi-agent v2 `subAgentActivity` items and v1
-/// `collabAgentToolCall` spawns (docs/research/codex.md Q12). Pure.
+/// `collabAgentToolCall` spawns (docs/research/codex.md#subagents-and-reviews). Pure.
 ///
 /// Contract:
 /// - `record` keeps what one item says about subagents, by item id; the item itself stays in the conversation.

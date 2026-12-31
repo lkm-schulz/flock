@@ -3,7 +3,7 @@ import HerdrKit
 
 /// Turn and start time of tool calls, read from a Codex rollout file. Pure.
 ///
-/// `thread/turns/list` omits a command item while its process runs after its turn ended (`docs/research/codex.md` Q12,
+/// `thread/turns/list` omits a command item while its process runs after its turn ended (`docs/research/codex.md`,
 /// Background Terminals); the rollout records the model call that started it.
 ///
 /// Contract:

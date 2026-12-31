@@ -1,8 +1,7 @@
 import AppKit
 import PerfKit
 
-/// Performance recording of the app: signposts and logs always, report files under `<state directory>/perf` only with
-/// `FLOCK_PERF=1` (docs/architecture.md, Performance Recording).
+/// Signposts and logs are always enabled. Set `FLOCK_PERF=1` to write reports under `<state directory>/perf`.
 @MainActor
 enum PerformanceRecording {
     /// From app start to the first committed frame of the first window; nil once measured.

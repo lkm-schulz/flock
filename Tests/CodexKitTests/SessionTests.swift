@@ -907,7 +907,7 @@ private final class Collected: Sendable {
         })
     }
 
-    /// Q12 Queued Prompts: the conversation lists the server queue after the attach and after each change; the drained
+    /// The conversation lists the server queue after the attach and after each change; the drained
     /// entry leaves the queue and starts a turn whose prompt carries its client id.
     @Test func queueFollowsTheServerAndDrainsIntoAPromptWithTheClientID() async throws {
         let queue = Queue()
@@ -1010,7 +1010,7 @@ private final class Collected: Sendable {
     }
 
     /// Idle, send now starts a turn with the first queued entry; the rest and the prompt follow through `turn/start`,
-    /// which joins the turn the daemon runs by then (Q12).
+    /// which joins the turn the daemon runs by then.
     @Test func sendNowWhileIdleStartsATurn() async throws {
         let queue = Queue()
         queue.set([Queue.entry("q1", "one", client: "c1")])
@@ -1294,7 +1294,7 @@ private final class Collected: Sendable {
         })
     }
 
-    /// Q12 and Q13 replayed: Herdr reports the pane idle while a subagent turn runs after the root turn, and blocked
+    /// Herdr reports the pane idle while a subagent turn runs after the root turn, and blocked
     /// while an async question is pending in a running turn. The core reports the phase from the threads instead.
     @Test func phaseFollowsRootAndSubagentThreads() async throws {
         let daemon = try Daemon()
@@ -1344,7 +1344,7 @@ private final class Collected: Sendable {
         #expect(await eventually { phase.withLock { $0 } == .idle })
     }
 
-    /// Q12 replayed: the subagent shows in the list with the nickname `thread/read` reports, its conversation streams
+    /// The subagent shows in the list with the nickname `thread/read` reports, its conversation streams
     /// from notifications of its thread while `thread/turns/list` holds no items yet, and Stop interrupts its turn.
     @Test func subagentConversationFollowsTheChildThread() async throws {
         let daemon = try Daemon()
@@ -1601,7 +1601,7 @@ private final class Collected: Sendable {
         #expect(daemon.transport.requests("thread/resume").count == resumes + 1)
     }
 
-    /// Q12 Background Terminals: a command outliving its turn is a shell; stop terminates its process, the failed
+    /// A command outliving its turn is a shell; stop terminates its process, the failed
     /// completion shows it stopped, and the item keeps its place in the ended turn.
     @Test func backgroundShellRunsPastItsTurnAndStops() async throws {
         let daemon = try Daemon()
@@ -1648,7 +1648,7 @@ private final class Collected: Sendable {
         #expect(ids[(placed + 1)...].contains { $0.hasPrefix("turnEnd:") }, "inside an ended turn")
         try await core.stopBackgroundShells()
         #expect(daemon.transport.requests("thread/backgroundTerminals/clean") == [["threadId": .string(daemon.threadID)]])
-        // The daemon completes each closed process failed with exit code 143 (Q12).
+        // The daemon completes each closed process failed with exit code 143.
         daemon.transport.notify("item/completed", [
             "threadId": .string(daemon.threadID), "turnId": "unknown-turn",
             "item": [

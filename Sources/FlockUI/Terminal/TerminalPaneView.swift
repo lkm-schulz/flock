@@ -10,7 +10,7 @@ import ThemeKit
 
 /// Live, interactive mirror of one Herdr pane over a control `TerminalFeed`.
 ///
-/// Sizing policy (docs/decisions.md): the mirror resizes the pane to the grid that fits the split and follows every
+/// Sizing policy (docs/design-rationale.md): the mirror resizes the pane to the grid that fits the split and follows every
 /// split resize; closing the mirror restores the pane size. Herdr allows one control client per pane, so control
 /// follows focus (`TerminalControlLeases`): only the mirror in the split controlling the pane holds the control
 /// session; other mirrors of the pane observe read-only at their own size ("View Only").
@@ -282,7 +282,7 @@ final class TerminalMirror {
             var first = true
             for try await frame in feed.frames {
                 // `terminal.frame.screen` runs to the commit of the run-loop pass that applied the frame: SwiftTerm
-                // draws in `draw(_:)`, which a subclass outside its module cannot override (docs/decisions.md).
+                // draws in `draw(_:)`, which a subclass outside its module cannot override (docs/design-rationale.md).
                 let screen = Perf.begin("terminal.frame.screen", .terminal)
                 let applying = Perf.begin("terminal.frame.apply", .terminal)
                 container.apply(frame)

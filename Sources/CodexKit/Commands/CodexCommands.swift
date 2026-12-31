@@ -113,7 +113,7 @@ enum CodexCommandRoute: Sendable, Hashable {
 }
 
 /// Slash commands of the Codex TUI 0.177.4 (`tui/src/slash_command.rs`) and their routes in the chat
-/// (docs/research/codex.md, Q7, Q11, Q12). No app-server method lists commands, so the catalog is static per version.
+/// (docs/research/codex.md#skills-and-slash-commands). The app-server cannot list built-in commands.
 ///
 /// Contract:
 /// - `builtIns` holds every command the TUI popup offers with default features on macOS, in popup order; left out:

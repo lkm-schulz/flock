@@ -7,8 +7,8 @@ import HerdrKit
 /// Contract:
 /// - One item per entry, in entry order, with the entry id, timestamp and model. Item indices therefore equal entry
 ///   indices, which `Subagent.changedAt` counts.
-/// - Tool calls map by name (table in `docs/architecture.md`, section Agent Integrations): status `running` without
-///   result, `failed` with an error result, else `completed`; the output is the result text.
+/// - Tool calls map by name. Status is `running` before a result arrives, `failed` for an error result, and
+///   `completed` for a successful result. The output contains the result text.
 /// - Slash command names lose their leading slash (`SlashCommand.name`).
 /// - A `Task` or `Agent` call with a subagent invocation maps to `subagent`, whatever else holds.
 public enum ClaudeConversation {

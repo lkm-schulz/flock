@@ -5,7 +5,7 @@ import HerdrKit
 /// Phase of the main agent of one root thread, from thread statuses and turns of the root thread and its subagent
 /// threads. Pure; the caller performs the lookups it asks for.
 ///
-/// Contract (rule from `docs/research/codex.md` Q12):
+/// Contract (rule from `docs/research/codex.md#subagents-and-reviews`):
 /// - `phase` is nil until the status of the root thread is known (`rootStatus(_:)` or a status notification).
 /// - `working` while the root thread status is `active` (also while it waits on an approval or a question) or a turn
 ///   of the root thread is in progress. Any other root status (`idle`, `systemError`, `notLoaded`) ends the running
