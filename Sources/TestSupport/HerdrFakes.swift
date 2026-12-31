@@ -153,8 +153,13 @@ public final class FakeHerdrCommands: HerdrCommands {
 @MainActor @Observable
 public final class FakeHerdrSessionStore: HerdrSessionStore {
     public var snapshot: SessionSnapshot {
-        didSet { paneAgents.update(snapshot) }
+        didSet {
+            paneAgents.update(snapshot)
+            let order = SidebarOrder(snapshot)
+            if sidebarOrder != order { sidebarOrder = order }
+        }
     }
+    public private(set) var sidebarOrder = SidebarOrder(.empty)
     @ObservationIgnored private let paneAgents: PaneAgents
     public var connection: HerdrConnectionState
     public private(set) var refreshes = 0
@@ -164,6 +169,7 @@ public final class FakeHerdrSessionStore: HerdrSessionStore {
         self.snapshot = snapshot
         self.connection = connection
         paneAgents = PaneAgents(snapshot)
+        sidebarOrder = SidebarOrder(snapshot)
     }
 
     public func agent(in pane: PaneID) -> Agent? { paneAgents.agent(in: pane) }

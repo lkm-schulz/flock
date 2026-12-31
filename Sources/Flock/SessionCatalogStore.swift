@@ -5,10 +5,16 @@ import Observation
 
 @MainActor @Observable
 final class SessionCatalogStore: HerdrSessionStore {
+    let menus = SessionMenus()
     private let paneAgents = PaneAgents()
     private(set) var snapshot = SessionSnapshot.empty {
-        didSet { paneAgents.update(snapshot) }
+        didSet {
+            paneAgents.update(snapshot)
+            let order = SidebarOrder(snapshot)
+            if sidebarOrder != order { sidebarOrder = order }
+        }
     }
+    private(set) var sidebarOrder = SidebarOrder(.empty)
 
     func agent(in pane: PaneID) -> Agent? { paneAgents.agent(in: pane) }
 
@@ -23,6 +29,7 @@ final class SessionCatalogStore: HerdrSessionStore {
     private(set) var catalog = Catalog() {
         didSet {
             catalogRevision += 1
+            menus.update(catalog)
             if let warnings = catalog.handoffWarnings {
                 let fresh = warnings.filter { oldValue.handoffWarnings?[$0.key] != $0.value }
                 if !fresh.isEmpty {

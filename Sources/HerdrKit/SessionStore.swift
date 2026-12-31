@@ -37,6 +37,7 @@ public enum HerdrConnectionState: Sendable, Hashable {
 @MainActor
 public protocol HerdrSessionStore: AnyObject, Observable, Sendable {
     var snapshot: SessionSnapshot { get }
+    var sidebarOrder: SidebarOrder { get }
     var manuallyUnread: Set<PaneID> { get }
     /// Status of panes whose agent does upkeep of its own, as if it didn't. Alerts ignore the upkeep.
     var restingStatuses: [PaneID: AgentStatus] { get }
@@ -51,8 +52,29 @@ public protocol HerdrSessionStore: AnyObject, Observable, Sendable {
 }
 
 public extension HerdrSessionStore {
+    var sidebarOrder: SidebarOrder { SidebarOrder(snapshot) }
     var manuallyUnread: Set<PaneID> { [] }
     var restingStatuses: [PaneID: AgentStatus] { [:] }
     var pausedPanes: Set<PaneID> { [] }
     var outdatedSettings: Set<PaneID> { [] }
+}
+
+/// Sidebar menu commands depend on order and membership, independent of titles and agent activity.
+public struct SidebarOrder: Sendable, Equatable {
+    public let workspaces: [WorkspaceID]
+    public let tabs: [WorkspaceID: [TabID]]
+    public let panes: [TabID: [PaneID]]
+
+    public init(_ snapshot: SessionSnapshot) {
+        workspaces = snapshot.orderedWorkspaces.map(\.id)
+        tabs = Dictionary(grouping: snapshot.tabs, by: \.workspaceID).mapValues { $0.map(\.id) }
+        panes = Dictionary(grouping: snapshot.panes, by: \.tabID).mapValues { group in
+            guard let first = group.first, group.count > 1 else { return group.map(\.id) }
+            return snapshot.panes(in: first.tabID).map(\.id)
+        }
+    }
+
+    public var orderedPanes: [PaneID] {
+        workspaces.flatMap { tabs[$0] ?? [] }.flatMap { panes[$0] ?? [] }
+    }
 }

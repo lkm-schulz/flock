@@ -117,21 +117,52 @@ struct CommentaryDimming: ViewModifier {
     }
 }
 
+// A periodic TimelineView can lay out the entire hosting view at display refresh rate.
+// Publish one phase per tick so adjacent wheels always change in the same update.
+@MainActor @Observable
+final class SpinnerClock {
+    private(set) var phase = 0
+    @ObservationIgnored private var readers = 0
+    @ObservationIgnored private var task: Task<Void, Never>?
+    private let start = ContinuousClock.now
+
+    func appear() {
+        readers += 1
+        guard readers == 1 else { return }
+        task = Task { [weak self, start] in
+            let interval = Duration.milliseconds(125)
+            while !Task.isCancelled {
+                guard let self else { return }
+                let tick = Int(start.duration(to: .now) / interval)
+                phase = tick % 8
+                do { try await Task.sleep(until: start + interval * (tick + 1)) }
+                catch { return }
+            }
+        }
+    }
+
+    func disappear() {
+        readers -= 1
+        if readers == 0 {
+            task?.cancel()
+            task = nil
+        }
+    }
+}
+
 struct ChatSpinner: View {
     @Environment(\.isShownInWindow) private var isShown
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var size: CGFloat = 12
 
-    // Every row joins the same tick, even when the row appears mid-turn.
-    private static let start = Date.now
+    private static let clock = SpinnerClock()
 
     var body: some View {
         Group {
             if isShown && !reduceMotion {
-                TimelineView(.periodic(from: Self.start, by: 0.125)) { context in
-                    let tick = Int(context.date.timeIntervalSince(Self.start) * 8)
-                    wheel(phase: tick % 8)
-                }
+                wheel(phase: Self.clock.phase)
+                    .onAppear { Self.clock.appear() }
+                    .onDisappear { Self.clock.disappear() }
             } else {
                 wheel(phase: 0)
             }

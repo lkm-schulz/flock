@@ -27,13 +27,18 @@ public final class AppServices {
     @ObservationIgnored package var forkSession: ((PaneID, String?) async throws -> PaneID)?
     @ObservationIgnored package var startFreshSession: ((PaneID) async throws -> PaneID)?
     @ObservationIgnored package var flockShortcuts: FlockShortcuts?
-    private(set) var shortcutFile = FlockShortcutFile()
+    private(set) var shortcutFile = FlockShortcutFile() {
+        didSet {
+            if oldValue.window != shortcutFile.window { windowBindings = WindowBindings(overrides: shortcutFile.window) }
+        }
+    }
+    private var windowBindings = WindowBindings(overrides: [:])
     private(set) var agentShortcuts: [AgentKind: FlockAgentShortcuts] = [:]
     var windowShortcuts: [String: [String]] { shortcutFile.window }
 
     package func shellBindings(prefixEnabled: Bool) -> ShellKeyBindings {
         if makeSessionWindow != nil {
-            return FlockWindowShortcuts(overrides: windowShortcuts, prefixEnabled: prefixEnabled).bindings
+            return windowBindings.bindings(prefixEnabled: prefixEnabled)
         }
         return ShellKeyBindings(keymap: keymap ?? .herdrDefaults, prefixEnabled: prefixEnabled)
     }
@@ -398,7 +403,7 @@ public final class AppServices {
         }
     }
 
-    private func runChatKeymap() async {
+    func runChatKeymap() async {
         if let flockShortcuts {
             for await state in flockShortcuts.store.states() {
                 if shortcutFile != state.file { shortcutFile = state.file }

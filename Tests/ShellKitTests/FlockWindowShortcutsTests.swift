@@ -19,6 +19,15 @@ struct FlockWindowShortcutsTests {
         return result
     }
 
+    @Test func resolvedBindingsFollowPrefixModeAndOverrides() {
+        let overrides = ["rename_session": ["prefix+r"]]
+        let cached = WindowBindings(overrides: overrides)
+        for enabled in [true, false, true] {
+            #expect(cached.bindings(prefixEnabled: enabled) == model(overrides, enabled: enabled).bindings)
+        }
+        #expect(cached.bindings(prefixEnabled: true) != cached.bindings(prefixEnabled: false))
+    }
+
     @Test func sessionShortcutsRespectOverrides() {
         let defaults = model()
         for (keyName, command, id) in [

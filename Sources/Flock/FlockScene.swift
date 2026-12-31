@@ -44,7 +44,7 @@ final class FlockScene: SessionWindow {
     }
 
     func workspaceDirectory(_ workspace: WorkspaceID) -> String? {
-        sessionStore.catalog.workspaces.first { $0.id == workspace.rawValue }?.directory
+        sessionStore.menus.workspaces.first { $0.id == workspace.rawValue }?.directory
     }
 
     func landing(_ workspace: WorkspaceID, shortcuts: Bool,
@@ -178,8 +178,8 @@ final class FlockScene: SessionWindow {
     private var generatingTitles: Set<PaneID> = []
 
     func canGenerateTitle(_ pane: PaneID) -> Bool {
-        guard let session = sessionStore.catalog.session(pane.rawValue) else { return false }
-        return session.native && session.handoffTerminalID == nil && session.provider != nil && session.hasSent != false
+        guard let session = sessionStore.menus.session(pane.rawValue) else { return false }
+        return !session.handedOff && session.provider != nil && session.hasSent != false
             && !["connecting", "disconnected", "saved"].contains(session.status) && !generatingTitles.contains(pane)
     }
 
@@ -193,7 +193,7 @@ final class FlockScene: SessionWindow {
     }
 
     func sessionID(_ pane: PaneID) -> String? {
-        sessionStore.catalog.session(pane.rawValue)?.sessionID
+        sessionStore.menus.session(pane.rawValue)?.sessionID
     }
 
     func copySessionID(_ pane: PaneID) {
@@ -206,21 +206,21 @@ final class FlockScene: SessionWindow {
 
     @ViewBuilder private func menu(_ pane: PaneID, bindings: ShellKeyBindings?) -> some View {
         let id = pane.rawValue
-        if let session = sessionStore.catalog.session(id) {
-            if session.handoffTerminalID != nil {
+        if let session = sessionStore.menus.session(id) {
+            if session.handedOff {
                 Label("Exit the CLI to return to chat", systemImage: "terminal")
                     .disabled(true)
             } else {
                 agentActions(session, pane: pane, bindings: bindings)
             }
             Menu("Move to Workspace") {
-                ForEach(sessionStore.catalog.openWorkspaces.filter { !$0.sessions.contains { $0.id == id } }) { space in
+                ForEach(sessionStore.menus.workspaces.filter { $0.open && $0.id != session.workspace }) { space in
                     Button(space.name) {
                         self.moveSession(PaneID(rawValue: id), to: WorkspaceID(rawValue: space.id), before: nil)
                     }
                 }
             }
-            if session.native, session.provider != nil, session.handoffTerminalID == nil {
+            if session.provider != nil, !session.handedOff {
                 Button(generatingTitles.contains(pane) ? "Generating Title…" : "Generate Session Title") {
                     self.generateTitle(pane)
                 }
@@ -231,15 +231,15 @@ final class FlockScene: SessionWindow {
                 Button("Copy Session ID") { self.copySessionID(pane) }
                     .keyboardShortcut(bindings?.shortcut(for: .copySessionID))
             }
-            if session.handoffTerminalID == nil, let command = session.resumeCommand {
+            if !session.handedOff, let command = session.resumeCommand {
                 Button("Copy Resume Command") { Self.copy(command) }
             }
         }
     }
 
-    @ViewBuilder private func agentActions(_ session: Catalog.Session, pane: PaneID, bindings: ShellKeyBindings?) -> some View {
+    @ViewBuilder private func agentActions(_ session: SessionMenus.Session, pane: PaneID, bindings: ShellKeyBindings?) -> some View {
         let id = pane.rawValue
-        if session.native, let provider = session.provider.flatMap(Provider.init), provider != .terminal {
+        if let provider = session.provider.flatMap(Provider.init), provider != .terminal {
             Button("Continue in \(provider.name)", systemImage: "terminal") {
                 Task {
                     do {
@@ -269,7 +269,7 @@ final class FlockScene: SessionWindow {
                 Task { await self.sessionStore.apply(.unseen(id)) }
             }
         }
-        if session.native, session.provider != nil, session.hasSent != false, session.sessionID != nil {
+        if session.provider != nil, session.hasSent != false, session.sessionID != nil {
             Button(forking.contains(id) ? "Forking…" : "Fork session", systemImage: "arrow.triangle.branch") {
                 guard self.forking.insert(id).inserted else { return }
                 Task {
@@ -280,14 +280,14 @@ final class FlockScene: SessionWindow {
             }
             .disabled(forking.contains(id) || !["idle", "done"].contains(session.status))
         }
-        if session.native, session.provider.flatMap(Provider.init)?.canReload == true {
+        if session.provider.flatMap(Provider.init)?.canReload == true {
             if session.provider == Provider.codex.rawValue, session.status == "working" {
                 Button("Refresh Session Status", systemImage: "arrow.clockwise") {
                     Task { await self.sessionStore.apply(.refreshStatus(id)) }
                 }
                 .help("Check whether Codex has finished without interrupting the session")
             }
-            ReloadSessionButton(session: session, sessionStore: sessionStore)
+            ReloadSessionButton(id: session.id, status: session.status, sessionStore: sessionStore)
                 .help(session.provider == Provider.codex.rawValue
                     ? "Load the session again to apply a changed auto-compaction threshold"
                     : "Restart Claude Code to apply changed settings")

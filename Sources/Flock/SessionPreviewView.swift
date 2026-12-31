@@ -14,7 +14,7 @@ struct SessionPreviewView: View {
             if sessionStore.outdatedSettings.contains(PaneID(rawValue: id)),
                let session = sessionStore.catalog.session(id),
                session.native, session.handoffTerminalID == nil, session.provider.flatMap(Provider.init)?.canReload == true {
-                let reload = ReloadSessionButton(session: session, sessionStore: sessionStore)
+                let reload = ReloadSessionButton(id: session.id, status: session.status, sessionStore: sessionStore)
                 Label("Settings have changed", systemImage: OutdatedSettingsIcon.symbol)
                     .font(.headline)
                 Text(reload.isIdle || reload.isReloading
@@ -66,16 +66,17 @@ struct LastExchange: View {
 }
 
 struct ReloadSessionButton: View {
-    let session: Catalog.Session
+    let id: String
+    let status: String
     let sessionStore: SessionCatalogStore
 
-    var isIdle: Bool { ["idle", "done"].contains(session.status) }
-    var isReloading: Bool { sessionStore.reloading.contains(session.id) }
+    var isIdle: Bool { ["idle", "done"].contains(status) }
+    var isReloading: Bool { sessionStore.reloading.contains(id) }
 
     var body: some View {
         Button(isReloading ? "Reloading…" : "Reload Session", systemImage: OutdatedSettingsIcon.symbol) {
             Task {
-                do { try await sessionStore.reload(session.id) }
+                do { try await sessionStore.reload(id) }
                 catch { sessionStore.actionError = error.localizedDescription }
             }
         }

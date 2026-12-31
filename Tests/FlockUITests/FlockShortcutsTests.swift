@@ -7,6 +7,39 @@ import ShellKit
 import Testing
 
 struct FlockShortcutsTests {
+    @MainActor @Test func windowBindingsFollowLiveOverridesAndReset() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = FlockShortcutStore(directory: directory)
+        try store.prepare()
+        let services = WindowModel.restoredForTests().services
+        services.makeSessionWindow = { fatalError("Unexpected window creation") }
+        services.flockShortcuts = FlockShortcuts(
+            store: store, agent: { FlockAgentShortcuts(kind: $0, overrides: $1) }, importClaude: { [:] }
+        )
+        let reader = Task { await services.runChatKeymap() }
+        defer { reader.cancel() }
+
+        func check(_ overrides: [String: [String]]) async throws {
+            let deadline = ContinuousClock.now + .seconds(3)
+            while services.windowShortcuts != overrides && ContinuousClock.now < deadline {
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            try #require(services.windowShortcuts == overrides)
+            for enabled in [true, false] {
+                let expected = FlockWindowShortcuts(overrides: overrides, prefixEnabled: enabled)
+                #expect(services.shellBindings(prefixEnabled: enabled) == expected.bindings)
+            }
+        }
+
+        try await check([:])
+        let changed = ["rename_session": ["prefix+r"]]
+        try await store.update { $0.window = changed }
+        try await check(changed)
+        try await store.update { $0.window = [:] }
+        try await check([:])
+    }
+
     @Test func importCopiesBothScopesAndNeverWritesBack() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
