@@ -1,6 +1,6 @@
 import AgentKit
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Mermaid screenshots, light and dark: a valid diagram, and a diagram with a syntax error, which shows its source as a

@@ -2,7 +2,7 @@ import AgentKit
 import AppKit
 import ClaudeKit
 import Foundation
-@testable import HerdrViewUI
+@testable import FlockUI
 import KeymapKit
 import SwiftUI
 import TestSupport

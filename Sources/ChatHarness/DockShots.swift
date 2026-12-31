@@ -1,5 +1,5 @@
 import AgentKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import HerdrKit
 import ShellKit
 import TestSupport

@@ -2,7 +2,7 @@ import AgentKit
 @testable import CodexKit
 import Foundation
 import HerdrKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 import TestSupport
 import ThemeKit

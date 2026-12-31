@@ -1,7 +1,7 @@
 import FlockKit
 import Foundation
 import HerdrKit
-import HerdrViewUI
+import FlockUI
 
 struct FlockCommands: ShellSessionCommands {
     let sessionStore: SessionCatalogStore

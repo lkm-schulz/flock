@@ -1,6 +1,6 @@
 import AgentKit
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Renders SwiftUI views offscreen into PNG files.

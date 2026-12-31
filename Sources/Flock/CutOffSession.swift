@@ -1,6 +1,6 @@
 import AgentKit
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import StatuslineKit
 import SwiftUI
 

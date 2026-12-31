@@ -1,7 +1,7 @@
 import AgentKit
 import AppKit
 import SwiftUI
-@testable import HerdrViewUI
+@testable import FlockUI
 
 // Usage: ChatHarness bench [count] [rounds] | ChatHarness shots <output directory> | ChatHarness dock-shots <output directory>
 //        | ChatHarness toolbar-shots <output directory>
