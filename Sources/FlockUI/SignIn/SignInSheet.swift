@@ -4,13 +4,22 @@ import SwiftUI
 
 /// Presents the sign-in window as a sheet of the window that shows the content.
 private struct SignInHost: ViewModifier {
+    /// Weak, because the window owns this view.
+    private final class WindowReference { weak var window: NSWindow? }
+
     @State private var id = UUID()
+    @State private var reference = WindowReference()
     @Environment(AppServices.self) private var services
 
     func body(content: Content) -> some View {
         if let signIn = services.signIn {
             content
-                .onWindow { signIn.attach($0, as: id) }
+                .onWindow {
+                    reference.window = $0
+                    signIn.attach($0, as: id)
+                }
+                // A reopened Settings window keeps its views, so `onWindow` does not run again after `onDisappear`.
+                .onAppear { if let window = reference.window { signIn.attach(window, as: id) } }
                 .onDisappear { signIn.detach(id) }
                 .sheet(isPresented: Binding(get: { signIn.request?.host == id }, set: { if !$0 { signIn.decline() } })) {
                     SignInSheet(signIn: signIn)

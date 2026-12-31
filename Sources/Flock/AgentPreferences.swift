@@ -121,7 +121,6 @@ struct AgentPreferences: View {
                     .toolbar { toolbar(page) }
             }
         }
-        .signInHost()
         // Files may have changed in an editor meanwhile.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             if selection.paths[provider, default: []].isEmpty { revision += 1 }

@@ -79,6 +79,8 @@ public struct SettingsView: View {
             }
         }
         .frame(minWidth: 640, maxWidth: .infinity, minHeight: 420, maxHeight: .infinity)
+        // Must stay outside the NavigationStack of the agent page: a sheet attached there does not open while a subpage is open.
+        .signInHost()
         .onChange(of: services.settingsTarget, initial: true) { _, target in
             guard let target else { return }
             services.settingsTarget = nil
