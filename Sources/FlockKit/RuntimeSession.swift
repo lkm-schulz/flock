@@ -212,6 +212,14 @@ struct RuntimeSession {
             }
         }
         var details = chat.details ?? SessionStatus()
+        if chat.status == "blocked", let approval = chat.cards?.first(where: { card in
+            if case .approval = card.kind { return card.blocksTurn }
+            return false
+        }) {
+            details.idleSince = lastAgentOutput.map {
+                Date(timeIntervalSinceNow: -TimeInterval((.now - $0).components.seconds))
+            } ?? approval.created
+        }
         details.currentDirectory = details.currentDirectory ?? session.directory
         details.sessionName = session.name
         details.sessionID = session.sessionID
