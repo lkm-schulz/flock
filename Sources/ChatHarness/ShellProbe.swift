@@ -1,6 +1,6 @@
 import AgentKit
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import ShellKit
 
 /// Drives the AppKit shell host (`SplitShellController`) in an offscreen window: window resizes that hold columns at

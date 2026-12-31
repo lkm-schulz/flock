@@ -1,5 +1,5 @@
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import ShellKit
 import SwiftUI
 

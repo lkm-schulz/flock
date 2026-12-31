@@ -3,7 +3,7 @@ import AppKit
 import ClaudeKit
 import CodexKit
 import Foundation
-@testable import HerdrViewUI
+@testable import FlockUI
 import KeymapKit
 import SwiftUI
 import TestSupport

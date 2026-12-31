@@ -2,9 +2,9 @@
 import PackageDescription
 
 // Dependency rules: docs/architecture.md, section Modules.
-// Core kits import Foundation only (CodexKit also Darwin, Dispatch and Synchronization for its socket; KeymapKit and NotifyKit also TOMLDecoder, a pure-Swift TOML parser; PerfKit also os; FileStoreKit also SQLite3); HerdrViewUI and ActivityUI own the UI; Flock is the composition root.
+// Core kits import Foundation only (CodexKit also Darwin, Dispatch and Synchronization for its socket; KeymapKit and NotifyKit also TOMLDecoder, a pure-Swift TOML parser; PerfKit also os; FileStoreKit also SQLite3); FlockUI and ActivityUI own the UI; Flock is the composition root.
 let package = Package(
-    name: "HerdrView",
+    name: "Flock",
     platforms: [.macOS(.v26)],
     products: [
         .executable(name: "Flock", targets: ["Flock"]),
@@ -20,7 +20,7 @@ let package = Package(
         .target(name: "FlockKit", dependencies: ["HerdrKit", "ShellKit", "CodexKit", "ClaudeKit", "AntigravityKit", "AgentKit", "FileStoreKit", .product(name: "TOMLDecoder", package: "TOMLDecoder")]),
         .target(name: "ActivityUI", dependencies: ["ShellKit"]),
         .executableTarget(name: "flockd", dependencies: ["FlockKit", "ActivityUI"]),
-        .executableTarget(name: "Flock", dependencies: [.product(name: "Sparkle", package: "Sparkle"), "FlockKit", "ClaudeKit", "CodexKit", "AntigravityKit", "NotifyKit", "HerdrViewUI", "ThemeKit", "ShellKit", "HerdrKit", "AgentKit", "KeymapKit", "StatuslineKit", "TerminalKit", .product(name: "SwiftTerm", package: "SwiftTerm")], linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
+        .executableTarget(name: "Flock", dependencies: [.product(name: "Sparkle", package: "Sparkle"), "FlockKit", "ClaudeKit", "CodexKit", "AntigravityKit", "NotifyKit", "FlockUI", "ThemeKit", "ShellKit", "HerdrKit", "AgentKit", "KeymapKit", "StatuslineKit", "TerminalKit", .product(name: "SwiftTerm", package: "SwiftTerm")], linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
         .testTarget(name: "FlockKitTests", dependencies: ["FlockKit", "AntigravityKit", "ClaudeKit", "CodexKit", "FileStoreKit", "TestSupport"]),
         .target(name: "PerfKit"),
         .target(name: "HerdrKit", dependencies: ["PerfKit"]),
@@ -43,7 +43,7 @@ let package = Package(
             dependencies: ["AgentKit", "HerdrKit", "ClaudeKit", "CodexKit", "KeymapKit", "TerminalKit", "ThemeKit", "ShellKit", "StatuslineKit"]
         ),
         .target(
-            name: "HerdrViewUI",
+            name: "FlockUI",
             dependencies: [
                 "ActivityUI", "AgentKit", "HerdrKit", "KeymapKit", "TerminalKit", "ThemeKit", "StatuslineKit", "ShellKit", "NotifyKit", "PerfKit",
                 .product(name: "SwiftMath", package: "SwiftMath"),
@@ -54,7 +54,7 @@ let package = Package(
         // Renders chat views with fakes into PNGs and benchmarks transcript rendering; never part of the app.
         .executableTarget(
             name: "ChatHarness",
-            dependencies: ["AgentKit", "ClaudeKit", "CodexKit", "FlockKit", "HerdrKit", "TestSupport", "ThemeKit", "StatuslineKit", "TerminalKit", "HerdrViewUI"]
+            dependencies: ["AgentKit", "ClaudeKit", "CodexKit", "FlockKit", "HerdrKit", "TestSupport", "ThemeKit", "StatuslineKit", "TerminalKit", "FlockUI"]
         ),
         .testTarget(name: "HerdrKitTests", dependencies: ["HerdrKit", "TestSupport"]),
         .testTarget(name: "AgentKitTests", dependencies: ["AgentKit", "KeymapKit", "TestSupport"]),
@@ -72,8 +72,8 @@ let package = Package(
         .testTarget(name: "ShellKitTests", dependencies: ["ShellKit", "TestSupport"]),
         .testTarget(name: "NotifyKitTests", dependencies: ["NotifyKit", "HerdrKit", "ShellKit", "TestSupport"]),
         .testTarget(
-            name: "HerdrViewUITests",
-            dependencies: ["HerdrViewUI", "AgentKit", "ClaudeKit", "HerdrKit", "KeymapKit", "ShellKit", "ThemeKit", "StatuslineKit", "TestSupport"]
+            name: "FlockUITests",
+            dependencies: ["FlockUI", "AgentKit", "ClaudeKit", "HerdrKit", "KeymapKit", "ShellKit", "ThemeKit", "StatuslineKit", "TestSupport"]
         ),
     ]
 )

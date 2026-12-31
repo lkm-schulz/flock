@@ -1,5 +1,5 @@
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Main thread CPU time of find in a message window: per typed character and per ⌘G, on a reply of `stages` sections with
