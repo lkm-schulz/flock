@@ -72,6 +72,9 @@ extension SessionEngine {
             guard let session = sessions[id], session.isWorking else { continue }
             do {
                 let group = try agent.get()
+                if group.shared, !peerDirectories().isEmpty {
+                    throw RuntimeError("Another Flock installation shares the Codex service.")
+                }
                 try suspension.suspend(group.shared ? .codex : .session(id), group.processes)
             } catch {
                 Self.log("couldn't pause \(id): \(error.localizedDescription)")
