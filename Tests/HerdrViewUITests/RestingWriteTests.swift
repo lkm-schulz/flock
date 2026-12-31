@@ -12,10 +12,11 @@ import Testing
 
     @Test func skipsValueThatChangedWhileWaiting() async {
         let box = Box()
-        let write = Task { @MainActor in
-            await RestingWrite.store(box.value, after: .milliseconds(50), current: { box.value }, store: { box.stored.append($0) })
+        // `Task.immediate` runs the write up to its wait before returning.
+        // The test then keeps the main actor until `write.value`, so the write resumes only after the change, however short the delay.
+        let write = Task.immediate { @MainActor in
+            await RestingWrite.store(box.value, after: .milliseconds(10), current: { box.value }, store: { box.stored.append($0) })
         }
-        try? await Task.sleep(for: .milliseconds(10))
         box.value = 2
         await write.value
         #expect(box.stored.isEmpty)
