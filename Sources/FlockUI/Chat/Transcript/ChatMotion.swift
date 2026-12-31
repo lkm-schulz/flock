@@ -123,14 +123,21 @@ struct ChatSpinner: View {
     var size: CGFloat = 12
 
     // Every row joins the same tick, even when the row appears mid-turn.
-    private static let start = Date.now
+    private static let start = ContinuousClock.now
+    private static let interval = Duration.milliseconds(125)
+    @State private var phase = 0
 
     var body: some View {
         Group {
             if isShown && !reduceMotion {
-                TimelineView(.periodic(from: Self.start, by: 0.125)) { context in
-                    let tick = Int(context.date.timeIntervalSince(Self.start) * 8)
-                    wheel(phase: tick % 8)
+                // A periodic TimelineView can lay out the entire hosting view at display refresh rate.
+                wheel(phase: phase).task {
+                    while !Task.isCancelled {
+                        let tick = Int(Self.start.duration(to: .now) / Self.interval)
+                        phase = tick % 8
+                        do { try await Task.sleep(until: Self.start + Self.interval * (tick + 1)) }
+                        catch { return }
+                    }
                 }
             } else {
                 wheel(phase: 0)

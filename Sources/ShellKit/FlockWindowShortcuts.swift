@@ -9,6 +9,20 @@ package struct FlockWindowShortcut: Sendable, Hashable, Identifiable {
     package var isPrefix: Bool { id == "prefix" }
 }
 
+package struct WindowBindings: Sendable {
+    private let enabled: ShellKeyBindings
+    private let disabled: ShellKeyBindings
+
+    package init(overrides: [String: [String]]) {
+        enabled = FlockWindowShortcuts(overrides: overrides, prefixEnabled: true).bindings
+        disabled = FlockWindowShortcuts(overrides: overrides, prefixEnabled: false).bindings
+    }
+
+    package func bindings(prefixEnabled: Bool) -> ShellKeyBindings {
+        prefixEnabled ? enabled : disabled
+    }
+}
+
 package struct FlockWindowShortcuts: Sendable {
     /// Problem in the window shortcuts; `shortcut` names the row (`FlockWindowShortcut.id`) the problem belongs to.
     package struct Issue: Sendable, Hashable {
