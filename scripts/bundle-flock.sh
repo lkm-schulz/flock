@@ -8,8 +8,8 @@ version=$3
 build_number=$4
 identity=$5
 app=${6-}
-bundle_id=dev.flock.Flock
-label=dev.flock.flockd
+install_id=${8-}
+. scripts/flock-installation.sh
 service=Contents/Helpers/FlockService.app
 helper=$service/Contents/MacOS/flockd
 plist=Contents/Library/LaunchAgents/$label.plist
@@ -32,6 +32,11 @@ else
 fi
 protocol=$("$bin/Flock" --protocol-version)
 if [ -n "$app" ]; then
+    if [ "$(plutil -extract CFBundleIdentifier raw -o - "$app/Contents/Info.plist")" != "$bundle_id" ] ||
+        [ "$(plutil -extract CFBundleIdentifier raw -o - "$app/$service/Contents/Info.plist")" != "$label" ]; then
+        echo "$app: cannot reuse a background service from another installation" >&2
+        exit 1
+    fi
     current=$(plutil -extract FlockProtocolVersion raw -o - "$app/Contents/Info.plist" 2>/dev/null || true)
     if [ "$current" != "$protocol" ] || [ ! -x "$app/$helper" ]; then
         echo "Flock: incompatible background service, install with --manager" >&2
@@ -53,7 +58,7 @@ cat > "$bundle/Contents/Resources/bin/flock" <<'COMMAND'
 #!/bin/sh
 launcher=$0
 if [ -L "$launcher" ]; then launcher=$(/usr/bin/readlink "$launcher") || exit 1; fi
-exec "${launcher%/*}/../../MacOS/flockd" --launch "$@"
+exec "${launcher%/*}/../../Helpers/FlockService.app/Contents/MacOS/flockd" --launch "$@"
 COMMAND
 chmod +x "$bundle/Contents/Resources/bin/flock"
 cp -R "$bin/SwiftMath_SwiftMath.bundle" "$bin/Flock_FlockUI.bundle" "$bundle/Contents/Resources/"
@@ -65,15 +70,15 @@ cat > "$bundle/Contents/Info.plist" <<PLIST
   <key>FlockBackendInputs</key><string>$inputs</string>
   <key>FlockProtocolVersion</key><integer>$protocol</integer>
   <key>FlockBackendBuild</key><string>$backend</string>
-  <key>CFBundleName</key><string>Flock</string>
-  <key>CFBundleDisplayName</key><string>Flock</string>
+  <key>CFBundleName</key><string>$display_name</string>
+  <key>CFBundleDisplayName</key><string>$display_name</string>
   <key>CFBundleIdentifier</key><string>$bundle_id</string>
   <key>CFBundleExecutable</key><string>Flock</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleURLTypes</key>
   <array><dict>
     <key>CFBundleURLName</key><string>$bundle_id.session</string>
-    <key>CFBundleURLSchemes</key><array><string>flock</string></array>
+    <key>CFBundleURLSchemes</key><array><string>$scheme</string></array>
   </dict></array>
   <key>CFBundleShortVersionString</key><string>$version</string>
   <key>CFBundleVersion</key><string>$build_number</string>
@@ -82,8 +87,10 @@ cat > "$bundle/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 
-if [ -n "${SPARKLE_PUBLIC_KEY:-}" ]; then
-    info=$bundle/Contents/Info.plist
+info=$bundle/Contents/Info.plist
+if [ -n "$install_id" ]; then
+    plutil -insert FlockInstallID -string "$install_id" "$info"
+elif [ -n "${SPARKLE_PUBLIC_KEY:-}" ]; then
     plutil -insert SUPublicEDKey -string "$SPARKLE_PUBLIC_KEY" "$info"
     plutil -insert SUFeedURL -string https://github.com/lkm-schulz/flock/releases/latest/download/appcast.xml "$info"
     plutil -insert SURequireSignedFeed -bool YES "$info"
@@ -105,7 +112,7 @@ if [ -z "$app" ]; then
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
   <key>FlockBackendBuild</key><string>$backend</string>
-  <key>CFBundleName</key><string>Flock Service</string>
+  <key>CFBundleName</key><string>$display_name Service</string>
   <key>CFBundleIdentifier</key><string>$label</string>
   <key>CFBundleExecutable</key><string>flockd</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -114,6 +121,9 @@ if [ -z "$app" ]; then
   <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
+    if [ -n "$install_id" ]; then
+        plutil -insert FlockInstallID -string "$install_id" "$bundle/$service/Contents/Info.plist"
+    fi
     sign_bundle "$bundle/$service"
     plutil -create xml1 "$bundle/$plist"
     # macOS can cache an ad hoc launch constraint by job label across helper updates.
