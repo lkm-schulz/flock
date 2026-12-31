@@ -49,7 +49,7 @@ public protocol DraftStore: Sendable {
 /// Assignment of stored drafts to the panes of a session. Pure.
 ///
 /// Herdr issues a new pane ID when a pane moves to another workspace and keeps the terminal ID; a server restart
-/// restores pane IDs and issues new terminal IDs (docs/decisions.md). So a record goes to the pane that runs its
+/// restores pane IDs and issues new terminal IDs (docs/design-rationale.md). So a record goes to the pane that runs its
 /// terminal; failing that, to the pane with its pane ID; failing both, the record is dropped.
 /// A terminal match wins over a pane ID match for the same pane. Attachments whose file is gone are dropped, and so
 /// is a record left empty.

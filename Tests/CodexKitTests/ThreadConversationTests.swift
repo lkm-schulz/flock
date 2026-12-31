@@ -119,7 +119,7 @@ import Testing
         #expect(conversation.activeTurnID == nil)
     }
 
-    /// Q12: `subAgentActivity completed` arrives for the root turn after it completed; it joins that turn, which
+    /// `subAgentActivity completed` arrives for the root turn after it completed; it joins that turn, which
     /// stays ended.
     @Test func itemOfAnEndedTurnJoinsThatTurn() throws {
         var conversation = ThreadConversation()

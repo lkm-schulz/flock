@@ -28,7 +28,7 @@ struct PromptInput: NSViewRepresentable {
     let font: NSFont
     /// Continuous spell checking (`PreferenceKey.promptSpellCheck`).
     let checksSpelling: Bool
-    /// Inline predictions (`PreferenceKey.promptPredictions`); off by default, see docs/decisions.md.
+    /// Inline predictions (`PreferenceKey.promptPredictions`); off by default, see docs/design-rationale.md.
     let showsPredictions: Bool
     /// Returns true when the key was handled; unhandled `.submit` calls `onSubmit`.
     let onKey: (PromptKey) -> Bool
@@ -97,7 +97,7 @@ struct PromptInput: NSViewRepresentable {
 
     /// `.default` defers to System Settings > Keyboard > Text Input > Show inline predictive text, which is what "on" means;
     /// `.yes` would force predictions against that setting. Prediction candidate generation coincided with
-    /// NSRangeExceptions in `ensureLayoutForTextContainer:` (docs/decisions.md), hence `.no` when off.
+    /// NSRangeExceptions in `ensureLayoutForTextContainer:` (docs/design-rationale.md), hence `.no` when off.
     private var predictionType: NSTextInputTraitType { showsPredictions ? .default : .no }
 
     @MainActor
@@ -142,7 +142,7 @@ struct PromptInput: NSViewRepresentable {
 
         /// Fits the input to its text after the current SwiftUI update, which must not change state.
         /// Laying the text out inside the update also met edits of the text system half done (crash 2026-11-20,
-        /// docs/decisions.md). Repeated calls before the fit run it once.
+        /// docs/design-rationale.md). Repeated calls before the fit run it once.
         func scheduleFit(_ textView: NSTextView) {
             guard !fitScheduled else { return }
             fitScheduled = true

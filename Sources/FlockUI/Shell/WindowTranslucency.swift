@@ -38,7 +38,7 @@ private struct WindowTranslucency: ViewModifier {
 }
 
 /// Public-API behind-window blur. The blur radius is fixed by the system; only private CGS calls change it
-/// (docs/decisions.md).
+/// (docs/design-rationale.md).
 private struct BehindWindowBlur: NSViewRepresentable {
     func makeNSView(context: Context) -> NSVisualEffectView {
         let view = NSVisualEffectView()

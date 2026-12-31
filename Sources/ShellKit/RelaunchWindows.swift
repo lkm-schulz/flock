@@ -24,7 +24,7 @@ public enum RelaunchPlacement: Equatable, Sendable {
 /// Windows saved by Relaunch, reopened by the next launch when macOS restored no window state.
 ///
 /// macOS discards the window state of an app quit after its bundle was replaced, unless the quit keeps windows; the
-/// keep-windows override of Relaunch does not reliably prevent that (docs/decisions.md).
+/// keep-windows override of Relaunch does not reliably prevent that (docs/design-rationale.md).
 public enum RelaunchWindows {
     /// Saved windows, front to back, fill the replaceable windows of the new launch, front to back; the rest open as new
     /// windows in saved order.

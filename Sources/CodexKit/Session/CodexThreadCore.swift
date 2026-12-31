@@ -51,7 +51,7 @@ import Synchronization
 ///   `discardQueuedPrompts` deletes every listed entry.
 /// - `sendNow` (Claude Code `chat:sendNow`): each entry of the server queue, read afresh and oldest first, leaves the
 ///   queue (`thread/queue/delete`) and goes out with its input and client id, then the prompt; each through `turn/steer`
-///   into the running turn, else `turn/start`, which a turn started a moment earlier joins (Q12). An entry the daemon
+///   into the running turn, else `turn/start`, which a turn started a moment earlier joins. An entry the daemon
 ///   started before its delete (`deleted` false) is skipped.
 /// - Async questions (`AsyncQuestions`) reach `requests()` beside server requests, derived from the conversation after
 ///   each change, so a chat opened later still shows them; they outlive the turn. An answer goes out as the reply
@@ -64,7 +64,7 @@ import Synchronization
 ///   (`RolloutCallOrigins`). `stopBackgroundShell` terminates the process of the shell (a process already gone reads
 ///   the list again instead); `stopBackgroundShells` closes every process of the thread
 ///   (`thread/backgroundTerminals/clean`, the TUI `/stop`).
-/// - Subagents (multi-agent v2, Q12): the conversation lists them (`CodexSubagents`), with the nickname and role of
+/// - Subagents (multi-agent v2): the conversation lists them (`CodexSubagents`), with the nickname and role of
 ///   each subagent thread from one `thread/read` (asked for again on the next change once its retries fail), and
 ///   running while `ThreadActivity` finds its thread working. Each subagent thread started in this thread keeps its own
 ///   `ThreadConversation` from the notifications the daemon sends this connection for it, from the start on, so a
@@ -528,7 +528,7 @@ package final class CodexThreadCore: Sendable {
     }
 
     /// Waits up to `subscribeWait` for the attach to subscribe the connection, since a turn started earlier sends its
-    /// items to subscribed clients only (Q12).
+    /// items to subscribed clients only.
     private func awaitSubscription() async throws {
         let deadline = ContinuousClock.now + Self.subscribeWait
         while state.withLock({ $0.subscribing }), ContinuousClock.now < deadline {

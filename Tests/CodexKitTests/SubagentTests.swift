@@ -9,7 +9,7 @@ import Testing
 
     private func item(_ text: String) throws -> WireItem { try json(text).decode(WireItem.self) }
 
-    /// Root-thread notifications of the Q12 capture.
+    /// Root-thread notifications captured during a subagent run.
     private func rootNotifications() throws -> [(String, JSONValue)] {
         try Fixture("subagent-spawn").notifications.filter { $0.1["threadId"]?.stringValue == ThreadActivityTests.root }
     }

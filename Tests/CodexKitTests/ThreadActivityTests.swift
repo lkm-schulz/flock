@@ -32,8 +32,7 @@ import Testing
         #expect(activity.phase == .idle)
     }
 
-    /// Q12 lab capture: the root turn spawns a subagent and completes; the child turn runs while the root is idle,
-    /// which Herdr reports as idle.
+    /// Herdr reports the root as idle while a subagent continues working.
     @Test func subagentTurnAfterTheRootTurnWaitsForTheAgent() throws {
         var activity = attached()
         var phases: [AgentPhase?] = []
@@ -110,13 +109,13 @@ import Testing
         #expect(try activity.handle(method: method, params: params) == [.parent(Self.child)])
     }
 
-    /// Q13: Herdr reports `blocked` while an async question is pending and the root turn runs; the thread stays active.
+    /// Herdr reports `blocked` for a pending async question while the root thread stays active.
     @Test func activeRootWorksWhateverItWaitsFor() throws {
         var activity = attached()
         let (method, params) = try status(Self.root, "active")
         _ = try activity.handle(method: method, params: params)
         #expect(activity.phase == .working)
-        #expect(!activity.awaitsUser, "an async question sets no flag (Q13)")
+        #expect(!activity.awaitsUser, "an async question sets no flag")
         let (approval, approvalParams) = try status(Self.root, "active", flags: #"["waitingOnApproval"]"#)
         _ = try activity.handle(method: approval, params: approvalParams)
         #expect(activity.phase == .working)

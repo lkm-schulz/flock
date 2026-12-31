@@ -104,7 +104,7 @@ private struct WindowContent: View {
         .confirmationDialog(closeTitle, isPresented: isClosing, titleVisibility: .visible) {
             Button("Close", role: .destructive) { model.commitClose() }
                 .keyboardShortcut(.defaultAction)
-            // Without an explicit cancel button the alert ignores the default action shortcut (docs/decisions.md).
+            // Without an explicit cancel button the alert ignores the default action shortcut (docs/design-rationale.md).
             Button("Cancel", role: .cancel) {}
         } message: {
             if model.sessions != nil {
