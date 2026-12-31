@@ -182,7 +182,8 @@ public struct SessionStatus: Sendable, Hashable, Codable {
     public var spendLimit: SpendLimit?
     /// Plan of the account, e.g. `pro`, `plus`.
     public var planType: String?
-    /// End of the last turn while the session is idle.
+    /// End of the last turn, or last agent output while waiting for permission.
+    /// Without recorded output, the approval request time starts the timer.
     public var idleSince: Date?
     /// Agent version.
     public var version: String?

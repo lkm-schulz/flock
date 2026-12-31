@@ -849,6 +849,30 @@ struct SessionEngineTests {
         #expect(PromptCacheLifetime.current(in: store).minutes(for: .claude) == 60)
     }
 
+    @Test func approvalShowsIdleTimeUntilWorkResumes() throws {
+        let session = Catalog.Session(id: "id", name: "Chat", directory: nil, provider: "codex", terminalID: "", status: "working")
+        var runtime = RuntimeSession()
+        let output = Date(timeIntervalSinceNow: -720)
+        var request = AgentRequest(id: "approval", session: .init(kind: .codex, value: "id"), created: Date(),
+                                   kind: .approval(Approval(subject: .fileChange([]), options: [])))
+        runtime.apply(.cards([request]), previousStatus: "working")
+        func snapshot() throws -> FlockUpdate.Chat {
+            try #require(runtime.update(for: session, revision: nil, history: nil).chat)
+        }
+        #expect(try snapshot().details?.idleSince == request.created)
+        let item = ConversationItem(id: "reply", timestamp: output, content: .assistantText("A"))
+        runtime.apply(.conversation(.upsert([item])), previousStatus: "blocked")
+        let blocked = try snapshot()
+        #expect(blocked.status == "blocked")
+        #expect(blocked.cards == [request])
+        let since = try #require(blocked.details?.idleSince)
+        #expect(abs(since.timeIntervalSince(output)) < 1)
+        request.blocksTurn = false
+        runtime.apply(.cards([request]), previousStatus: "blocked")
+        #expect(try snapshot().status == "working")
+        #expect(try snapshot().details?.idleSince == nil)
+    }
+
     @Test func idleCompactionCountsToolInvocationOnlyOnce() throws {
         var session = RuntimeSession()
         var tool = ToolUse(id: "tool", name: "Bash", kind: .other)
