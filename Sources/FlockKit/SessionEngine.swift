@@ -94,7 +94,10 @@ package actor SessionEngine {
     /// Nil leaves out the facts from the files of the agents.
     private let savedSessions: SavedSessions?
 
-    package init() {
+    let peerDirectories: @Sendable () -> [URL]
+
+    package init(peerDirectories: @escaping @Sendable () -> [URL] = { [] }) {
+        self.peerDirectories = peerDirectories
         claudeTrust = .current
         terminals = CoreHandoffTerminals()
         savedSessions = SavedSessions()
@@ -127,7 +130,9 @@ package actor SessionEngine {
          claudeTrust: ClaudeTrust? = nil,
          terminals: any HandoffTerminals = CoreHandoffTerminals(),
          suspension: any ProcessSuspending = SignalSuspension(file: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)),
+         peerDirectories: @escaping @Sendable () -> [URL] = { [] },
          factory: @escaping @Sendable (Provider) throws -> any AgentRuntime) {
+        self.peerDirectories = peerDirectories
         self.claudeTrust = claudeTrust
         self.terminals = terminals
         self.search = search
@@ -210,6 +215,16 @@ package actor SessionEngine {
         }
     }
 
+    private func checkOwnership(_ id: String, provider: Provider) throws {
+        for folder in peerDirectories() {
+            let file = RecoveryFile<Catalog>(catalogAt: folder.appending(path: "state.json"))
+            let sessions = try file.load()?.openWorkspaces.flatMap(\.openSessions) ?? []
+            if sessions.contains(where: { $0.provider == provider.rawValue && $0.sessionID == id }) {
+                throw RuntimeError("Session already open in " + folder.lastPathComponent)
+            }
+        }
+    }
+
     /// `restoring` holds the settings of the previous process, which the new process would otherwise reset to the defaults.
     func start(_ session: Catalog.Session, restoring: [AgentSetting] = []) throws {
         let id = session.id
@@ -240,6 +255,7 @@ package actor SessionEngine {
         if let ref = session.sessionID, legacySessions.contains(where: {
             $0.legacy && $0.sessionID == ref && $0.provider == session.provider
         }) { throw RuntimeError("Exit the original agent in Herdr, then resume here") }
+        if let ref = session.sessionID { try checkOwnership(ref, provider: provider) }
         let runtime = try factory(provider)
         let (stream, events) = AsyncStream<AgentEvent>.makeStream()
         let startup = Task {
@@ -856,6 +872,7 @@ package actor SessionEngine {
             guard !resume.isEmpty, !resume.hasPrefix("-"), provider != .terminal else {
                 throw RuntimeError("Invalid session ID")
             }
+            try checkOwnership(resume, provider: provider)
             for existing in state.workspaces.flatMap(\.sessions) + legacySessions
             where existing.provider == provider.rawValue && existing.sessionID == resume {
                 if existing.native { throw RuntimeError("Session already in Flock: \(existing.name)") }
@@ -1472,6 +1489,7 @@ package actor SessionEngine {
             }, uniquingKeysWith: { first, _ in first }))
         case .restartCodex(let pid):
             guard let codexRecovery, !restartingCodex else { throw RuntimeError("Codex restart unavailable") }
+            guard peerDirectories().isEmpty else { throw RuntimeError("Stop other Flock services before restarting Codex.") }
             try requireRunning(.codex)
             restartingCodex = true
             defer { restartingCodex = false }

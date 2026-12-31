@@ -34,7 +34,8 @@ struct FlockApp: App {
         let directory = FlockPaths.directory
         let isolated = ProcessInfo.processInfo.environment["FLOCK_STATE_DIR"] != nil
             || ProcessInfo.processInfo.environment["FLOCK_SERVICE"] != nil
-        canManageIntegrations = !isolated && Bundle.main.bundleIdentifier == "dev.flock.Flock"
+        let installation = FlockInstallation.current
+        canManageIntegrations = !isolated && Bundle.main.bundleIdentifier == installation.appID && !installation.isDeveloperBuild
         if !isolated {
             IdleCompaction.initializeDuration(in: IdleCompaction.preferences)
             do {
@@ -107,7 +108,7 @@ struct FlockApp: App {
             sessionStore.actionError = "Couldn’t prepare shortcuts.json: \(error.localizedDescription)"
         }
         services.flockShortcuts = FlockShortcuts(
-            store: shortcuts, agent: { FlockAgentShortcuts(kind: $0, overrides: $1) },
+            store: shortcuts, agent: { FlockAgentShortcuts(kind: $0, overrides: $1, configPath: shortcuts.url.path) },
             importClaude: { try FlockAgentShortcuts.importClaude() }
         )
         services.selectAgentSettings = { [weak sessionStore] pane, command, status in
@@ -186,6 +187,11 @@ private final class FlockDelegate: NSObject, NSApplicationDelegate {
     weak var windows: WindowStore?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if FlockInstallation.current.isDeveloperBuild {
+            NSApp.dockTile.badgeLabel = "Dev"
+        } else if Updates.available, Bundle.main.bundleURL.lastPathComponent == "Flock (Release).app" {
+            NSApp.dockTile.badgeLabel = "Release"
+        }
         Updates.shared.start()
     }
 
