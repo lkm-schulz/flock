@@ -43,8 +43,12 @@ public enum AppURL: Sendable, Hashable {
     /// Parses `url`; throws `AppURLError` naming the defect. The action is the host (`herdrview://open`) or, for
     /// the host-less form `herdrview:open`, the first path component.
     public init(_ url: URL, flock: Bool = false) throws(AppURLError) {
+        try self.init(url, flock: flock, installation: .current)
+    }
+
+    package init(_ url: URL, flock: Bool, installation: FlockInstallation) throws(AppURLError) {
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              components.scheme?.lowercased() == (flock ? "flock" : Self.scheme)
+              components.scheme?.lowercased() == (flock ? installation.scheme : Self.scheme)
         else { throw .notAppURL(url.absoluteString) }
         let action = (components.host?.isEmpty == false ? components.host : components.path.split(separator: "/").first.map(String.init))?
             .lowercased() ?? ""
