@@ -79,7 +79,7 @@ public struct SettingsView: View {
             }
         }
         .frame(minWidth: 640, maxWidth: .infinity, minHeight: 420, maxHeight: .infinity)
-        // On the window content: SwiftUI presents no sheet of a navigation stack in a split view while a page is pushed.
+        // Must stay outside the NavigationStack of the agent page: a sheet attached there does not open while a subpage is open.
         .signInHost()
         .onChange(of: services.settingsTarget, initial: true) { _, target in
             guard let target else { return }
