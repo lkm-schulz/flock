@@ -1,6 +1,6 @@
 import AgentKit
 import AppKit
-@testable import HerdrViewUI
+@testable import FlockUI
 import SwiftUI
 
 /// Renders `count` chat messages in a lazy list per renderer and times opening at the bottom and scrolling through

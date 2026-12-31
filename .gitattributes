@@ -1,3 +1,4 @@
 * text=auto
-Sources/HerdrViewUI/Resources/mermaid.min.js -text -diff linguist-vendored
+# Git uses the current attributes when showing historical patches across module renames.
+Sources/*UI/Resources/mermaid.min.js -text -diff linguist-vendored
 Tests/CodexKitTests/Fixtures/*.ansi -text -whitespace

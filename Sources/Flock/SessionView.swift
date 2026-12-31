@@ -1,6 +1,6 @@
 import FlockKit
 import HerdrKit
-import HerdrViewUI
+import FlockUI
 import SwiftTerm
 import SwiftUI
 import TerminalKit

@@ -1,6 +1,6 @@
 import FlockKit
 import HerdrKit
-import HerdrViewUI
+import FlockUI
 import ShellKit
 import SwiftUI
 import UniformTypeIdentifiers

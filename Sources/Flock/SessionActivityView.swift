@@ -1,6 +1,6 @@
 import AgentKit
 import FlockKit
-import HerdrViewUI
+import FlockUI
 import SwiftUI
 
 enum ActivityPage: Hashable, Identifiable {
