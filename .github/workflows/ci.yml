@@ -1,17 +1,21 @@
 name: CI
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # A title or body edit must not cancel an active build.
+  group: ci-${{ github.event.action == 'edited' && !github.event.changes.base && 'metadata' || 'build' }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  # Skipped jobs count as passing. Keep their names distinct from required checks on metadata edits.
   lint:
+    if: ${{ github.event.action != 'edited' || github.event.changes.base }}
+    name: lint${{ github.event.action == 'edited' && !github.event.changes.base && ' (metadata)' || '' }}
     runs-on: macos-26
     timeout-minutes: 15
     steps:
@@ -24,6 +28,8 @@ jobs:
       - run: uvx prek@0.5.10 run --all-files
 
   secret-scan:
+    if: ${{ github.event.action != 'edited' || github.event.changes.base }}
+    name: secret-scan${{ github.event.action == 'edited' && !github.event.changes.base && ' (metadata)' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,6 +43,7 @@ jobs:
       - run: uvx prek@0.5.10 run --hook-stage manual --all-files scan-history
 
   changes:
+    if: ${{ github.event.action != 'edited' || github.event.changes.base }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -62,8 +69,9 @@ jobs:
           fi
 
   build-and-test:
+    name: build-and-test${{ github.event.action == 'edited' && !github.event.changes.base && ' (metadata)' || '' }}
     needs: changes
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' }}
     runs-on: ${{ needs.changes.outputs.docs-only == 'true' && 'ubuntu-latest' || 'macos-26' }}
     timeout-minutes: 30
     steps:
@@ -84,8 +92,9 @@ jobs:
         if: needs.changes.outputs.docs-only != 'true'
 
   package:
+    name: package${{ github.event.action == 'edited' && !github.event.changes.base && ' (metadata)' || '' }}
     needs: changes
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' }}
     runs-on: ${{ needs.changes.outputs.docs-only == 'true' && 'ubuntu-latest' || 'macos-26' }}
     timeout-minutes: 30
     steps:
